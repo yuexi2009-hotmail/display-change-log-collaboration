@@ -1078,10 +1078,10 @@
     .space-main-content {
       width: 70%;
       display: flex;
-      padding: 24px 16px 0 16px;
+      padding: 0;
       flex-direction: column;
-      align-items: center;
-      gap: 10px;
+      align-items: flex-start;
+      gap: 0;
       overflow: hidden;
       background: white;
       border-radius: 32px 32px 0 0;
@@ -1092,12 +1092,21 @@
       padding: 24px;
       border-bottom: 1px solid #EBF3FD;
       display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      align-self: stretch;
+      width: 100%;
+    }
+
+    .space-header-left {
+      display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 4px;
     }
 
     .space-header-breadcrumb {
-      color: #5D36FF;
+      color: #0064D9;
       font-size: 12px;
       font-weight: 600;
       text-transform: uppercase;
@@ -1108,9 +1117,6 @@
       font-size: 20px;
       font-weight: 700;
       color: #131E29;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
     }
 
     .space-header-actions {
@@ -1119,15 +1125,83 @@
       align-items: center;
     }
 
+    /* Space View - Insight Button with Text */
+    .space-header-actions .icon-btn:first-child {
+      display: flex;
+      width: 102px;
+      height: 48px;
+      padding: 6px 12px;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      border-radius: 100px;
+      background: #F5F6F7;
+      border: none;
+      color: #0064D9;
+      font-family: '72', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .space-header-actions .icon-btn:first-child:hover {
+      background: #E8ECF1;
+    }
+
+    /* Space View - Middle Two Buttons (More and Split) */
+    .space-header-actions .icon-btn:nth-child(2),
+    .space-header-actions .icon-btn:nth-child(3) {
+      display: flex;
+      width: 48px;
+      height: 48px;
+      padding: 5px 8px;
+      justify-content: center;
+      align-items: center;
+      border-radius: 100px;
+      border: 1px solid #F5F6F7;
+      background: #F5F6F7;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .space-header-actions .icon-btn:nth-child(2):hover,
+    .space-header-actions .icon-btn:nth-child(3):hover {
+      background: #E8ECF1;
+      border-color: #E8ECF1;
+    }
+
+    /* Space View - Last Button (Share/Chat) */
+    .space-header-actions .icon-btn:last-child {
+      display: flex;
+      width: 48px;
+      height: 48px;
+      padding: 5px 8px;
+      justify-content: center;
+      align-items: center;
+      border-radius: 100px;
+      background: #EDF6FF;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .space-header-actions .icon-btn:last-child:hover {
+      background: #D6EAFF;
+    }
+
     /* Space View - Content with loading cards */
     .space-content {
       flex: 1;
-      padding: 24px 16px;
+      padding: 24px;
       overflow-y: auto;
       background: #F8FAFB;
       display: flex;
       flex-direction: column;
       gap: 20px;
+      align-items: flex-start;
+      align-self: stretch;
+      width: 100%;
     }
 
     /* Loading Cards */
@@ -1137,6 +1211,8 @@
       border: 1px solid #E8ECF1;
       padding: 20px;
       animation: pulse 1.5s ease-in-out infinite;
+      width: 100%;
+      max-width: 600px;
     }
 
     @keyframes pulse {
@@ -1559,33 +1635,42 @@
           <div class="space-main-content">
             <!-- Header -->
             <div class="space-header">
-              <div class="space-header-breadcrumb">SPACES</div>
-              <div class="space-header-title">
-                <span>Change Fixed Bin Assignment for Product TG21</span>
-                <div class="space-header-actions">
-                  <button class="icon-btn" title="Insights">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M3 3h7v7H3V3zm0 11h7v7H3v-7zm11-11h7v7h-7V3zm0 11h7v7h-7v-7z" stroke="currentColor" stroke-width="2"/>
-                    </svg>
-                  </button>
-                  <button class="icon-btn" title="More">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <circle cx="12" cy="12" r="1" fill="currentColor"/>
-                      <circle cx="12" cy="5" r="1" fill="currentColor"/>
-                      <circle cx="12" cy="19" r="1" fill="currentColor"/>
-                    </svg>
-                  </button>
-                  <button class="icon-btn" title="Split">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M3 9h18M3 15h18" stroke="currentColor" stroke-width="2"/>
-                    </svg>
-                  </button>
-                  <button class="icon-btn" title="Share">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M18 8a3 3 0 100-6 3 3 0 000 6zM6 15a3 3 0 100-6 3 3 0 000 6zM18 22a3 3 0 100-6 3 3 0 000 6zM8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98" stroke="currentColor" stroke-width="2"/>
-                    </svg>
-                  </button>
-                </div>
+              <div class="space-header-left">
+                <div class="space-header-breadcrumb">SPACES</div>
+                <div class="space-header-title">Change Fixed Bin Assignment for Product TG21</div>
+              </div>
+              <div class="space-header-actions">
+                <button class="icon-btn" title="Insights">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1.3125 10.2812C2.01244 10.2813 2.625 10.8936 2.625 11.5938C2.625 12.2939 2.01244 12.9062 1.3125 12.9062C0.612563 12.9062 3.73742e-08 12.2939 0 11.5938C0 10.8936 0.612563 10.2812 1.3125 10.2812ZM13.3438 10.9375C13.7062 10.9375 14 11.2313 14 11.5938C14 11.9562 13.7062 12.25 13.3438 12.25H5.03125C4.66881 12.25 4.375 11.9562 4.375 11.5938C4.375 11.2313 4.66881 10.9375 5.03125 10.9375H13.3438ZM1.3125 5.6875C2.01244 5.6875 2.625 6.29988 2.625 7C2.625 7.70012 2.01244 8.3125 1.3125 8.3125C0.612563 8.3125 3.73742e-08 7.70012 0 7C0 6.29988 0.612563 5.6875 1.3125 5.6875ZM13.3438 6.125C13.7062 6.125 14 6.41881 14 6.78125C14 7.14369 13.7062 7.4375 13.3438 7.4375H5.03125C4.66881 7.4375 4.375 7.14369 4.375 6.78125C4.375 6.41881 4.66881 6.125 5.03125 6.125H13.3438ZM1.3125 1.09375C2.01244 1.09375 2.625 1.70613 2.625 2.40625C2.625 3.10637 2.01244 3.71875 1.3125 3.71875C0.612563 3.71875 3.73742e-08 3.10637 0 2.40625C0 1.70613 0.612563 1.09375 1.3125 1.09375ZM13.3438 1.75C13.7062 1.75 14 2.04381 14 2.40625C14 2.76869 13.7062 3.0625 13.3438 3.0625H5.03125C4.66881 3.0625 4.375 2.76869 4.375 2.40625C4.375 2.04381 4.66881 1.75 5.03125 1.75H13.3438Z" fill="#0064D9"/>
+                  </svg>
+                  <span>Insights</span>
+                </button>
+                <button class="icon-btn" title="More">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 6C3.10457 6 4 6.89543 4 8C4 9.10457 3.10457 10 2 10C0.89543 10 0 9.10457 0 8C0 6.89543 0.89543 6 2 6ZM8 6C9.10457 6 10 6.89543 10 8C10 9.10457 9.10457 10 8 10C6.89543 10 6 9.10457 6 8C6 6.89543 6.89543 6 8 6ZM14 6C15.1046 6 16 6.89543 16 8C16 9.10457 15.1046 10 14 10C12.8954 10 12 9.10457 12 8C12 6.89543 12.8954 6 14 6Z" fill="#0064D9"/>
+                  </svg>
+                </button>
+                <button class="icon-btn" title="Split">
+                  <svg width="20" height="18" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 1H17C18.1046 1 19 1.89543 19 3V15C19 16.1046 18.1046 17 17 17H3C1.89543 17 1 16.1046 1 15V3C1 1.89543 1.89543 1 3 1ZM3 1H5M7 1L7 17M11 12L14 9L11 6" stroke="#0057D2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <button class="icon-btn" title="Share">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_43_28822)">
+                      <path d="M0 3.6119C7.53742e-05 1.61714 1.59895 7.6231e-05 3.57129 0H10C10.5523 0 11 0.452806 11 1.01137C11 1.56994 10.5523 2.02274 10 2.02274H3.57129C2.70352 2.02282 2.00008 2.73427 2 3.6119V16.7745L5.43555 13.2999L5.50879 13.2328C5.68672 13.0852 5.91045 13.0037 6.14258 13.0036H16.4287C17.2964 13.0036 17.9998 12.292 18 11.4145V10.0594C18.0003 9.50105 18.4479 9.04802 19 9.04802C19.5521 9.04802 19.9997 9.50105 20 10.0594V11.4145C19.9998 13.4091 18.401 15.0263 16.4287 15.0264H6.55664L1.70703 19.9311C1.42103 20.2204 0.990862 20.3069 0.617188 20.1504C0.243586 19.9938 0 19.6251 0 19.2161V3.6119Z" fill="#0057D2"/>
+                      <path d="M19.043 4.16217C19.9834 4.45547 19.9834 5.80197 19.043 6.0953L17.2435 6.6568C16.9275 6.75535 16.6802 7.00564 16.5826 7.32516L16.0268 9.14585C15.7367 10.0969 14.4054 10.097 14.1154 9.14585L13.5602 7.32586C13.4628 7.00643 13.2158 6.75551 12.9 6.6568L11.0991 6.0953L10.9334 6.02825C10.162 5.63756 10.2175 4.43713 11.0991 4.16217L12.9 3.60066C13.1764 3.51428 13.3998 3.31157 13.5167 3.04824L13.5609 2.93231L14.1154 1.11162C14.4054 0.160524 15.7368 0.160522 16.0268 1.11162L16.5826 2.93231C16.668 3.21197 16.8677 3.43844 17.1282 3.55667L17.2435 3.60066L19.043 4.16217ZM16.8009 5.04982C16.0109 4.80336 15.3928 4.17822 15.1491 3.37928L15.0711 3.12297L14.993 3.37928C14.7494 4.17826 14.1313 4.8034 13.3413 5.04982L13.0885 5.12804L13.3413 5.20765L13.4877 5.25793C14.1593 5.51431 14.6898 6.05088 14.9433 6.73013L14.993 6.87819L15.0711 7.1331L15.1491 6.87819C15.3927 6.07923 16.0109 5.45411 16.8009 5.20765L17.0536 5.12804L16.8009 5.04982Z" fill="#0057D2"/>
+                      <path d="M5 11.1251C4.44772 11.1251 4 10.6723 4 10.1137C4 9.55515 4.44772 9.10234 5 9.10234L10 9.10234C10.5523 9.10234 11 9.55515 11 10.1137C11 10.6723 10.5523 11.1251 10 11.1251L5 11.1251Z" fill="#0057D2"/>
+                      <path d="M5 7.0796C4.44772 7.0796 4 6.62679 4 6.06823C4 5.50966 4.44772 5.05686 5 5.05686L8 5.05686C8.55228 5.05686 9 5.50966 9 6.06823C9 6.62679 8.55228 7.0796 8 7.0796L5 7.0796Z" fill="#0057D2"/>
+                    </g>
+                    <defs>
+                      <clipPath id="clip0_43_28822">
+                        <rect width="20" height="20" fill="white"/>
+                      </clipPath>
+                    </defs>
+                  </svg>
+                </button>
               </div>
             </div>
 
@@ -1632,8 +1717,11 @@
           <!-- Right Chat Panel (narrower) - Reuse chat messages -->
           <div class="space-chat-panel">
             <div class="space-chat-header">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 8px;">
-                <path d="M8.00001 15.97C3.59001 15.97 0.0300098 12.41 0.0300098 8C0.0300098 3.59 3.59001 0.0300007 8.00001 0.0300007C12.41 0.0300007 15.97 3.59 15.97 8C15.97 12.41 12.41 15.97 8.00001 15.97ZM8.00001 1.53C4.42001 1.53 1.53001 4.42 1.53001 8C1.53001 11.58 4.42001 14.47 8.00001 14.47C11.58 14.47 14.47 11.58 14.47 8C14.47 4.42 11.58 1.53 8.00001 1.53Z" fill="#5D36FF"/>
+              <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 8px;">
+                <path d="M0 3.6119C7.53742e-05 1.61714 1.59895 7.6231e-05 3.57129 0H10C10.5523 0 11 0.452806 11 1.01137C11 1.56994 10.5523 2.02274 10 2.02274H3.57129C2.70352 2.02282 2.00008 2.73427 2 3.6119V16.7745L5.43555 13.2999L5.50879 13.2328C5.68672 13.0852 5.91045 13.0037 6.14258 13.0036H16.4287C17.2964 13.0036 17.9998 12.292 18 11.4145V10.0594C18.0003 9.50105 18.4479 9.04802 19 9.04802C19.5521 9.04802 19.9997 9.50105 20 10.0594V11.4145C19.9998 13.4091 18.401 15.0263 16.4287 15.0264H6.55664L1.70703 19.9311C1.42103 20.2204 0.990862 20.3069 0.617188 20.1504C0.243586 19.9938 0 19.6251 0 19.2161V3.6119Z" fill="#131E29"/>
+                <path d="M19.043 4.16217C19.9834 4.45547 19.9834 5.80197 19.043 6.0953L17.2435 6.6568C16.9275 6.75535 16.6802 7.00564 16.5826 7.32516L16.0268 9.14585C15.7367 10.0969 14.4054 10.097 14.1154 9.14585L13.5602 7.32586C13.4628 7.00643 13.2158 6.75551 12.9 6.6568L11.0991 6.0953L10.9334 6.02825C10.162 5.63756 10.2175 4.43713 11.0991 4.16217L12.9 3.60066C13.1764 3.51428 13.3998 3.31157 13.5167 3.04824L13.5609 2.93231L14.1154 1.11162C14.4054 0.160524 15.7368 0.160522 16.0268 1.11162L16.5826 2.93231C16.668 3.21197 16.8677 3.43844 17.1282 3.55667L17.2435 3.60066L19.043 4.16217ZM16.8009 5.04982C16.0109 4.80336 15.3928 4.17822 15.1491 3.37928L15.0711 3.12297L14.993 3.37928C14.7494 4.17826 14.1313 4.8034 13.3413 5.04982L13.0885 5.12804L13.3413 5.20765L13.4877 5.25793C14.1593 5.51431 14.6898 6.05088 14.9433 6.73013L14.993 6.87819L15.0711 7.1331L15.1491 6.87819C15.3927 6.07923 16.0109 5.45411 16.8009 5.20765L17.0536 5.12804L16.8009 5.04982Z" fill="#131E29"/>
+                <path d="M5 11.1251C4.44772 11.1251 4 10.6723 4 10.1137C4 9.55515 4.44772 9.10234 5 9.10234L10 9.10234C10.5523 9.10234 11 9.55515 11 10.1137C11 10.6723 10.5523 11.1251 10 11.1251L5 11.1251Z" fill="#131E29"/>
+                <path d="M5 7.0796C4.44772 7.0796 4 6.62679 4 6.06823C4 5.50966 4.44772 5.05686 5 5.05686L8 5.05686C8.55228 5.05686 9 5.50966 9 6.06823C9 6.62679 8.55228 7.0796 8 7.0796L5 7.0796Z" fill="#131E29"/>
               </svg>
               Change Fixed Bin Assignment for Product...
             </div>
