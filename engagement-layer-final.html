@@ -1262,6 +1262,170 @@
       width: 100%;
     }
 
+    /* Real Data Cards - initially hidden */
+    .space-data-cards {
+      display: none;
+      flex-direction: row;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .space-data-cards.loaded {
+      display: flex;
+    }
+
+    .space-content.loaded .loading-card {
+      display: none;
+    }
+
+    .data-card {
+      flex: 1;
+      background: white;
+      border-radius: 16px;
+      border: 1px solid rgba(0, 0, 0, 0);
+      box-shadow: 0 0 2px 0 rgba(34, 53, 72, 0.2), 0 2px 4px 0 rgba(34, 53, 72, 0.2);
+      overflow: hidden;
+    }
+
+    .data-card-header {
+      padding: 16px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: white;
+    }
+
+    .data-card-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .data-card-avatar.blue {
+      background: #EBF5FF;
+    }
+
+    .data-card-avatar.green {
+      background: #C2FCEE;
+    }
+
+    .data-card-title-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .data-card-title {
+      font-family: '72', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #131E29;
+      line-height: normal;
+    }
+
+    .data-card-subtitle {
+      font-family: '72', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      color: #556B82;
+      line-height: normal;
+    }
+
+    .data-card-content {
+      padding: 0 16px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .data-field {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .data-field-label {
+      font-family: '72', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      color: #556B82;
+      line-height: 20px;
+    }
+
+    .data-field-value {
+      font-family: '72', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      color: #1D2D3E;
+      line-height: 20px;
+    }
+
+    .data-field.warning {
+      gap: 10px;
+    }
+
+    .warning-message {
+      font-family: '72', sans-serif;
+      font-size: 12px;
+      line-height: 16px;
+      color: #E76500;
+    }
+
+    .warning-message .warning-title {
+      font-weight: 700;
+      line-height: 18px;
+    }
+
+    .warning-message .warning-link {
+      color: #0070F2;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .kpi-container {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .kpi-value-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      height: 48px;
+    }
+
+    .kpi-number {
+      font-family: '72', sans-serif;
+      font-size: 36px;
+      font-weight: 300;
+      color: #1D2D3E;
+      line-height: normal;
+    }
+
+    .kpi-unit {
+      font-family: '72', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1D2D3E;
+      line-height: normal;
+      align-self: flex-end;
+      padding-bottom: 6px;
+    }
+
+    .kpi-label {
+      font-family: '72', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      color: #556B82;
+      line-height: normal;
+    }
+
     /* Space View - Right Chat Panel (narrower) */
     .space-chat-panel {
       width: 30%;
@@ -1675,8 +1839,8 @@
             </div>
 
             <!-- Content with Loading Cards -->
-            <div class="space-content">
-              <!-- Loading Card 1 -->
+            <div class="space-content" id="spaceContent">
+              <!-- Loading Cards -->
               <div class="loading-card">
                 <div class="loading-avatar"></div>
                 <div class="loading-text">
@@ -1686,7 +1850,6 @@
                 </div>
               </div>
 
-              <!-- Loading Card 2 -->
               <div class="loading-card">
                 <div class="loading-avatar"></div>
                 <div class="loading-text">
@@ -1696,13 +1859,132 @@
                 </div>
               </div>
 
-              <!-- Loading Card 3 -->
               <div class="loading-card">
                 <div class="loading-avatar"></div>
                 <div class="loading-text">
                   <div class="loading-line short"></div>
                   <div class="loading-line medium"></div>
                   <div class="loading-line long"></div>
+                </div>
+              </div>
+
+              <!-- Real Data Cards - initially hidden -->
+              <div class="space-data-cards" id="spaceDataCards">
+                <!-- Card 1: Current Fix Bin info -->
+                <div class="data-card">
+                  <div class="data-card-header">
+                    <div class="data-card-avatar blue">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                    <div class="data-card-title-area">
+                      <div class="data-card-title">Current Fix Bin info</div>
+                      <div class="data-card-subtitle">10100001</div>
+                    </div>
+                  </div>
+                  <div class="data-card-content">
+                    <div class="data-field">
+                      <div class="data-field-label">Storage Bin</div>
+                      <div class="data-field-value">SF01-03-04</div>
+                    </div>
+                    <div class="data-field">
+                      <div class="data-field-label">Available Stock</div>
+                      <div class="data-field-value">1122</div>
+                    </div>
+                    <div class="data-field">
+                      <div class="data-field-label">Physical Stock</div>
+                      <div class="data-field-value">2222</div>
+                    </div>
+                    <div class="data-field warning">
+                      <div class="data-field-label">Open WT</div>
+                      <div class="data-field-value">20</div>
+                      <div class="warning-message">
+                        <span class="warning-title">⚠️ Open WT: </span>Multiple open warehouse tasks found. We recommend completing existing tasks first or reconsidering the update. <span class="warning-link">Check Open WT</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Card 2: Weekly Sales Data -->
+                <div class="data-card">
+                  <div class="data-card-header">
+                    <div class="data-card-avatar blue">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                    <div class="data-card-title-area">
+                      <div class="data-card-title">Weekly Sales Data</div>
+                      <div class="data-card-subtitle">10100001</div>
+                    </div>
+                  </div>
+                  <div class="data-card-content">
+                    <div class="kpi-container">
+                      <div class="kpi-value-row">
+                        <div class="kpi-number">150</div>
+                        <div class="kpi-unit">units/week</div>
+                      </div>
+                      <div class="kpi-label">Sales Velocity</div>
+                    </div>
+                    <div class="kpi-container">
+                      <div class="kpi-value-row">
+                        <div class="kpi-number">25</div>
+                        <div class="kpi-unit">%</div>
+                      </div>
+                      <div class="kpi-label">Of Current Bin Capacity</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Card 3: Pending Orders & Sales Forecast -->
+                <div class="data-card">
+                  <div class="data-card-header">
+                    <div class="data-card-avatar blue">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                    <div class="data-card-title-area">
+                      <div class="data-card-title">Pending Orders</div>
+                      <div class="data-card-subtitle">10100001</div>
+                    </div>
+                  </div>
+                  <div class="data-card-content">
+                    <div class="kpi-container">
+                      <div class="kpi-value-row">
+                        <div class="kpi-number">150</div>
+                        <div class="kpi-unit">units/week</div>
+                      </div>
+                      <div class="kpi-label">Pending Orders</div>
+                    </div>
+                  </div>
+                  <div class="data-card-header" style="border-top: 1px solid #E8ECF1; padding-top: 16px; margin-top: 12px;">
+                    <div class="data-card-avatar green">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 12L18 8M22 12L18 16M22 12H12M10 6H7C5.89543 6 5 6.89543 5 8V16C5 17.1046 5.89543 18 7 18H10" stroke="#046C7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                    <div class="data-card-title-area">
+                      <div class="data-card-title">Sales Forecast</div>
+                      <div class="data-card-subtitle">10100001</div>
+                    </div>
+                  </div>
+                  <div class="data-card-content">
+                    <div class="kpi-container">
+                      <div class="kpi-value-row">
+                        <div class="kpi-number">+20</div>
+                        <div class="kpi-unit">%</div>
+                      </div>
+                      <div class="kpi-label">Compare with March 2026</div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1904,6 +2186,14 @@
         spaceView.style.display = 'flex';
       }
 
+      // Reset loading state (show skeleton, hide real cards)
+      const spaceContent = document.getElementById('spaceContent');
+      const spaceDataCards = document.getElementById('spaceDataCards');
+      if (spaceContent && spaceDataCards) {
+        spaceContent.classList.remove('loaded');
+        spaceDataCards.classList.remove('loaded');
+      }
+
       // Copy chat messages to space chat panel
       const chatMessages = document.getElementById('chatMessages');
       const spaceChatMessages = document.getElementById('spaceChatMessages');
@@ -1939,6 +2229,17 @@
       if (newChatBtn) {
         newChatBtn.style.display = 'none';
       }
+
+      // Load real data cards after 2 seconds
+      setTimeout(() => {
+        const spaceContent = document.getElementById('spaceContent');
+        const spaceDataCards = document.getElementById('spaceDataCards');
+
+        if (spaceContent && spaceDataCards) {
+          spaceContent.classList.add('loaded');
+          spaceDataCards.classList.add('loaded');
+        }
+      }, 2000);
     }
 
     function addUserMessage(text) {
