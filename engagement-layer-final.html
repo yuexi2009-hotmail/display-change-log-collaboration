@@ -417,13 +417,14 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 40px;
+      padding: -10px 40px 40px 40px;
       overflow-y: auto;
     }
 
     /* Chat mode: content starts from top */
     .content-area.chat-mode {
       justify-content: flex-start;
+      padding: 40px;
     }
 
     .greeting-section {
@@ -433,6 +434,11 @@
       gap: 36px;
       width: 757px;
       max-width: 100%;
+    }
+
+    /* Welcome page: vertically center the content */
+    .welcome-view .greeting-section {
+      margin: auto 0;
     }
 
     .greeting-header {
@@ -1057,6 +1063,314 @@
     .space-view-button:hover {
       opacity: 0.8;
     }
+
+    /* Space View Page Styles */
+    .space-view {
+      display: none;
+      flex-direction: row;
+      width: 100%;
+      height: 100%;
+      gap: 20px;
+      background: #e9eefc;
+    }
+
+    /* Space View - Main Content Area */
+    .space-main-content {
+      width: 70%;
+      display: flex;
+      padding: 24px 16px 0 16px;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+      background: white;
+      border-radius: 32px 32px 0 0;
+    }
+
+    /* Space View - Header */
+    .space-header {
+      padding: 24px;
+      border-bottom: 1px solid #EBF3FD;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .space-header-breadcrumb {
+      color: #5D36FF;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .space-header-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #131E29;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .space-header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Space View - Content with loading cards */
+    .space-content {
+      flex: 1;
+      padding: 24px 16px;
+      overflow-y: auto;
+      background: #F8FAFB;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Loading Cards */
+    .loading-card {
+      background: white;
+      border-radius: 16px;
+      border: 1px solid #E8ECF1;
+      padding: 20px;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.7;
+      }
+    }
+
+    .loading-card-header {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .loading-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #E8ECF1;
+    }
+
+    .loading-text {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .loading-line {
+      height: 12px;
+      background: #E8ECF1;
+      border-radius: 4px;
+    }
+
+    .loading-line.short {
+      width: 40%;
+    }
+
+    .loading-line.medium {
+      width: 60%;
+    }
+
+    .loading-line.long {
+      width: 100%;
+    }
+
+    /* Space View - Right Chat Panel (narrower) */
+    .space-chat-panel {
+      width: 30%;
+      background: white;
+      border-radius: 32px 32px 0 0;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid #E8ECF1;
+    }
+
+    .space-chat-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #E8ECF1;
+      font-size: 14px;
+      font-weight: 600;
+      color: #131E29;
+      display: flex;
+      align-items: center;
+      border-radius: 0 32px 0 0;
+    }
+
+    .space-chat-content {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Reuse chat message styles in space panel */
+    .space-chat-content .message-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .space-chat-content .user-message {
+      display: flex;
+      padding: 14px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      border-radius: 16px 16px 2px 16px;
+      background: #7458FF;
+      color: white;
+      align-self: flex-end;
+      font-family: '72', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 21px;
+    }
+
+    /* AI message - no background */
+    .space-chat-content .ai-message {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      align-self: stretch;
+      max-width: 500px;
+      color: #131E29;
+      font-family: '72', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 21px;
+      background: transparent;
+      padding: 0;
+    }
+
+    .space-chat-content .ai-message p {
+      margin: 0;
+      white-space: pre-wrap;
+    }
+
+    .space-chat-input {
+      padding: 16px 20px;
+      border-top: 1px solid #E8ECF1;
+    }
+
+    .space-chat-input-wrapper {
+      display: flex;
+      padding: 14px 14px 10px 14px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 16px;
+      align-self: stretch;
+      border-radius: 30px;
+      border: 1px solid rgba(93, 54, 255, 0.40);
+      background: #FFF;
+      box-shadow: 0 0 0 2px #FFF inset, 0 0 2px 0 rgba(120, 88, 255, 0.16), 0 8px 16px 0 rgba(120, 88, 255, 0.10);
+    }
+
+    .space-chat-input-wrapper input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      outline: none;
+      font-style: italic;
+      color: #556B82;
+      padding: 4px;
+    }
+
+    .space-chat-input-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .space-chat-input-left {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .space-input-icon-wrapper {
+      display: flex;
+      padding: 6px;
+      align-items: center;
+      gap: 10px;
+      border-radius: 200px;
+      background: #F5F6F7;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .space-input-icon-wrapper:hover {
+      background: #E8ECF1;
+    }
+
+    .space-input-icon-btn {
+      width: 28px;
+      height: 28px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+
+    .space-tag-pill {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      background: #DED3FF;
+      border-radius: 100px;
+    }
+
+    .space-tag-text {
+      font-size: 14px;
+      color: #5D36FF;
+      font-weight: 400;
+      line-height: 20px;
+      letter-spacing: 0.25px;
+    }
+
+    .space-send-wrapper {
+      display: flex;
+      padding: 6px;
+      align-items: center;
+      gap: 10px;
+      border-radius: 200px;
+      background: #F5F6F7;
+    }
+
+    .space-send-btn {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -1239,6 +1553,148 @@
           </div>
         </div>
 
+        <!-- Space View Page (点击 View Space 后显示) -->
+        <div class="space-view" id="spaceView">
+          <!-- Main Content Area -->
+          <div class="space-main-content">
+            <!-- Header -->
+            <div class="space-header">
+              <div class="space-header-breadcrumb">SPACES</div>
+              <div class="space-header-title">
+                <span>Change Fixed Bin Assignment for Product TG21</span>
+                <div class="space-header-actions">
+                  <button class="icon-btn" title="Insights">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M3 3h7v7H3V3zm0 11h7v7H3v-7zm11-11h7v7h-7V3zm0 11h7v7h-7v-7z" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                  </button>
+                  <button class="icon-btn" title="More">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="12" cy="12" r="1" fill="currentColor"/>
+                      <circle cx="12" cy="5" r="1" fill="currentColor"/>
+                      <circle cx="12" cy="19" r="1" fill="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="icon-btn" title="Split">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M3 9h18M3 15h18" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                  </button>
+                  <button class="icon-btn" title="Share">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M18 8a3 3 0 100-6 3 3 0 000 6zM6 15a3 3 0 100-6 3 3 0 000 6zM18 22a3 3 0 100-6 3 3 0 000 6zM8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Content with Loading Cards -->
+            <div class="space-content">
+              <!-- Loading Card 1 -->
+              <div class="loading-card">
+                <div class="loading-card-header">
+                  <div class="loading-avatar"></div>
+                  <div class="loading-text">
+                    <div class="loading-line short"></div>
+                    <div class="loading-line medium"></div>
+                  </div>
+                </div>
+                <div class="loading-line long"></div>
+                <div class="loading-line long"></div>
+                <div class="loading-line medium"></div>
+              </div>
+
+              <!-- Loading Card 2 -->
+              <div class="loading-card">
+                <div class="loading-card-header">
+                  <div class="loading-avatar"></div>
+                  <div class="loading-text">
+                    <div class="loading-line short"></div>
+                    <div class="loading-line medium"></div>
+                  </div>
+                </div>
+                <div class="loading-line long"></div>
+                <div class="loading-line long"></div>
+              </div>
+
+              <!-- Loading Card 3 (Table style) -->
+              <div class="loading-card">
+                <div class="loading-line short" style="margin-bottom: 16px;"></div>
+                <div class="loading-line long" style="margin-bottom: 8px;"></div>
+                <div class="loading-line long" style="margin-bottom: 8px;"></div>
+                <div class="loading-line long" style="margin-bottom: 8px;"></div>
+                <div class="loading-line medium"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Chat Panel (narrower) - Reuse chat messages -->
+          <div class="space-chat-panel">
+            <div class="space-chat-header">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 8px;">
+                <path d="M8.00001 15.97C3.59001 15.97 0.0300098 12.41 0.0300098 8C0.0300098 3.59 3.59001 0.0300007 8.00001 0.0300007C12.41 0.0300007 15.97 3.59 15.97 8C15.97 12.41 12.41 15.97 8.00001 15.97ZM8.00001 1.53C4.42001 1.53 1.53001 4.42 1.53001 8C1.53001 11.58 4.42001 14.47 8.00001 14.47C11.58 14.47 14.47 11.58 14.47 8C14.47 4.42 11.58 1.53 8.00001 1.53Z" fill="#5D36FF"/>
+              </svg>
+              Change Fixed Bin Assignment for Product...
+            </div>
+            <div class="space-chat-content" id="spaceChatMessages">
+              <!-- 聊天记录会从 chatMessages 复制到这里 -->
+            </div>
+            <div class="space-chat-input">
+              <div class="space-chat-input-wrapper">
+                <!-- Row 1: Text Input -->
+                <input type="text" placeholder="Ask Joule or create anything..."/>
+
+                <!-- Row 2: Action Buttons -->
+                <div class="space-chat-input-actions">
+                  <div class="space-chat-input-left">
+                    <!-- Add button with background -->
+                    <button class="space-input-icon-wrapper">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 3v10M3 8h10" stroke="#5D36FF" stroke-width="1.5" stroke-linecap="round"/>
+                      </svg>
+                    </button>
+
+                    <!-- @ button without background (no border) -->
+                    <button class="space-input-icon-btn">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g clip-path="url(#clip0_47_31180)">
+                          <path d="M7.99512 0C12.4405 9.05009e-05 16 3.55645 16 8C16 9.26439 15.7927 10.2549 15.3096 10.9453C14.7883 11.6903 14.0307 11.9707 13.2393 11.9707C12.2726 11.9707 11.4242 11.4844 10.9775 10.6279C10.2474 11.4512 9.18312 11.9707 8.00488 11.9707C5.82295 11.9706 4.03125 10.1817 4.03125 8C4.03125 5.81829 5.82295 4.02939 8.00488 4.0293C8.93723 4.0293 9.79809 4.35599 10.4785 4.90039C10.4785 4.34894 10.8143 4.0293 11.2285 4.0293C11.6427 4.02936 11.9785 4.36512 11.9785 4.7793V8C11.9785 9.64835 12.2035 9.80869 12.3975 10.0859C12.7679 10.615 13.7106 10.615 14.0811 10.0859C14.3028 9.76911 14.5 9.14891 14.5 8C14.5 4.38586 11.613 1.50009 7.99512 1.5C4.3785 1.5 1.5 4.38444 1.5 8C1.5 11.6141 4.38698 14.4999 8.00488 14.5C9.37779 14.5 10.6038 14.0677 11.6318 13.4072C11.9803 13.1836 12.4442 13.2844 12.668 13.6328C12.8918 13.9812 12.7906 14.445 12.4424 14.6689C11.207 15.4625 9.70375 16 8.00488 16C3.55953 15.9999 1.32038e-07 12.4435 0 8C0 3.55776 3.54832 0 7.99512 0ZM8.00488 5.5293C6.65039 5.52939 5.53125 6.6477 5.53125 8C5.53125 9.3523 6.65039 10.4706 8.00488 10.4707C9.36098 10.4707 10.4785 9.36093 10.4785 8C10.4785 6.64764 9.35945 5.5293 8.00488 5.5293Z" fill="#5D36FF"/>
+                        </g>
+                        <defs>
+                          <clipPath id="clip0_47_31180">
+                            <rect width="16" height="16" fill="white"/>
+                          </clipPath>
+                        </defs>
+                      </svg>
+                    </button>
+
+                    <!-- Space Tag/Pill -->
+                    <div class="space-tag-pill">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10.058 1.11481C8.79138 0.346332 7.20897 0.346332 5.94236 1.11481L1.87517 3.58319C0.321707 4.52598 0.321711 6.80283 1.87517 7.74562L2.44427 8.09101L1.87517 8.43619C0.321556 9.37896 0.321559 11.6566 1.87517 12.5994L5.94236 15.067C7.20905 15.8356 8.79129 15.8356 10.058 15.067L14.1252 12.5994C15.6788 11.6566 15.6788 9.37896 14.1252 8.43619L13.556 8.09106L14.1252 7.74562C15.6786 6.80283 15.6786 4.52598 14.1252 3.58319L10.058 1.11481ZM2.69861 9.82367L3.99899 9.03457L5.94236 10.214C7.20897 10.9825 8.79138 10.9825 10.058 10.214L12.0012 9.03469L13.3017 9.82367C13.8196 10.1379 13.8196 10.8977 13.3017 11.2119L9.23533 13.6795C8.47529 14.1407 7.52505 14.1407 6.76502 13.6795L2.69861 11.2119C2.18074 10.8977 2.18074 10.1379 2.69861 9.82367ZM6.76502 2.50229C7.52505 2.04108 8.47529 2.04108 9.23533 2.50229L13.3017 4.97067C13.8196 5.28492 13.8196 6.04389 13.3017 6.35814L9.23533 8.82652C8.47529 9.28773 7.52505 9.28773 6.76502 8.82652L2.69861 6.35814C2.18074 6.04388 2.18074 5.28492 2.69861 4.97067L6.76502 2.50229Z" fill="#5D36FF"/>
+                      </svg>
+                      <span class="space-tag-text">Space</span>
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M11.7197 3.21967C12.0126 2.92678 12.4873 2.92678 12.7802 3.21967C13.0731 3.51257 13.0731 3.98735 12.7802 4.28022L9.06051 7.99996L12.7802 11.7197C13.0731 12.0126 13.0731 12.4874 12.7802 12.7802C12.4874 13.0731 12.0126 13.0731 11.7197 12.7802L7.99996 9.06051L4.28022 12.7802C3.98734 13.0731 3.51257 13.0731 3.21967 12.7802C2.92678 12.4873 2.92678 12.0126 3.21967 11.7197L6.93941 7.99996L3.21967 4.28022C2.92678 3.98733 2.92678 3.51256 3.21967 3.21967C3.51256 2.92678 3.98733 2.92678 4.28022 3.21967L7.99996 6.93941L11.7197 3.21967Z" fill="#5D36FF"/>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- Send button with background -->
+                  <div class="space-send-wrapper">
+                    <button class="space-send-btn">
+                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13.9831 1.04845C14.576 0.823145 15.1769 1.42403 14.9515 2.01694L10.198 14.5262C9.96256 15.1455 9.06334 15.1616 8.80538 14.5516L6.61234 9.35832L1.4503 7.19558C0.838661 6.93901 0.853622 6.03776 1.47375 5.80197L13.9831 1.04845ZM8.06948 8.95274L9.45918 12.2433L12.3119 4.73477L8.06948 8.95274ZM3.76354 6.53787L7.00423 7.89532L11.2183 3.70471L3.76354 6.53787Z" fill="#5D36FF"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Input Area (固定在底部) -->
         <div class="input-area-bottom">
           <div class="input-wrapper">
@@ -1340,6 +1796,66 @@
       }
       if (fullscreenBtn) {
         fullscreenBtn.style.display = 'none';
+      }
+    }
+
+    function switchToSpaceView() {
+      // Hide welcome page and chat view
+      welcomeView.style.display = 'none';
+      chatView.style.display = 'none';
+
+      // Hide content-area (the green container in your screenshot)
+      const contentArea = document.querySelector('.content-area');
+      if (contentArea) {
+        contentArea.style.display = 'none';
+      }
+
+      // Hide top-bar (the duplicate title bar)
+      const topBar = document.querySelector('.top-bar');
+      if (topBar) {
+        topBar.style.display = 'none';
+      }
+
+      // Show space view
+      const spaceView = document.getElementById('spaceView');
+      if (spaceView) {
+        spaceView.style.display = 'flex';
+      }
+
+      // Copy chat messages to space chat panel
+      const chatMessages = document.getElementById('chatMessages');
+      const spaceChatMessages = document.getElementById('spaceChatMessages');
+      if (chatMessages && spaceChatMessages) {
+        spaceChatMessages.innerHTML = chatMessages.innerHTML;
+      }
+
+      // Hide bottom input area
+      const bottomInputArea = document.querySelector('.input-area-bottom');
+      if (bottomInputArea) {
+        bottomInputArea.style.display = 'none';
+      }
+
+      // Update navigation: highlight third button (Spaces)
+      const navItems = document.querySelectorAll('.nav-item');
+      navItems.forEach((item, index) => {
+        item.classList.remove('active');
+        if (index === 2) { // Third button (index 2)
+          item.classList.add('active');
+        }
+      });
+
+      // Hide top bar buttons (grouped buttons and fullscreen)
+      const groupedButtons = document.querySelector('.grouped-buttons');
+      const fullscreenBtn = document.querySelector('.fullscreen-btn');
+      const newChatBtn = document.querySelector('.new-chat-btn-chat');
+      if (groupedButtons) {
+        groupedButtons.style.display = 'none';
+      }
+      if (fullscreenBtn) {
+        fullscreenBtn.style.display = 'none';
+      }
+      if (newChatBtn) {
+        newChatBtn.style.display = 'none';
       }
     }
 
@@ -1517,8 +2033,7 @@
         const viewBtn = spaceCard.querySelector('.space-view-button');
         if (viewBtn) {
           viewBtn.addEventListener('click', function() {
-            // TODO: Implement Space View navigation
-            console.log('Navigate to Space View');
+            switchToSpaceView();
           });
         }
       }, 2000);
