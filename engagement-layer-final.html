@@ -1197,69 +1197,139 @@
       overflow-y: auto;
       background: white;
       display: flex;
-      flex-direction: row;
+      flex-direction: column;
       gap: 20px;
       align-items: flex-start;
       align-self: stretch;
       width: 100%;
     }
 
-    /* Loading Cards */
-    .loading-card {
-      background: white;
-      border-radius: 16px;
-      border: 1px solid #E8ECF1;
-      padding: 24px;
-      animation: pulse 1.5s ease-in-out infinite;
-      width: 100%;
-      flex: 1;
-      height: 160px;
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      gap: 16px;
-    }
-
+    /* Skeleton Loading Styles */
     @keyframes pulse {
       0%, 100% {
         opacity: 1;
       }
       50% {
-        opacity: 0.8;
+        opacity: 0.6;
       }
     }
 
-    .loading-avatar {
+    .skeleton-section-title {
+      height: 20px;
+      width: 180px;
+      background: #E8ECF1;
+      border-radius: 4px;
+      margin-bottom: 16px;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .skeleton-cards-row {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .skeleton-card {
+      flex: 1;
+      background: white;
+      border-radius: 16px;
+      border: 1px solid #E8ECF1;
+      padding: 16px;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .skeleton-card.small {
+      flex: none;
+    }
+
+    .skeleton-stacked-cards {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .skeleton-card-header {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .skeleton-avatar {
       width: 48px;
       height: 48px;
-      border-radius: 50%;
+      border-radius: 12px;
       background: #E8ECF1;
       flex-shrink: 0;
     }
 
-    .loading-text {
+    .skeleton-header-text {
       flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .skeleton-card-body {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .loading-line {
+    .skeleton-line {
       height: 12px;
       background: #E8ECF1;
       border-radius: 6px;
     }
 
-    .loading-line.short {
-      width: 30%;
+    .skeleton-line.short {
+      width: 40%;
     }
 
-    .loading-line.medium {
-      width: 50%;
+    .skeleton-line.medium {
+      width: 60%;
     }
 
-    .loading-line.long {
+    .skeleton-line.long {
       width: 100%;
+    }
+
+    .skeleton-recommendation-card {
+      background: white;
+      border-radius: 16px;
+      border: 1px solid #E8ECF1;
+      overflow: hidden;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .skeleton-recommendation-header {
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      border-bottom: 1px solid #E8ECF1;
+    }
+
+    .skeleton-recommendation-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      background: #E8ECF1;
+      flex-shrink: 0;
+    }
+
+    .skeleton-table {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .skeleton-table-row {
+      height: 40px;
+      background: #E8ECF1;
+      border-radius: 6px;
     }
 
     /* Real Data Cards - initially hidden */
@@ -1274,7 +1344,9 @@
       display: flex;
     }
 
-    .space-content.loaded .loading-card {
+    .space-content.loaded .skeleton-section-title,
+    .space-content.loaded .skeleton-cards-row,
+    .space-content.loaded .skeleton-recommendation-card {
       display: none;
     }
 
@@ -2007,31 +2079,85 @@
 
             <!-- Content with Loading Cards -->
             <div class="space-content" id="spaceContent">
-              <!-- Loading Cards -->
-              <div class="loading-card">
-                <div class="loading-avatar"></div>
-                <div class="loading-text">
-                  <div class="loading-line short"></div>
-                  <div class="loading-line medium"></div>
-                  <div class="loading-line long"></div>
+              <!-- Loading Skeleton -->
+              <!-- Section 1: Analyse Current Status Skeleton -->
+              <div class="skeleton-section-title"></div>
+              <div class="skeleton-cards-row">
+                <!-- Skeleton Card 1 -->
+                <div class="skeleton-card">
+                  <div class="skeleton-card-header">
+                    <div class="skeleton-avatar"></div>
+                    <div class="skeleton-header-text">
+                      <div class="skeleton-line short"></div>
+                      <div class="skeleton-line medium"></div>
+                    </div>
+                  </div>
+                  <div class="skeleton-card-body">
+                    <div class="skeleton-line long"></div>
+                    <div class="skeleton-line long"></div>
+                    <div class="skeleton-line long"></div>
+                  </div>
+                </div>
+
+                <!-- Skeleton Card 2 -->
+                <div class="skeleton-card">
+                  <div class="skeleton-card-header">
+                    <div class="skeleton-avatar"></div>
+                    <div class="skeleton-header-text">
+                      <div class="skeleton-line short"></div>
+                      <div class="skeleton-line medium"></div>
+                    </div>
+                  </div>
+                  <div class="skeleton-card-body">
+                    <div class="skeleton-line long"></div>
+                    <div class="skeleton-line long"></div>
+                  </div>
+                </div>
+
+                <!-- Skeleton Card 3 (Stacked) -->
+                <div class="skeleton-stacked-cards">
+                  <div class="skeleton-card small">
+                    <div class="skeleton-card-header">
+                      <div class="skeleton-avatar"></div>
+                      <div class="skeleton-header-text">
+                        <div class="skeleton-line short"></div>
+                        <div class="skeleton-line medium"></div>
+                      </div>
+                    </div>
+                    <div class="skeleton-card-body">
+                      <div class="skeleton-line long"></div>
+                    </div>
+                  </div>
+                  <div class="skeleton-card small">
+                    <div class="skeleton-card-header">
+                      <div class="skeleton-avatar"></div>
+                      <div class="skeleton-header-text">
+                        <div class="skeleton-line short"></div>
+                        <div class="skeleton-line medium"></div>
+                      </div>
+                    </div>
+                    <div class="skeleton-card-body">
+                      <div class="skeleton-line long"></div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <div class="loading-card">
-                <div class="loading-avatar"></div>
-                <div class="loading-text">
-                  <div class="loading-line short"></div>
-                  <div class="loading-line medium"></div>
-                  <div class="loading-line long"></div>
+              <!-- Section 2: Recommendation Skeleton -->
+              <div class="skeleton-section-title"></div>
+              <div class="skeleton-recommendation-card">
+                <div class="skeleton-recommendation-header">
+                  <div class="skeleton-recommendation-avatar"></div>
+                  <div class="skeleton-header-text">
+                    <div class="skeleton-line medium"></div>
+                    <div class="skeleton-line short"></div>
+                  </div>
                 </div>
-              </div>
-
-              <div class="loading-card">
-                <div class="loading-avatar"></div>
-                <div class="loading-text">
-                  <div class="loading-line short"></div>
-                  <div class="loading-line medium"></div>
-                  <div class="loading-line long"></div>
+                <div class="skeleton-table">
+                  <div class="skeleton-table-row"></div>
+                  <div class="skeleton-table-row"></div>
+                  <div class="skeleton-table-row"></div>
+                  <div class="skeleton-table-row"></div>
                 </div>
               </div>
 
