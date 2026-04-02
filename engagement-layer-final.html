@@ -1195,9 +1195,9 @@
       flex: 1;
       padding: 24px;
       overflow-y: auto;
-      background: #F8FAFB;
+      background: white;
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       gap: 20px;
       align-items: flex-start;
       align-self: stretch;
@@ -1209,10 +1209,15 @@
       background: white;
       border-radius: 16px;
       border: 1px solid #E8ECF1;
-      padding: 20px;
+      padding: 24px;
       animation: pulse 1.5s ease-in-out infinite;
       width: 100%;
-      max-width: 600px;
+      flex: 1;
+      height: 160px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 16px;
     }
 
     @keyframes pulse {
@@ -1220,42 +1225,37 @@
         opacity: 1;
       }
       50% {
-        opacity: 0.7;
+        opacity: 0.8;
       }
     }
 
-    .loading-card-header {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
     .loading-avatar {
-      width: 40px;
-      height: 40px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       background: #E8ECF1;
+      flex-shrink: 0;
     }
 
     .loading-text {
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 12px;
     }
 
     .loading-line {
       height: 12px;
       background: #E8ECF1;
-      border-radius: 4px;
+      border-radius: 6px;
     }
 
     .loading-line.short {
-      width: 40%;
+      width: 30%;
     }
 
     .loading-line.medium {
-      width: 60%;
+      width: 50%;
     }
 
     .loading-line.long {
@@ -1678,38 +1678,32 @@
             <div class="space-content">
               <!-- Loading Card 1 -->
               <div class="loading-card">
-                <div class="loading-card-header">
-                  <div class="loading-avatar"></div>
-                  <div class="loading-text">
-                    <div class="loading-line short"></div>
-                    <div class="loading-line medium"></div>
-                  </div>
+                <div class="loading-avatar"></div>
+                <div class="loading-text">
+                  <div class="loading-line short"></div>
+                  <div class="loading-line medium"></div>
+                  <div class="loading-line long"></div>
                 </div>
-                <div class="loading-line long"></div>
-                <div class="loading-line long"></div>
-                <div class="loading-line medium"></div>
               </div>
 
               <!-- Loading Card 2 -->
               <div class="loading-card">
-                <div class="loading-card-header">
-                  <div class="loading-avatar"></div>
-                  <div class="loading-text">
-                    <div class="loading-line short"></div>
-                    <div class="loading-line medium"></div>
-                  </div>
+                <div class="loading-avatar"></div>
+                <div class="loading-text">
+                  <div class="loading-line short"></div>
+                  <div class="loading-line medium"></div>
+                  <div class="loading-line long"></div>
                 </div>
-                <div class="loading-line long"></div>
-                <div class="loading-line long"></div>
               </div>
 
-              <!-- Loading Card 3 (Table style) -->
+              <!-- Loading Card 3 -->
               <div class="loading-card">
-                <div class="loading-line short" style="margin-bottom: 16px;"></div>
-                <div class="loading-line long" style="margin-bottom: 8px;"></div>
-                <div class="loading-line long" style="margin-bottom: 8px;"></div>
-                <div class="loading-line long" style="margin-bottom: 8px;"></div>
-                <div class="loading-line medium"></div>
+                <div class="loading-avatar"></div>
+                <div class="loading-text">
+                  <div class="loading-line short"></div>
+                  <div class="loading-line medium"></div>
+                  <div class="loading-line long"></div>
+                </div>
               </div>
             </div>
           </div>
