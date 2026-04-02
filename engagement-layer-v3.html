@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engagement Layer - Return Order Management</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: '72', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(119.36deg, #EDF7FF 0%, #EBEDFF 100%);
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .app-container {
+      display: flex;
+      height: 100vh;
+      gap: 0;
+    }
+
+    /* Left Sidebar */
+    .left-sidebar {
+      width: 140px;
+      background: rgba(255, 255, 255, 0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding: 20px 30px;
+      gap: 0;
+      justify-content: space-between;
+    }
+
+    .logo-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+
+    .sap-logo {
+      width: 80px;
+      height: 28px;
+    }
+
+    .nav-items-container {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .nav-item {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+
+    .nav-item:hover {
+      background: rgba(93, 54, 255, 0.08);
+    }
+
+    .nav-item.active {
+      background: rgba(93, 54, 255, 0.12);
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: -30px;
+      width: 3px;
+      height: 24px;
+      background: #5D36FF;
+      border-radius: 0 2px 2px 0;
+    }
+
+    .nav-icon {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .user-avatar:hover {
+      transform: scale(1.05);
+    }
+
+    .user-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Main Container (Center + Right panels) */
+    .main-container {
+      flex: 1;
+      display: flex;
+      gap: 12px;
+      padding: 12px 12px 12px 0;
+    }
+
+    /* Center Content Panel */
+    .center-panel {
+      flex: 1;
+      background: white;
+      border-radius: 24px 0 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      border-bottom: 1px solid #E8ECF1;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .back-btn {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: #6A7780;
+    }
+
+    .back-btn:hover {
+      background: rgba(93, 54, 255, 0.08);
+      border-color: rgba(93, 54, 255, 0.2);
+      color: #5D36FF;
+    }
+
+    .page-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #131E29;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: #6A7780;
+    }
+
+    .icon-btn:hover {
+      background: rgba(93, 54, 255, 0.08);
+      border-color: rgba(93, 54, 255, 0.2);
+      color: #5D36FF;
+    }
+
+    /* Content Area */
+    .content-area {
+      flex: 1;
+      padding: 24px;
+      overflow-y: auto;
+      background: #F8FAFB;
+    }
+
+    .content-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .order-number {
+      font-size: 20px;
+      font-weight: 700;
+      color: #131E29;
+    }
+
+    .status-badge {
+      padding: 6px 12px;
+      background: rgba(0, 176, 114, 0.1);
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #00B072;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .info-card {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid #E8ECF1;
+    }
+
+    .card-label {
+      font-size: 13px;
+      color: #6A7780;
+      margin-bottom: 8px;
+    }
+
+    .card-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: #131E29;
+    }
+
+    /* Table Section */
+    .table-section {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid #E8ECF1;
+    }
+
+    .table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .table-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #131E29;
+    }
+
+    .table-content {
+      font-size: 14px;
+      color: #6A7780;
+      line-height: 1.6;
+    }
+
+    /* Right Chat Panel */
+    .right-panel {
+      width: 380px;
+      background: white;
+      border-radius: 0 24px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #E8ECF1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chat-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #131E29;
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: #6A7780;
+    }
+
+    .close-btn:hover {
+      background: rgba(93, 54, 255, 0.08);
+      color: #5D36FF;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .message {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .message.user {
+      flex-direction: row-reverse;
+    }
+
+    .message-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .message-avatar.bot {
+      background: linear-gradient(135deg, #5D36FF 0%, #8B6AFF 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 16px;
+    }
+
+    .message-content {
+      background: #F5F7FA;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #131E29;
+      max-width: 75%;
+    }
+
+    .message.user .message-content {
+      background: rgba(93, 54, 255, 0.08);
+    }
+
+    .chat-input-area {
+      padding: 16px 20px;
+      border-top: 1px solid #E8ECF1;
+      background: white;
+    }
+
+    .chat-input-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      border: 1px solid #E8ECF1;
+      border-radius: 12px;
+      padding: 12px 16px;
+      transition: all 0.2s ease;
+    }
+
+    .chat-input-wrapper:focus-within {
+      border-color: #5D36FF;
+      box-shadow: 0 0 0 3px rgba(93, 54, 255, 0.1);
+    }
+
+    .chat-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #131E29;
+      resize: none;
+      outline: none;
+      font-family: inherit;
+      min-height: 24px;
+      max-height: 120px;
+    }
+
+    .chat-input::placeholder {
+      color: #9DA5AE;
+    }
+
+    .input-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .input-icon-btn {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: #5D36FF;
+    }
+
+    .input-icon-btn:hover {
+      background: rgba(93, 54, 255, 0.08);
+    }
+
+    .send-btn {
+      width: 32px;
+      height: 32px;
+      background: #5D36FF;
+      border: none;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .send-btn:hover {
+      background: #4A2ACC;
+    }
+
+    .send-btn:disabled {
+      background: #E8ECF1;
+      cursor: not-allowed;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #D4D8DD;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #B8BEC5;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Left Sidebar -->
+    <div class="left-sidebar">
+      <div class="logo-container">
+        <img src="engagement-layer-assets/sap-logo.png" alt="SAP" class="sap-logo">
+      </div>
+
+      <div class="nav-items-container">
+        <button class="nav-item active" title="Conversations">
+          <img src="engagement-layer-assets/conversations-icon.svg" alt="Conversations" class="nav-icon">
+        </button>
+
+        <button class="nav-item" title="Discover">
+          <img src="engagement-layer-assets/discover-icon.svg" alt="Discover" class="nav-icon">
+        </button>
+
+        <button class="nav-item" title="Spaces">
+          <img src="engagement-layer-assets/spaces-icon.svg" alt="Spaces" class="nav-icon">
+        </button>
+
+        <button class="nav-item" title="Agents">
+          <img src="engagement-layer-assets/agents-icon.svg" alt="Agents" class="nav-icon">
+        </button>
+      </div>
+
+      <div class="footer-container">
+        <div class="user-avatar">
+          <img src="engagement-layer-assets/maria-avatar.png" alt="User">
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+      <!-- Center Content Panel -->
+      <div class="center-panel">
+        <!-- Top Bar -->
+        <div class="top-bar">
+          <div class="top-left">
+            <button class="back-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <span class="page-title">Return Order 1306557 – BluePro</span>
+          </div>
+          <div class="top-right">
+            <button class="icon-btn" title="Insights">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2v20M17 7H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button class="icon-btn" title="Share">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="2" fill="none"/>
+                <circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none"/>
+                <circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </button>
+            <button class="icon-btn" title="More">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="1" fill="currentColor"/>
+                <circle cx="12" cy="5" r="1" fill="currentColor"/>
+                <circle cx="12" cy="19" r="1" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+          <div class="content-header">
+            <h2 class="order-number">Return Order 1306557</h2>
+            <span class="status-badge">● In Progress</span>
+          </div>
+
+          <!-- Cards Grid -->
+          <div class="cards-grid">
+            <div class="info-card">
+              <div class="card-label">Recommended Tasks</div>
+              <div class="card-value">3 tasks</div>
+            </div>
+            <div class="info-card">
+              <div class="card-label">Matthews - Insights</div>
+              <div class="card-value">0.49% ↑</div>
+            </div>
+            <div class="info-card">
+              <div class="card-label">Processing time</div>
+              <div class="card-value">1.25% ↓ 7.05</div>
+            </div>
+            <div class="info-card">
+              <div class="card-label">Return Order</div>
+              <div class="card-value">Description</div>
+            </div>
+          </div>
+
+          <!-- Table Section -->
+          <div class="table-section">
+            <div class="table-header">
+              <h3 class="table-title">Return Reason Summary</h3>
+            </div>
+            <div class="table-content">
+              This view shows the return status for customer 2306557 - BluePro
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Chat Panel -->
+      <div class="right-panel">
+        <!-- Chat Header -->
+        <div class="chat-header">
+          <div class="chat-title">Search Open Return</div>
+          <button class="close-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Chat Messages -->
+        <div class="chat-messages">
+          <div class="message">
+            <div class="message-avatar bot">
+              <img src="engagement-layer-assets/diamond.svg" alt="Bot" style="width: 16px; height: 16px;">
+            </div>
+            <div class="message-content">
+              Sure, I'm finding all return order with status open, that I could find 7 return orders are you ok for product search now set to
+            </div>
+          </div>
+
+          <div class="message user">
+            <div class="message-avatar">
+              <img src="engagement-layer-assets/maria-avatar.png" alt="User" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+            </div>
+            <div class="message-content">
+              Show the the top open return orders for product search are set for
+            </div>
+          </div>
+
+          <div class="message">
+            <div class="message-avatar bot">
+              <img src="engagement-layer-assets/diamond.svg" alt="Bot" style="width: 16px; height: 16px;">
+            </div>
+            <div class="message-content">
+              What type of open, return can call have return orders for product search are set for
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat Input -->
+        <div class="chat-input-area">
+          <div class="chat-input-wrapper">
+            <textarea class="chat-input" placeholder="Ask Joule anything..." rows="1"></textarea>
+            <div class="input-actions">
+              <button class="input-icon-btn" title="Attach file">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button class="input-icon-btn" title="Audio">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="4" y="4" width="3" height="16" rx="1.5" fill="currentColor"/>
+                  <rect x="10.5" y="7" width="3" height="10" rx="1.5" fill="currentColor"/>
+                  <rect x="17" y="2" width="3" height="20" rx="1.5" fill="currentColor"/>
+                </svg>
+              </button>
+              <button class="send-btn" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Auto-resize textarea
+    const chatInput = document.querySelector('.chat-input');
+    const sendBtn = document.querySelector('.send-btn');
+
+    chatInput.addEventListener('input', function() {
+      this.style.height = 'auto';
+      this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+      sendBtn.disabled = this.value.trim() === '';
+    });
+
+    // Handle send button
+    sendBtn.addEventListener('click', function() {
+      if (chatInput.value.trim()) {
+        console.log('Sending:', chatInput.value);
+        chatInput.value = '';
+        chatInput.style.height = 'auto';
+        sendBtn.disabled = true;
+      }
+    });
+
+    // Handle Enter key
+    chatInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        if (this.value.trim()) {
+          sendBtn.click();
+        }
+      }
+    });
+
+    // Navigation interactions
+    const navItems = document.querySelectorAll('.nav-item');
+    navItems.forEach(item => {
+      item.addEventListener('click', function() {
+        navItems.forEach(i => i.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
