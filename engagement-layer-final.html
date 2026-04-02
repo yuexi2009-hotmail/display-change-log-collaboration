@@ -320,7 +320,7 @@
       flex-shrink: 0;
     }
 
-    /* Special fullscreen button with double layer */
+    /* Special fullscreen button */
     .fullscreen-btn {
       display: flex;
       padding: 18px;
@@ -331,6 +331,11 @@
       background: #F8F6FF;
       border: none;
       cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .fullscreen-btn:hover {
+      background: rgba(93, 54, 255, 0.12);
     }
 
     .fullscreen-btn svg {
@@ -342,23 +347,29 @@
     /* Grouped buttons container (More + Share) */
     .grouped-buttons {
       display: flex;
-      padding: 18px;
+      padding: 0;
       align-items: center;
-      gap: 18px;
+      gap: 0;
       border-radius: 100px;
       background: #F8F6FF;
     }
 
     .grouped-buttons .icon-btn {
       display: flex;
-      padding: 0;
+      padding: 18px;
       width: auto;
       height: auto;
       justify-content: center;
       align-items: center;
-      border-radius: 0;
+      border-radius: 100px;
       background: transparent;
       border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .grouped-buttons .icon-btn:hover {
+      background: rgba(93, 54, 255, 0.12);
     }
 
     .grouped-buttons .icon-btn svg {
@@ -408,6 +419,11 @@
       justify-content: center;
       padding: 40px;
       overflow-y: auto;
+    }
+
+    /* Chat mode: content starts from top */
+    .content-area.chat-mode {
+      justify-content: flex-start;
     }
 
     .greeting-section {
@@ -571,7 +587,7 @@
     .chat-messages-container {
       flex: 1;
       overflow-y: auto;
-      padding: 20px 0;
+      padding: 60px 0 20px 0;
       display: flex;
       flex-direction: column;
       gap: 24px;
@@ -902,15 +918,18 @@
       border: 1px solid rgba(217, 217, 217, 0.48);
       background: #FFF;
       box-shadow: 0 2px 6px 0 rgba(34, 53, 72, 0.06);
+      position: relative;
     }
 
     .space-loading-progress {
+      position: absolute;
+      left: 17px;
+      top: 16px;
       width: 353px;
       height: 4px;
       background: #E6E6E6;
       border-radius: 2px;
       overflow: hidden;
-      order: -1;
     }
 
     .space-loading-bar {
@@ -921,10 +940,15 @@
       transition: width 0.3s ease;
     }
 
-    .space-loading-text {
+    .space-loading-header {
       display: flex;
+      flex-direction: row;
       align-items: center;
       gap: 12px;
+      width: 100%;
+    }
+
+    .space-loading-text {
       color: #131E29;
       font-family: '72', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       font-size: 14px;
@@ -936,7 +960,12 @@
     .space-loading-icon {
       width: 24px;
       height: 24px;
-      order: -1;
+      flex-shrink: 0;
+    }
+
+    .space-loading-icon svg {
+      width: 24px;
+      height: 24px;
     }
 
     /* Space Card - Created State */
@@ -962,15 +991,14 @@
 
     .space-created-icon {
       display: flex;
-      max-width: 32px;
-      max-height: 32px;
+      width: 32px;
+      height: 32px;
       padding: 8px;
-      align-items: flex-start;
-      gap: 10px;
-      flex: 1 0 0;
-      border-radius: 4px;
-      border: 1px solid #E0DBF5;
-      background: #F5F2FF;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      border: 1px solid #DED3FF;
+      background: #DED3FF;
       flex-shrink: 0;
     }
 
@@ -1298,6 +1326,12 @@
         bottomInputArea.style.display = 'flex';
       }
 
+      // Add chat-mode class to content-area
+      const contentArea = document.querySelector('.content-area');
+      if (contentArea) {
+        contentArea.classList.add('chat-mode');
+      }
+
       // 在对话模式下隐藏分组按钮和全屏按钮
       const groupedButtons = document.querySelector('.grouped-buttons');
       const fullscreenBtn = document.querySelector('.fullscreen-btn');
@@ -1431,6 +1465,9 @@
       // Transition to loading state
       spaceCard.classList.add('loading');
       spaceCard.innerHTML = `
+        <div class="space-loading-progress">
+          <div class="space-loading-bar" style="width: 0%; height: 100%; border-radius: 2px; transition: width 2s ease-out;"></div>
+        </div>
         <div class="space-loading-header">
           <div class="space-loading-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1446,9 +1483,6 @@
             </svg>
           </div>
           <div class="space-loading-text">Creating Space...</div>
-        </div>
-        <div class="space-loading-progress">
-          <div class="space-loading-bar" style="width: 0%; height: 100%; border-radius: 2px; transition: width 2s ease-out;"></div>
         </div>
       `;
 
@@ -1466,9 +1500,11 @@
         spaceCard.classList.add('created');
         spaceCard.innerHTML = `
           <div class="space-created-header">
-            <svg width="24" height="24" viewBox="0 0 18.2255 18.669" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M11.685 0.71235C10.1018 -0.23745 8.12375 -0.23745 6.5405 0.71235L1.45651 3.76313C-0.485317 4.92837 -0.485313 7.74243 1.45651 8.90766L2.16789 9.33454L1.45651 9.76118C-0.485506 10.9264 -0.485503 13.7415 1.45651 14.9067L6.5405 17.9565C8.12386 18.9065 10.1017 18.9065 11.685 17.9565L16.769 14.9067C18.711 13.7415 18.711 10.9264 16.769 9.76118L16.0575 9.33461L16.769 8.90766C18.7108 7.74243 18.7108 4.92836 16.769 3.76313L11.685 0.71235ZM2.48581 11.476L4.11129 10.5007L6.5405 11.9584C8.12375 12.9082 10.1018 12.9082 11.685 11.9584L14.114 10.5009L15.7397 11.476C16.3871 11.8644 16.3871 12.8034 15.7397 13.1918L10.6567 16.2416C9.70666 16.8117 8.51887 16.8117 7.56882 16.2416L2.48581 13.1918C1.83847 12.8034 1.83847 11.8644 2.48581 11.476ZM7.56882 2.42719C8.51887 1.85717 9.70666 1.85717 10.6567 2.42719L15.7397 5.47797C16.3871 5.86638 16.3871 6.80442 15.7397 7.19282L10.6567 10.2436C9.70666 10.8136 8.51887 10.8136 7.56882 10.2436L2.48581 7.19282C1.83847 6.80441 1.83847 5.86638 2.48581 5.47797L7.56882 2.42719Z" fill="#5D36FF"/>
-            </svg>
+            <div class="space-created-icon">
+              <svg width="16" height="16" viewBox="0 0 18.2255 18.669" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11.685 0.71235C10.1018 -0.23745 8.12375 -0.23745 6.5405 0.71235L1.45651 3.76313C-0.485317 4.92837 -0.485313 7.74243 1.45651 8.90766L2.16789 9.33454L1.45651 9.76118C-0.485506 10.9264 -0.485503 13.7415 1.45651 14.9067L6.5405 17.9565C8.12386 18.9065 10.1017 18.9065 11.685 17.9565L16.769 14.9067C18.711 13.7415 18.711 10.9264 16.769 9.76118L16.0575 9.33461L16.769 8.90766C18.7108 7.74243 18.7108 4.92836 16.769 3.76313L11.685 0.71235ZM2.48581 11.476L4.11129 10.5007L6.5405 11.9584C8.12375 12.9082 10.1018 12.9082 11.685 11.9584L14.114 10.5009L15.7397 11.476C16.3871 11.8644 16.3871 12.8034 15.7397 13.1918L10.6567 16.2416C9.70666 16.8117 8.51887 16.8117 7.56882 16.2416L2.48581 13.1918C1.83847 12.8034 1.83847 11.8644 2.48581 11.476ZM7.56882 2.42719C8.51887 1.85717 9.70666 1.85717 10.6567 2.42719L15.7397 5.47797C16.3871 5.86638 16.3871 6.80442 15.7397 7.19282L10.6567 10.2436C9.70666 10.8136 8.51887 10.8136 7.56882 10.2436L2.48581 7.19282C1.83847 6.80441 1.83847 5.86638 2.48581 5.47797L7.56882 2.42719Z" fill="#5D36FF"/>
+              </svg>
+            </div>
             <div class="space-created-content">
               <div class="space-created-title">New Space created</div>
               <div class="space-created-subtitle">Return order management/Fixed bin assignment</div>
