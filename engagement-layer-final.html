@@ -1482,6 +1482,48 @@
       width: 100%;
     }
 
+    .space-recommendation-header {
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      background: white;
+    }
+
+    .space-recommendation-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      background: #C2FCEE;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .space-recommendation-title-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .space-recommendation-main-title {
+      font-family: '72', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #131E29;
+      line-height: normal;
+    }
+
+    .space-recommendation-subtitle {
+      font-family: '72', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      color: #556B82;
+      line-height: normal;
+    }
+
     .space-recommendation-table {
       padding: 0 16px 16px 16px;
       background: white;
@@ -2127,6 +2169,22 @@
               <!-- Recommendation -->
               <div class="space-section-title">Recommendation</div>
               <div class="space-recommendation-card">
+                <!-- Card Header -->
+                <div class="space-recommendation-header">
+                  <div class="space-recommendation-avatar">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" stroke="#046C7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      <polyline points="3.27 6.96 12 12.01 20.73 6.96" stroke="#046C7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      <line x1="12" y1="22.08" x2="12" y2="12" stroke="#046C7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <div class="space-recommendation-title-area">
+                    <div class="space-recommendation-main-title">New Fixed Bin Assignment Recommendation</div>
+                    <div class="space-recommendation-subtitle">Product TG 21</div>
+                  </div>
+                </div>
+
+                <!-- Table -->
                   <div class="space-recommendation-table">
                     <table>
                       <thead>
@@ -2141,27 +2199,27 @@
                       </thead>
                       <tbody>
                         <tr>
-                          <td><span class="option-badge recommended">1</span></td>
-                          <td>SF01-05-12</td>
-                          <td>Fixed</td>
-                          <td>A</td>
-                          <td>High accessibility, near packing area</td>
+                          <td>1</td>
+                          <td>SF01-01-03</td>
+                          <td>0011</td>
+                          <td>002</td>
+                          <td>Not confirmed</td>
                           <td><button class="action-link">Select</button></td>
                         </tr>
                         <tr>
-                          <td><span class="option-badge">2</span></td>
-                          <td>SF02-03-08</td>
-                          <td>Fixed</td>
-                          <td>B</td>
-                          <td>Medium accessibility, optimal for batch picking</td>
+                          <td>1</td>
+                          <td>SF01-01-12</td>
+                          <td>0012</td>
+                          <td>001</td>
+                          <td>Not confirmed</td>
                           <td><button class="action-link">Select</button></td>
                         </tr>
                         <tr>
-                          <td><span class="option-badge">3</span></td>
-                          <td>SF01-08-15</td>
-                          <td>Fixed</td>
-                          <td>A</td>
-                          <td>Available capacity, good for overflow</td>
+                          <td>1</td>
+                          <td>SF01-01-34</td>
+                          <td>0012</td>
+                          <td>001</td>
+                          <td>Not confirmed</td>
                           <td><button class="action-link">Select</button></td>
                         </tr>
                       </tbody>
