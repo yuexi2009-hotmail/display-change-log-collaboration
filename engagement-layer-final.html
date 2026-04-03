@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Engagement Layer - SAP Joule</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <style>
     * {
       margin: 0;
@@ -1431,6 +1432,13 @@
       border: 1px solid rgba(0, 0, 0, 0);
       box-shadow: 0 0 2px 0 rgba(34, 53, 72, 0.2), 0 2px 4px 0 rgba(34, 53, 72, 0.2);
       overflow: hidden;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .data-card.wide {
+      grid-column: 1 / -1;
     }
 
     .data-card-header {
@@ -1487,6 +1495,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      flex: 1;
     }
 
     .data-field {
@@ -1605,9 +1614,21 @@
     /* Space View - Cards Row */
     .space-cards-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 16px;
       width: 100%;
+    }
+
+    @media (max-width: 1200px) {
+      .space-cards-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .space-cards-row {
+        grid-template-columns: 1fr;
+      }
     }
 
     /* Space View - Stacked Cards Container (for Pending Orders + Sales Forecast) */
@@ -2836,7 +2857,7 @@
                 const spaceCardsRow = document.querySelector('.space-cards-row');
                 if (spaceCardsRow) {
                   const salesCard = `
-                    <div class="data-card" style="animation: fadeIn 0.5s ease-out;">
+                    <div class="data-card wide" style="animation: fadeIn 0.5s ease-out; height: 230px;">
                       <div class="data-card-header">
                         <div class="data-card-avatar green">
                           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -2853,92 +2874,96 @@
                           <div class="data-card-subtitle">Oct 2025 - Mar 2026</div>
                         </div>
                       </div>
-                      <div class="data-card-content" style="height: 220px;">
+                      <div class="data-card-content" style="flex: 1; padding-bottom: 16px;">
                         <canvas id="salesTrendChart" style="width: 100%; height: 100%;"></canvas>
                       </div>
                     </div>
                   `;
                   spaceCardsRow.insertAdjacentHTML('beforeend', salesCard);
 
-                  // Draw line chart
+                  // Draw interactive line chart using Chart.js
                   setTimeout(() => {
                     const canvas = document.getElementById('salesTrendChart');
-                    if (canvas) {
-                      const ctx = canvas.getContext('2d');
-                      const dpr = window.devicePixelRatio || 1;
-
-                      // Set actual canvas size
-                      const rect = canvas.getBoundingClientRect();
-                      canvas.width = rect.width * dpr;
-                      canvas.height = rect.height * dpr;
-                      ctx.scale(dpr, dpr);
-
-                      // Use display size for drawing
-                      const width = rect.width;
-                      const height = rect.height;
-
-                      const data = [120, 145, 135, 168, 180, 195];
-                      const labels = ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
-                      const max = Math.max(...data) * 1.15;
-                      const padding = { left: 30, right: 30, top: 30, bottom: 40 };
-                      const chartHeight = height - padding.top - padding.bottom;
-                      const chartWidth = width - padding.left - padding.right;
-                      const stepX = chartWidth / (data.length - 1);
-
-                      // Draw grid lines
-                      ctx.strokeStyle = '#F0F2F5';
-                      ctx.lineWidth = 1;
-                      for (let i = 0; i <= 4; i++) {
-                        const y = padding.top + (chartHeight / 4) * i;
-                        ctx.beginPath();
-                        ctx.moveTo(padding.left, y);
-                        ctx.lineTo(width - padding.right, y);
-                        ctx.stroke();
-                      }
-
-                      // Draw line
-                      ctx.strokeStyle = '#046C7A';
-                      ctx.lineWidth = 2;
-                      ctx.lineCap = 'round';
-                      ctx.lineJoin = 'round';
-                      ctx.beginPath();
-                      data.forEach((value, index) => {
-                        const x = padding.left + stepX * index;
-                        const y = padding.top + chartHeight - (value / max * chartHeight);
-                        if (index === 0) {
-                          ctx.moveTo(x, y);
-                        } else {
-                          ctx.lineTo(x, y);
+                    if (canvas && typeof Chart !== 'undefined') {
+                      new Chart(canvas, {
+                        type: 'line',
+                        data: {
+                          labels: ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'],
+                          datasets: [{
+                            label: 'Sales (K)',
+                            data: [120, 145, 135, 168, 180, 195],
+                            borderColor: '#046C7A',
+                            backgroundColor: 'rgba(4, 108, 122, 0.1)',
+                            borderWidth: 2,
+                            pointRadius: 4,
+                            pointBackgroundColor: '#046C7A',
+                            pointBorderColor: '#046C7A',
+                            pointHoverRadius: 6,
+                            pointHoverBackgroundColor: '#046C7A',
+                            pointHoverBorderColor: '#fff',
+                            pointHoverBorderWidth: 2,
+                            tension: 0.3,
+                            fill: false
+                          }]
+                        },
+                        options: {
+                          responsive: true,
+                          maintainAspectRatio: false,
+                          plugins: {
+                            legend: {
+                              display: false
+                            },
+                            tooltip: {
+                              backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                              titleColor: '#1D2D3E',
+                              bodyColor: '#046C7A',
+                              borderColor: '#E8ECF1',
+                              borderWidth: 1,
+                              padding: 12,
+                              displayColors: false,
+                              callbacks: {
+                                label: function(context) {
+                                  return context.parsed.y + 'K units';
+                                }
+                              }
+                            }
+                          },
+                          scales: {
+                            x: {
+                              grid: {
+                                display: false
+                              },
+                              ticks: {
+                                font: {
+                                  family: '72',
+                                  size: 11
+                                },
+                                color: '#556B82'
+                              }
+                            },
+                            y: {
+                              beginAtZero: false,
+                              grid: {
+                                color: '#F0F2F5',
+                                drawBorder: false
+                              },
+                              ticks: {
+                                font: {
+                                  family: '72',
+                                  size: 11
+                                },
+                                color: '#556B82',
+                                callback: function(value) {
+                                  return value + 'K';
+                                }
+                              }
+                            }
+                          },
+                          interaction: {
+                            intersect: false,
+                            mode: 'index'
+                          }
                         }
-                      });
-                      ctx.stroke();
-
-                      // Draw points and values
-                      ctx.fillStyle = '#046C7A';
-                      ctx.font = 'bold 12px "72"';
-                      ctx.textAlign = 'center';
-                      data.forEach((value, index) => {
-                        const x = padding.left + stepX * index;
-                        const y = padding.top + chartHeight - (value / max * chartHeight);
-
-                        // Point
-                        ctx.beginPath();
-                        ctx.arc(x, y, 4, 0, Math.PI * 2);
-                        ctx.fill();
-
-                        // Value label
-                        ctx.fillStyle = '#1D2D3E';
-                        ctx.fillText(value + 'K', x, y - 10);
-                        ctx.fillStyle = '#046C7A';
-                      });
-
-                      // Draw month labels
-                      ctx.fillStyle = '#556B82';
-                      ctx.font = '12px "72"';
-                      ctx.textAlign = 'center';
-                      labels.forEach((label, index) => {
-                        const x = padding.left + stepX * index;
-                        ctx.fillText(label, x, height - 15);
                       });
                     }
                   }, 100);
