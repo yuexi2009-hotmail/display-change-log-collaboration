@@ -1817,6 +1817,33 @@
       white-space: pre-wrap;
     }
 
+    /* Bot message styles */
+    .space-chat-content .bot-message {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .space-chat-content .bot-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #5D36FF 0%, #8B6AFF 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .space-chat-content .bot-message-content {
+      color: var(--sapAssistant_Answer_TextColor, #1D2D3E);
+      font-family: '72', sans-serif;
+      font-size: 12px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 18px; /* 150% */
+    }
+
     .space-chat-input {
       padding: 16px 20px;
       border-top: 1px solid #E8ECF1;
@@ -2425,8 +2452,8 @@
               </div>
 
               <!-- Recommendation -->
-              <div class="space-section-title">Recommendation</div>
-              <div class="space-recommendation-card">
+              <div class="space-section-title" id="recommendationTitle" style="display: none;">Recommendation</div>
+              <div class="space-recommendation-card" id="recommendationCard" style="display: none;">
                 <!-- Card Header -->
                 <div class="space-recommendation-header">
                   <div class="space-recommendation-avatar">
@@ -2737,7 +2764,190 @@
           spaceContent.classList.add('loaded');
           spaceDataCards.classList.add('loaded');
         }
+
+        // AI automatically sends message after cards are loaded
+        setTimeout(() => {
+          const spaceChatMessages = document.getElementById('spaceChatMessages');
+          if (spaceChatMessages) {
+            const aiMessage = `
+              <div class="message-group">
+                <div class="bot-message">
+                  <div class="bot-avatar">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M8 0.9375L2.9375 3.46875V7C3.71875 10.5312 5.75 12.8438 8 13.9062C10.25 12.8438 12.2812 10.5312 13.0625 7V3.46875L8 0.9375Z" fill="white"/>
+                    </svg>
+                  </div>
+                  <div class="bot-message-content">
+                    I have compiled the data for TG 21 to begin the analysis. Please review the current dataset. Would you like to include any additional data points before I proceed?
+                  </div>
+                </div>
+              </div>
+            `;
+            spaceChatMessages.insertAdjacentHTML('beforeend', aiMessage);
+
+            // Scroll to bottom
+            spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
+          }
+        }, 500);
       }, 2000);
+
+      // Setup Space View input handler
+      const spaceInput = document.querySelector('.space-chat-input-wrapper input');
+      const spaceSendBtn = document.querySelector('.space-send-btn');
+
+      if (spaceInput && spaceSendBtn) {
+        const handleSpaceSend = () => {
+          const text = spaceInput.value.trim();
+          if (text) {
+            // Add user message to space chat
+            const spaceChatMessages = document.getElementById('spaceChatMessages');
+            if (spaceChatMessages) {
+              const userMessage = `
+                <div class="message-group">
+                  <div class="user-message">${text}</div>
+                </div>
+              `;
+              spaceChatMessages.insertAdjacentHTML('beforeend', userMessage);
+              spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
+            }
+
+            // Check if user is asking for sales data / trend
+            if (text.toLowerCase().includes('sales data') || text.toLowerCase().includes('sales') && text.toLowerCase().includes('trend')) {
+              // AI response
+              setTimeout(() => {
+                const aiResponse = `
+                  <div class="message-group">
+                    <div class="bot-message">
+                      <div class="bot-avatar">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M8 0.9375L2.9375 3.46875V7C3.71875 10.5312 5.75 12.8438 8 13.9062C10.25 12.8438 12.2812 10.5312 13.0625 7V3.46875L8 0.9375Z" fill="white"/>
+                        </svg>
+                      </div>
+                      <div class="bot-message-content">
+                        I'll add the sales trend data for the past 6 months to the analysis. Updating the module now...
+                      </div>
+                    </div>
+                  </div>
+                `;
+                spaceChatMessages.insertAdjacentHTML('beforeend', aiResponse);
+                spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
+              }, 500);
+
+              // Add new card with sales trend chart
+              setTimeout(() => {
+                const spaceCardsRow = document.querySelector('.space-cards-row');
+                if (spaceCardsRow) {
+                  const salesCard = `
+                    <div class="space-data-card" style="animation: fadeIn 0.5s ease-out;">
+                      <div class="data-card-header">
+                        <div class="data-card-avatar green">
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 3v18h18" stroke="#00B072" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M18 8l-4 4-3-3-4 4" stroke="#00B072" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        </div>
+                        <div class="data-card-title-area">
+                          <div class="data-card-title">Sales Trend (6 Months)</div>
+                          <div class="data-card-subtitle">Oct 2025 - Mar 2026</div>
+                        </div>
+                      </div>
+                      <div class="data-card-content">
+                        <canvas id="salesTrendChart" style="width: 100%; height: 180px;"></canvas>
+                      </div>
+                    </div>
+                  `;
+                  spaceCardsRow.insertAdjacentHTML('beforeend', salesCard);
+
+                  // Draw simple line chart
+                  setTimeout(() => {
+                    const canvas = document.getElementById('salesTrendChart');
+                    if (canvas) {
+                      const ctx = canvas.getContext('2d');
+                      canvas.width = canvas.offsetWidth * 2;
+                      canvas.height = 360;
+
+                      const data = [120, 145, 135, 168, 180, 195];
+                      const labels = ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
+                      const max = Math.max(...data);
+                      const padding = 40;
+                      const chartHeight = canvas.height - padding * 2;
+                      const chartWidth = canvas.width - padding * 2;
+                      const stepX = chartWidth / (data.length - 1);
+
+                      // Draw grid lines
+                      ctx.strokeStyle = '#E8ECF1';
+                      ctx.lineWidth = 1;
+                      for (let i = 0; i <= 5; i++) {
+                        const y = padding + (chartHeight / 5) * i;
+                        ctx.beginPath();
+                        ctx.moveTo(padding, y);
+                        ctx.lineTo(canvas.width - padding, y);
+                        ctx.stroke();
+                      }
+
+                      // Draw line
+                      ctx.strokeStyle = '#00B072';
+                      ctx.lineWidth = 3;
+                      ctx.beginPath();
+                      data.forEach((value, index) => {
+                        const x = padding + stepX * index;
+                        const y = padding + chartHeight - (value / max * chartHeight);
+                        if (index === 0) {
+                          ctx.moveTo(x, y);
+                        } else {
+                          ctx.lineTo(x, y);
+                        }
+                      });
+                      ctx.stroke();
+
+                      // Draw points
+                      ctx.fillStyle = '#00B072';
+                      data.forEach((value, index) => {
+                        const x = padding + stepX * index;
+                        const y = padding + chartHeight - (value / max * chartHeight);
+                        ctx.beginPath();
+                        ctx.arc(x, y, 6, 0, Math.PI * 2);
+                        ctx.fill();
+                      });
+
+                      // Draw labels
+                      ctx.fillStyle = '#6A7780';
+                      ctx.font = '24px "72"';
+                      ctx.textAlign = 'center';
+                      labels.forEach((label, index) => {
+                        const x = padding + stepX * index;
+                        ctx.fillText(label, x, canvas.height - 10);
+                      });
+
+                      // Draw values
+                      ctx.fillStyle = '#131E29';
+                      ctx.font = 'bold 24px "72"';
+                      data.forEach((value, index) => {
+                        const x = padding + stepX * index;
+                        const y = padding + chartHeight - (value / max * chartHeight) - 15;
+                        ctx.fillText(value + 'K', x, y);
+                      });
+                    }
+                  }, 100);
+                }
+              }, 1500);
+            }
+
+            spaceInput.value = '';
+          }
+        };
+
+        // Enter key handler
+        spaceInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            handleSpaceSend();
+          }
+        });
+
+        // Send button handler
+        spaceSendBtn.addEventListener('click', handleSpaceSend);
+      }
     }
 
     function addUserMessage(text) {
