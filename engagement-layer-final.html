@@ -4,7 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Engagement Layer - SAP Joule</title>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- SAP UI5 Library -->
+  <script id="sap-ui-bootstrap"
+    src="https://sdk.openui5.org/resources/sap-ui-core.js"
+    data-sap-ui-theme="sap_horizon"
+    data-sap-ui-libs="sap.m,sap.suite.ui.microchart"
+    data-sap-ui-compatVersion="edge"
+    data-sap-ui-async="true"
+    data-sap-ui-preload="async">
+  </script>
+
   <style>
     * {
       margin: 0;
@@ -2878,97 +2888,60 @@
                         </div>
                       </div>
                       <div class="data-card-content" style="flex: 1; padding-bottom: 16px;">
-                        <canvas id="salesTrendChart" style="width: 100%; height: 100%;"></canvas>
+                        <div id="salesTrendChart" style="width: 100%; height: 100%;"></div>
                       </div>
                     </div>
                   `;
                   spaceCardsRow.insertAdjacentHTML('beforeend', salesCard);
 
-                  // Draw interactive line chart using Chart.js
+                  // Create SAP UI5 InteractiveLineChart
                   setTimeout(() => {
-                    const canvas = document.getElementById('salesTrendChart');
-                    if (canvas && typeof Chart !== 'undefined') {
-                      new Chart(canvas, {
-                        type: 'line',
-                        data: {
-                          labels: ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'],
-                          datasets: [{
-                            label: 'Sales (K)',
-                            data: [120, 145, 135, 168, 180, 195],
-                            borderColor: '#046C7A',
-                            backgroundColor: 'rgba(4, 108, 122, 0.1)',
-                            borderWidth: 2,
-                            pointRadius: 4,
-                            pointBackgroundColor: '#046C7A',
-                            pointBorderColor: '#046C7A',
-                            pointHoverRadius: 6,
-                            pointHoverBackgroundColor: '#046C7A',
-                            pointHoverBorderColor: '#fff',
-                            pointHoverBorderWidth: 2,
-                            tension: 0.3,
-                            fill: false
-                          }]
-                        },
-                        options: {
-                          responsive: true,
-                          maintainAspectRatio: false,
-                          plugins: {
-                            legend: {
-                              display: false
-                            },
-                            tooltip: {
-                              backgroundColor: 'rgba(255, 255, 255, 0.95)',
-                              titleColor: '#1D2D3E',
-                              bodyColor: '#046C7A',
-                              borderColor: '#E8ECF1',
-                              borderWidth: 1,
-                              padding: 12,
-                              displayColors: false,
-                              callbacks: {
-                                label: function(context) {
-                                  return context.parsed.y + 'K units';
-                                }
-                              }
-                            }
-                          },
-                          scales: {
-                            x: {
-                              grid: {
-                                display: false
-                              },
-                              ticks: {
-                                font: {
-                                  family: '72',
-                                  size: 11
-                                },
-                                color: '#556B82'
-                              }
-                            },
-                            y: {
-                              beginAtZero: false,
-                              grid: {
-                                color: '#F0F2F5',
-                                drawBorder: false
-                              },
-                              ticks: {
-                                font: {
-                                  family: '72',
-                                  size: 11
-                                },
-                                color: '#556B82',
-                                callback: function(value) {
-                                  return value + 'K';
-                                }
-                              }
-                            }
-                          },
-                          interaction: {
-                            intersect: false,
-                            mode: 'index'
-                          }
-                        }
-                      });
-                    }
+                    sap.ui.require([
+                      "sap/suite/ui/microchart/InteractiveLineChart",
+                      "sap/suite/ui/microchart/InteractiveLineChartPoint"
+                    ], function(InteractiveLineChart, InteractiveLineChartPoint) {
+                      const chartContainer = document.getElementById('salesTrendChart');
+
+                      if (chartContainer) {
+                        const chart = new InteractiveLineChart({
+                          selectionEnabled: true,
+                          points: [
+                            new InteractiveLineChartPoint({
+                              label: "Oct",
+                              value: 120,
+                              displayedValue: "120K"
+                            }),
+                            new InteractiveLineChartPoint({
+                              label: "Nov",
+                              value: 145,
+                              displayedValue: "145K"
+                            }),
+                            new InteractiveLineChartPoint({
+                              label: "Dec",
+                              value: 135,
+                              displayedValue: "135K"
+                            }),
+                            new InteractiveLineChartPoint({
+                              label: "Jan",
+                              value: 168,
+                              displayedValue: "168K"
+                            }),
+                            new InteractiveLineChartPoint({
+                              label: "Feb",
+                              value: 180,
+                              displayedValue: "180K"
+                            }),
+                            new InteractiveLineChartPoint({
+                              label: "Mar",
+                              value: 195,
+                              displayedValue: "195K"
+                            })
+                          ]
+                        });
+
+                        chart.placeAt(chartContainer);
+                      }
+                    });
                   }, 100);
                 }
               }, 1500);
