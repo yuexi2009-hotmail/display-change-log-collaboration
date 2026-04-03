@@ -1670,14 +1670,19 @@
     }
 
     .space-recommendation-avatar {
-      width: 64px;
-      height: 64px;
+      width: 48px;
+      height: 48px;
       border-radius: 12px;
       background: #C2FCEE;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+    }
+
+    .space-recommendation-avatar svg {
+      width: 20px;
+      height: 20px;
     }
 
     .space-recommendation-title-area {
@@ -1722,7 +1727,7 @@
       text-align: left;
       font-family: '72', sans-serif;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 600;
       color: #131E29;
     }
 
@@ -1731,8 +1736,13 @@
       font-family: '72', sans-serif;
       font-size: 14px;
       font-weight: 400;
-      color: #556B82;
+      color: #131E29;
       border-bottom: 1px solid #E8ECF1;
+    }
+
+    /* Action column keeps link color */
+    .space-recommendation-table td:last-child {
+      color: inherit;
     }
 
     .space-recommendation-table tbody tr:last-child td {
@@ -1882,16 +1892,19 @@
       cursor: pointer;
       transition: all 0.2s ease;
       border-radius: 8px;
+      color: #6A7780;
     }
 
     .space-chat-content .ai-action-btn svg {
       width: 16px;
       height: 16px;
       flex-shrink: 0;
+      stroke: currentColor;
     }
 
     .space-chat-content .ai-action-btn:hover {
       background: rgba(93, 54, 255, 0.08);
+      color: #5D36FF;
     }
 
     .space-chat-input {
@@ -2756,6 +2769,14 @@
       const spaceView = document.getElementById('spaceView');
       if (spaceView) {
         spaceView.style.display = 'flex';
+      }
+
+      // Disable "View Space" button since we're already in Space View
+      const viewSpaceBtn = document.querySelector('.space-view-button');
+      if (viewSpaceBtn) {
+        viewSpaceBtn.disabled = true;
+        viewSpaceBtn.style.opacity = '0.5';
+        viewSpaceBtn.style.cursor = 'not-allowed';
       }
 
       // Reset loading state (show skeleton, hide real cards)
