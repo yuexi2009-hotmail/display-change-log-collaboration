@@ -1225,29 +1225,40 @@
     }
 
     .skeleton-cards-row {
-      display: flex;
-      gap: 20px;
-      margin-bottom: 26px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 1200px) {
+      .skeleton-cards-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .skeleton-cards-row {
+        grid-template-columns: 1fr;
+      }
     }
 
     .skeleton-card {
-      flex: 1;
       background: white;
       border-radius: 16px;
       border: 1px solid rgba(0, 0, 0, 0);
       box-shadow: 0 0 2px 0 rgba(34, 53, 72, 0.2), 0 2px 4px 0 rgba(34, 53, 72, 0.2);
       overflow: hidden;
-    }
-
-    .skeleton-card.small {
-      flex: none;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
     }
 
     .skeleton-stacked-cards {
-      flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 16px;
+      height: 100%;
     }
 
     .skeleton-card-header {
@@ -2289,9 +2300,9 @@
                 </div>
               </div>
 
-              <!-- Section 2: Recommendation Skeleton -->
-              <div class="skeleton-section-title"></div>
-              <div class="skeleton-recommendation-card">
+              <!-- Section 2: Recommendation Skeleton (hidden by default) -->
+              <div class="skeleton-section-title" style="display: none;"></div>
+              <div class="skeleton-recommendation-card" style="display: none;">
                 <div class="skeleton-recommendation-header">
                   <div class="skeleton-recommendation-avatar"></div>
                   <div class="skeleton-header-text">
@@ -2302,14 +2313,6 @@
                 <div class="skeleton-table">
                   <div class="skeleton-table-header">
                     <div class="skeleton-table-header-line"></div>
-                  </div>
-                  <div class="skeleton-table-row">
-                    <div class="skeleton-table-cell small"></div>
-                    <div class="skeleton-table-cell medium"></div>
-                    <div class="skeleton-table-cell medium"></div>
-                    <div class="skeleton-table-cell medium"></div>
-                    <div class="skeleton-table-cell large"></div>
-                    <div class="skeleton-table-cell small"></div>
                   </div>
                   <div class="skeleton-table-row">
                     <div class="skeleton-table-cell small"></div>
