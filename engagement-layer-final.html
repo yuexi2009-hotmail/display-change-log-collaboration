@@ -1925,7 +1925,7 @@
       box-shadow: 0 0 0 2px #FFF inset, 0 0 2px 0 rgba(120, 88, 255, 0.16), 0 8px 16px 0 rgba(120, 88, 255, 0.10);
     }
 
-    .space-chat-input-wrapper input {
+    .space-chat-input-wrapper textarea {
       width: 100%;
       border: none;
       background: transparent;
@@ -1934,9 +1934,15 @@
       font-style: normal;
       color: #131E29;
       padding: 4px;
+      font-family: inherit;
+      resize: none;
+      overflow-y: auto;
+      min-height: 24px;
+      max-height: 120px; /* 5 lines * 24px line-height */
+      line-height: 24px;
     }
 
-    .space-chat-input-wrapper input::placeholder {
+    .space-chat-input-wrapper textarea::placeholder {
       font-style: italic;
       color: #556B82;
     }
@@ -2591,7 +2597,7 @@
             <div class="space-chat-input">
               <div class="space-chat-input-wrapper">
                 <!-- Row 1: Text Input -->
-                <input type="text" placeholder="Ask Joule or create anything..."/>
+                <textarea rows="1" placeholder="Ask Joule or create anything..."></textarea>
 
                 <!-- Row 2: Action Buttons -->
                 <div class="space-chat-input-actions">
@@ -2786,9 +2792,28 @@
         spaceDataCards.classList.remove('loaded');
       }
 
+      // Show AI loading immediately when skeleton cards appear
+      const spaceChatMessages = document.getElementById('spaceChatMessages');
+      if (spaceChatMessages) {
+        // Immediately show loading indicator in chat (synchronized with skeleton cards)
+        const loadingMessage = `
+          <div class="message-group" id="spaceInitialLoading">
+            <div class="loading-indicator">
+              <div class="loading-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <span class="loading-text">Gathering data & information</span>
+            </div>
+          </div>
+        `;
+        spaceChatMessages.insertAdjacentHTML('beforeend', loadingMessage);
+        spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
+      }
+
       // Copy chat messages to space chat panel
       const chatMessages = document.getElementById('chatMessages');
-      const spaceChatMessages = document.getElementById('spaceChatMessages');
       if (chatMessages && spaceChatMessages) {
         spaceChatMessages.innerHTML = chatMessages.innerHTML;
       }
@@ -2822,73 +2847,66 @@
         newChatBtn.style.display = 'none';
       }
 
-      // Load real data cards after 2 seconds
+      // After 2.5 seconds loading, show AI message and real data simultaneously
       setTimeout(() => {
         const spaceContent = document.getElementById('spaceContent');
         const spaceDataCards = document.getElementById('spaceDataCards');
 
         if (spaceContent && spaceDataCards) {
           spaceContent.classList.add('loaded');
-          spaceDataCards.classList.add('loaded');
         }
 
-        // AI automatically sends message after cards are loaded
-        setTimeout(() => {
-          const spaceChatMessages = document.getElementById('spaceChatMessages');
-          if (spaceChatMessages) {
-            // First show loading
-            const loadingMessage = `
-              <div class="message-group" id="spaceInitialLoading">
-                <div class="loading-indicator">
-                  <div class="loading-dots">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                  </div>
-                  <span class="loading-text">Gathering data & information</span>
+        const spaceChatMessages = document.getElementById('spaceChatMessages');
+        if (spaceChatMessages) {
+          // Remove loading indicator
+          const loading = document.getElementById('spaceInitialLoading');
+          if (loading) {
+            loading.remove();
+          }
+
+          // Show AI message
+          const aiMessage = `
+            <div class="message-group">
+              <div class="ai-message">
+                <div class="ai-message-content">I have compiled the data for TG 21 to begin the analysis. Please review the current dataset. Would you like to include any additional data points before I proceed?</div>
+                <div class="ai-message-actions">
+                  <button class="ai-action-btn" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                  <button class="ai-action-btn" title="Like"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+                  <button class="ai-action-btn" title="Dislike"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+                  <button class="ai-action-btn" title="Regenerate"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg></button>
+                  <button class="ai-action-btn" title="Read aloud"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+                  <button class="ai-action-btn" title="Share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></button>
+                  <button class="ai-action-btn" title="More"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
                 </div>
               </div>
-            `;
-            spaceChatMessages.insertAdjacentHTML('beforeend', loadingMessage);
-            spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
+            </div>
+          `;
+          spaceChatMessages.insertAdjacentHTML('beforeend', aiMessage);
 
-            // After 2 seconds, remove loading and show actual message
-            setTimeout(() => {
-              const loading = document.getElementById('spaceInitialLoading');
-              if (loading) {
-                loading.remove();
-              }
+          // Scroll to bottom
+          spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
 
-              const aiMessage = `
-                <div class="message-group">
-                  <div class="ai-message">
-                    <div class="ai-message-content">I have compiled the data for TG 21 to begin the analysis. Please review the current dataset. Would you like to include any additional data points before I proceed?</div>
-                    <div class="ai-message-actions">
-                      <button class="ai-action-btn" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
-                      <button class="ai-action-btn" title="Like"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
-                      <button class="ai-action-btn" title="Dislike"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
-                      <button class="ai-action-btn" title="Regenerate"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg></button>
-                      <button class="ai-action-btn" title="Read aloud"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
-                      <button class="ai-action-btn" title="Share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></button>
-                      <button class="ai-action-btn" title="More"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
-                    </div>
-                  </div>
-                </div>
-              `;
-              spaceChatMessages.insertAdjacentHTML('beforeend', aiMessage);
-
-              // Scroll to bottom
-              spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
-            }, 2000);
+          // Simultaneously load the data cards (remove skeleton, show real data)
+          if (spaceDataCards) {
+            spaceDataCards.classList.add('loaded');
           }
-        }, 500);
-      }, 2000);
+        }
+      }, 2500);
 
       // Setup Space View input handler
-      const spaceInput = document.querySelector('.space-chat-input-wrapper input');
+      const spaceInput = document.querySelector('.space-chat-input-wrapper textarea');
       const spaceSendBtn = document.querySelector('.space-send-btn');
 
       if (spaceInput && spaceSendBtn) {
+        // Auto-resize textarea
+        function autoResizeTextarea() {
+          spaceInput.style.height = 'auto';
+          const newHeight = Math.min(spaceInput.scrollHeight, 120); // Max 5 lines (120px)
+          spaceInput.style.height = newHeight + 'px';
+        }
+
+        spaceInput.addEventListener('input', autoResizeTextarea);
+
         const handleSpaceSend = () => {
           const text = spaceInput.value.trim();
           if (text) {
@@ -2906,7 +2924,7 @@
 
             // Check if user is asking for sales data / trend
             if (text.toLowerCase().includes('sales data') || (text.toLowerCase().includes('sales') && text.toLowerCase().includes('trend'))) {
-              // Show loading first
+              // Step 1: Show loading state in chat
               setTimeout(() => {
                 const loadingMsg = `
                   <div class="message-group" id="salesDataLoading">
@@ -2916,24 +2934,54 @@
                         <span></span>
                         <span></span>
                       </div>
-                      <span class="loading-text">Gathering data & information</span>
+                      <span class="loading-text">Analyzing sales trends and preparing chart...</span>
                     </div>
                   </div>
                 `;
                 spaceChatMessages.insertAdjacentHTML('beforeend', loadingMsg);
                 spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
+              }, 300);
 
-                // After 2 seconds, remove loading and show AI response
+              // Step 2: Add skeleton card for the chart (simultaneously with loading)
+              setTimeout(() => {
+                const spaceCardsRow = document.querySelector('.space-cards-row');
+                if (spaceCardsRow) {
+                  // Add skeleton card with loading animation
+                  const skeletonCard = `
+                    <div class="data-card wide" id="salesChartSkeleton" style="animation: fadeIn 0.5s ease-out;">
+                      <div class="data-card-header">
+                        <div class="skeleton-avatar" style="width: 40px; height: 40px; border-radius: 12px;"></div>
+                        <div class="data-card-title-area" style="flex: 1;">
+                          <div class="skeleton-line" style="width: 180px; height: 16px; margin-bottom: 6px;"></div>
+                          <div class="skeleton-line" style="width: 120px; height: 12px;"></div>
+                        </div>
+                      </div>
+                      <div class="data-card-content" style="flex: 1; padding: 20px 0 16px 0; display: flex; flex-direction: column; gap: 12px;">
+                        <div class="skeleton-line" style="width: 100%; height: 8px;"></div>
+                        <div class="skeleton-line" style="width: 95%; height: 8px;"></div>
+                        <div class="skeleton-line" style="width: 98%; height: 8px;"></div>
+                        <div class="skeleton-line" style="width: 92%; height: 8px;"></div>
+                        <div class="skeleton-line" style="width: 97%; height: 8px;"></div>
+                        <div class="skeleton-line" style="width: 90%; height: 8px;"></div>
+                      </div>
+                    </div>
+                  `;
+                  spaceCardsRow.insertAdjacentHTML('beforeend', skeletonCard);
+                }
+
+                // Step 3: After 2.5 seconds, remove loading and skeleton, show AI message and real chart simultaneously
                 setTimeout(() => {
+                  // Remove AI loading
                   const loading = document.getElementById('salesDataLoading');
                   if (loading) {
                     loading.remove();
                   }
 
-                  const aiResponse = `
+                  // Show AI response message
+                  const aiConfirmMessage = `
                     <div class="message-group">
                       <div class="ai-message">
-                        <div class="ai-message-content">I'll add the sales trend data for the past 6 months to the analysis. Updating the module now...</div>
+                        <div class="ai-message-content">I have added the sales data for the past 6 months to your workspace. Are there any other data points you'd like to include? If we're all set, I'll proceed with identifying optimal bin configurations for product TG 21.</div>
                         <div class="ai-message-actions">
                           <button class="ai-action-btn" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
                           <button class="ai-action-btn" title="Like"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
@@ -2946,221 +2994,178 @@
                       </div>
                     </div>
                   `;
-                  spaceChatMessages.insertAdjacentHTML('beforeend', aiResponse);
+                  spaceChatMessages.insertAdjacentHTML('beforeend', aiConfirmMessage);
                   spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
-                }, 2000);
-              }, 500);
 
-              // Add new card with sales trend chart
-              setTimeout(() => {
-                const spaceCardsRow = document.querySelector('.space-cards-row');
-                if (spaceCardsRow) {
-                  const salesCard = `
-                    <div class="data-card wide" style="animation: fadeIn 0.5s ease-out;">
-                      <div class="data-card-header">
-                        <div class="data-card-avatar green">
-                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M3 3v18h18" stroke="#046C7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M18 8l-4 4-3-3-4 4" stroke="#046C7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <circle cx="18" cy="8" r="1.5" fill="#046C7A"/>
-                            <circle cx="14" cy="12" r="1.5" fill="#046C7A"/>
-                            <circle cx="11" cy="9" r="1.5" fill="#046C7A"/>
-                            <circle cx="7" cy="13" r="1.5" fill="#046C7A"/>
-                          </svg>
-                        </div>
-                        <div class="data-card-title-area">
-                          <div class="data-card-title">Sales Trend (6 Months)</div>
-                          <div class="data-card-subtitle">Oct 2025 - Mar 2026</div>
-                        </div>
-                      </div>
-                      <div class="data-card-content" style="flex: 1; padding-bottom: 16px;">
-                        <canvas id="salesTrendChart" style="width: 100%; height: 100%;"></canvas>
-                      </div>
-                    </div>
-                  `;
-                  spaceCardsRow.insertAdjacentHTML('beforeend', salesCard);
-
-                  // Draw interactive line chart using Chart.js
-                  setTimeout(() => {
-                    const canvas = document.getElementById('salesTrendChart');
-                    if (canvas && typeof Chart !== 'undefined') {
-                      new Chart(canvas, {
-                        type: 'line',
-                        data: {
-                          labels: ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'],
-                          datasets: [{
-                            label: 'Sales (K)',
-                            data: [120, 145, 135, 168, 180, 195],
-                            borderColor: '#0070F2',
-                            backgroundColor: 'rgba(0, 112, 242, 0.1)',
-                            borderWidth: 2,
-                            pointRadius: 5,
-                            pointBackgroundColor: '#0070F2',
-                            pointBorderColor: '#0070F2',
-                            pointHoverRadius: 7,
-                            pointHoverBackgroundColor: '#0070F2',
-                            pointHoverBorderColor: '#fff',
-                            pointHoverBorderWidth: 2,
-                            tension: 0,
-                            fill: false
-                          }]
-                        },
-                        options: {
-                          responsive: true,
-                          maintainAspectRatio: false,
-                          plugins: {
-                            legend: {
-                              display: false
-                            },
-                            tooltip: {
-                              backgroundColor: 'rgba(255, 255, 255, 0.95)',
-                              titleColor: '#1D2D3E',
-                              bodyColor: '#000000',
-                              borderColor: '#758CA4',
-                              borderWidth: 1,
-                              padding: 12,
-                              displayColors: false,
-                              callbacks: {
-                                label: function(context) {
-                                  return context.parsed.y + 'K units';
-                                }
-                              }
-                            }
-                          },
-                          scales: {
-                            x: {
-                              grid: {
-                                display: false
-                              },
-                              ticks: {
-                                font: {
-                                  family: '72',
-                                  size: 12
-                                },
-                                color: '#6B7A8F'
-                              }
-                            },
-                            y: {
-                              beginAtZero: false,
-                              grid: {
-                                display: false,
-                                drawBorder: true,
-                                borderColor: '#758CA4'
-                              },
-                              ticks: {
-                                font: {
-                                  family: '72',
-                                  size: 11
-                                },
-                                color: '#556B82',
-                                callback: function(value) {
-                                  return value + 'K';
-                                }
-                              }
-                            }
-                          },
-                          interaction: {
-                            intersect: false,
-                            mode: 'index'
-                          }
-                        }
-                      });
-                    }
-                  }, 100);
-
-                  // Auto-scroll to show the new sales trend chart
-                  setTimeout(() => {
-                    const salesCard = document.querySelector('.data-card.wide');
-                    const spaceContent = document.querySelector('.space-content');
-                    if (salesCard && spaceContent) {
-                      // Calculate position to show card in the middle of viewport
-                      const cardTop = salesCard.offsetTop;
-                      const containerHeight = spaceContent.clientHeight;
-                      const scrollPosition = cardTop - (containerHeight / 3);
-                      spaceContent.scrollTo({ top: scrollPosition, behavior: 'smooth' });
-                    }
-                  }, 200);
-
-                  // Step 1: AI asks for data confirmation after chart is rendered
-                  setTimeout(() => {
-                    // Show loading first
-                    const loadingConfirm = `
-                      <div class="message-group" id="confirmLoading">
-                        <div class="loading-indicator">
-                          <div class="loading-dots">
-                            <span></span>
-                            <span></span>
-                            <span></span>
+                  // Replace skeleton card with real chart
+                  const skeleton = document.getElementById('salesChartSkeleton');
+                  if (skeleton) {
+                    const salesCard = `
+                      <div class="data-card wide" style="animation: fadeIn 0.5s ease-out;">
+                        <div class="data-card-header">
+                          <div class="data-card-avatar green">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M3 3v18h18" stroke="#046C7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                              <path d="M18 8l-4 4-3-3-4 4" stroke="#046C7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                              <circle cx="18" cy="8" r="1.5" fill="#046C7A"/>
+                              <circle cx="14" cy="12" r="1.5" fill="#046C7A"/>
+                              <circle cx="11" cy="9" r="1.5" fill="#046C7A"/>
+                              <circle cx="7" cy="13" r="1.5" fill="#046C7A"/>
+                            </svg>
                           </div>
-                          <span class="loading-text">Gathering data & information</span>
+                          <div class="data-card-title-area">
+                            <div class="data-card-title">Sales Trend (6 Months)</div>
+                            <div class="data-card-subtitle">Oct 2025 - Mar 2026</div>
+                          </div>
+                        </div>
+                        <div class="data-card-content" style="flex: 1; padding-bottom: 16px;">
+                          <canvas id="salesTrendChart" style="width: 100%; height: 100%;"></canvas>
                         </div>
                       </div>
                     `;
-                    spaceChatMessages.insertAdjacentHTML('beforeend', loadingConfirm);
-                    spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
+                    skeleton.outerHTML = salesCard;
 
-                    // After 2 seconds, remove loading and show confirm message
+                    // Draw interactive line chart using Chart.js
                     setTimeout(() => {
-                      const loading = document.getElementById('confirmLoading');
-                      if (loading) {
-                        loading.remove();
+                      const canvas = document.getElementById('salesTrendChart');
+                      if (canvas && typeof Chart !== 'undefined') {
+                        new Chart(canvas, {
+                          type: 'line',
+                          data: {
+                            labels: ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'],
+                            datasets: [{
+                              label: 'Sales (K)',
+                              data: [120, 145, 135, 168, 180, 195],
+                              borderColor: '#0070F2',
+                              backgroundColor: 'rgba(0, 112, 242, 0.1)',
+                              borderWidth: 2,
+                              pointRadius: 5,
+                              pointBackgroundColor: '#0070F2',
+                              pointBorderColor: '#0070F2',
+                              pointHoverRadius: 7,
+                              pointHoverBackgroundColor: '#0070F2',
+                              pointHoverBorderColor: '#fff',
+                              pointHoverBorderWidth: 2,
+                              tension: 0,
+                              fill: false
+                            }]
+                          },
+                          options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                              legend: {
+                                display: false
+                              },
+                              tooltip: {
+                                backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                                titleColor: '#1D2D3E',
+                                bodyColor: '#000000',
+                                borderColor: '#758CA4',
+                                borderWidth: 1,
+                                padding: 12,
+                                displayColors: false,
+                                callbacks: {
+                                  label: function(context) {
+                                    return context.parsed.y + 'K units';
+                                  }
+                                }
+                              }
+                            },
+                            scales: {
+                              x: {
+                                grid: {
+                                  display: false
+                                },
+                                ticks: {
+                                  font: {
+                                    family: '72',
+                                    size: 12
+                                  },
+                                  color: '#6B7A8F'
+                                }
+                              },
+                              y: {
+                                beginAtZero: false,
+                                grid: {
+                                  display: false,
+                                  drawBorder: true,
+                                  borderColor: '#758CA4'
+                                },
+                                ticks: {
+                                  font: {
+                                    family: '72',
+                                    size: 11
+                                  },
+                                  color: '#556B82',
+                                  callback: function(value) {
+                                    return value + 'K';
+                                  }
+                                }
+                              }
+                            },
+                            interaction: {
+                              intersect: false,
+                              mode: 'index'
+                            }
+                          }
+                        });
                       }
+                    }, 100);
 
-                      const confirmMessage = `
-                        <div class="message-group">
-                          <div class="ai-message">
-                            <div class="ai-message-content">I have added the sales data for the past 6 months to your workspace. Are there any other data points you'd like to include? If we're all set, I'll proceed with identifying optimal bin configurations for product TG 21.</div>
-                            <div class="ai-message-actions">
-                              <button class="ai-action-btn" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
-                              <button class="ai-action-btn" title="Like"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
-                              <button class="ai-action-btn" title="Dislike"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
-                              <button class="ai-action-btn" title="Regenerate"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg></button>
-                              <button class="ai-action-btn" title="Read aloud"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
-                              <button class="ai-action-btn" title="Share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></button>
-                              <button class="ai-action-btn" title="More"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
-                            </div>
-                          </div>
-                        </div>
-                      `;
-                      spaceChatMessages.insertAdjacentHTML('beforeend', confirmMessage);
-                      spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
-                    }, 2000);
-                  }, 1800);
-                }
-              }, 1500);
+                    // Auto-scroll to show the new sales trend chart
+                    setTimeout(() => {
+                      const salesCard = document.querySelector('.data-card.wide');
+                      const spaceContent = document.querySelector('.space-content');
+                      if (salesCard && spaceContent) {
+                        // Calculate position to show card in the middle of viewport
+                        const cardTop = salesCard.offsetTop;
+                        const containerHeight = spaceContent.clientHeight;
+                        const scrollPosition = cardTop - (containerHeight / 3);
+                        spaceContent.scrollTo({ top: scrollPosition, behavior: 'smooth' });
+                      }
+                    }, 200);
+                  }
+                }, 2500); // 2.5 seconds loading time
+              }, 300); // Show skeleton card at same time as loading
 
               // Clear input
               spaceInput.value = '';
+              spaceInput.style.height = 'auto'; // Reset height after clearing
               return;
             }
 
             // Step 2: Check if user confirms to proceed with analysis
             if (text.toLowerCase().includes('looks good') || text.toLowerCase().includes('go ahead') || text.toLowerCase().includes('proceed') || text.toLowerCase().includes('yes')) {
-              // Step A: Show loading for AI response first
+              // Create message with loading state first
               setTimeout(() => {
-                const loadingAnalysis = `
-                  <div class="message-group" id="analysisLoading">
-                    <div class="loading-indicator">
-                      <div class="loading-dots">
-                        <span></span>
-                        <span></span>
-                        <span></span>
+                const tempMessageId = 'analysisMessage';
+                const messageWithLoading = `
+                  <div class="message-group" id="${tempMessageId}">
+                    <div class="ai-message">
+                      <div class="loading-indicator">
+                        <div class="loading-dots">
+                          <span></span>
+                          <span></span>
+                          <span></span>
+                        </div>
+                        <span class="loading-text">Great! I'm now analyzing the data to identify optimal bin configurations for product TG 21...</span>
                       </div>
-                      <span class="loading-text">Gathering data & information</span>
                     </div>
                   </div>
                 `;
-                spaceChatMessages.insertAdjacentHTML('beforeend', loadingAnalysis);
+                spaceChatMessages.insertAdjacentHTML('beforeend', messageWithLoading);
                 spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
 
-                // After 2 seconds, remove loading and show analysis start message
+                // After 2 seconds, remove loading and show final message with recommendation
                 setTimeout(() => {
-                  const loading = document.getElementById('analysisLoading');
-                  if (loading) {
-                    loading.remove();
+                  const messageGroup = document.getElementById(tempMessageId);
+                  if (messageGroup) {
+                    // Remove the loading message completely
+                    messageGroup.remove();
                   }
 
-                  // Show loading state for recommendation
+                  // Show loading state for recommendation cards
                   const skeletonTitle = document.querySelector('.skeleton-section-title');
                   const skeletonRecommendation = document.querySelector('.skeleton-recommendation-card');
                   if (skeletonTitle && skeletonRecommendation) {
@@ -3168,35 +3173,13 @@
                     skeletonRecommendation.style.display = 'block';
                   }
 
-                  // AI response confirming analysis start
-                  const analysisStartMessage = `
-                    <div class="message-group">
-                      <div class="ai-message">
-                        <div class="ai-message-content">Great! I'm now analyzing the data to identify optimal bin configurations for product TG 21...</div>
-                        <div class="ai-message-actions">
-                          <button class="ai-action-btn" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
-                          <button class="ai-action-btn" title="Like"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
-                          <button class="ai-action-btn" title="Dislike"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
-                          <button class="ai-action-btn" title="Regenerate"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg></button>
-                          <button class="ai-action-btn" title="Read aloud"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
-                          <button class="ai-action-btn" title="Share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></button>
-                          <button class="ai-action-btn" title="More"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
-                        </div>
-                      </div>
-                    </div>
-                  `;
-                  spaceChatMessages.insertAdjacentHTML('beforeend', analysisStartMessage);
-                  spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
-
-                  // Step B: After showing analysis message, show actual recommendation section
+                  // After showing skeleton, show actual recommendation and final message
                   setTimeout(() => {
                     // Hide skeleton
-                    const skeletonTitle = document.querySelector('.skeleton-section-title');
-                    const skeletonRecommendation = document.querySelector('.skeleton-recommendation-card');
                     if (skeletonTitle) skeletonTitle.style.display = 'none';
                     if (skeletonRecommendation) skeletonRecommendation.style.display = 'none';
 
-                    // Step C: Show actual recommendation
+                    // Show actual recommendation
                     const recommendationTitle = document.getElementById('recommendationTitle');
                     const recommendationCard = document.getElementById('recommendationCard');
                     if (recommendationTitle) recommendationTitle.style.display = 'block';
@@ -3206,45 +3189,19 @@
                     setTimeout(() => {
                       const spaceContent = document.querySelector('.space-content');
                       if (recommendationTitle && spaceContent) {
-                        // Calculate position to show recommendation in the center of viewport
                         const titleTop = recommendationTitle.offsetTop;
                         const containerHeight = spaceContent.clientHeight;
-                        // Scroll so the recommendation appears near the center (subtract half container height)
                         const scrollPosition = titleTop - (containerHeight / 2) + 100;
                         spaceContent.scrollTo({ top: scrollPosition, behavior: 'smooth' });
                       }
                     }, 100);
 
-                    // Step 3: AI sends final guidance message
-                    setTimeout(() => {
-                      // Show loading first
-                      const loadingFinal = `
-                        <div class="message-group" id="finalGuidanceLoading">
-                          <div class="loading-indicator">
-                            <div class="loading-dots">
-                              <span></span>
-                              <span></span>
-                              <span></span>
-                            </div>
-                            <span class="loading-text">Gathering data & information</span>
-                          </div>
-                        </div>
-                      `;
-                      spaceChatMessages.insertAdjacentHTML('beforeend', loadingFinal);
-                      spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
-
-                      // After 2 seconds, remove loading and show final message
-                      setTimeout(() => {
-                        const loading = document.getElementById('finalGuidanceLoading');
-                        if (loading) {
-                          loading.remove();
-                        }
-
-                        const finalGuidanceMessage = `
-                          <div class="message-group">
-                            <div class="ai-message">
-                              <div class="ai-message-content">I've identified the optimal bin configurations for TG 21. Please review the proposed options and let me know which one you would like to use.</div>
-                              <div class="ai-message-actions">
+                    // Show final AI message
+                    const finalGuidanceMessage = `
+                      <div class="message-group">
+                        <div class="ai-message">
+                          <div class="ai-message-content">I've identified the optimal bin configurations for TG 21. Please review the proposed options and let me know which one you would like to use.</div>
+                          <div class="ai-message-actions">
                                 <button class="ai-action-btn" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
                                 <button class="ai-action-btn" title="Like"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
                                 <button class="ai-action-btn" title="Dislike"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
@@ -3259,13 +3216,12 @@
                         spaceChatMessages.insertAdjacentHTML('beforeend', finalGuidanceMessage);
                         spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
                       }, 2000);
-                    }, 500);
-                  }, 2000);
-                }, 2000);
-              }, 500);
+                    }, 2000);
+                  }, 500);
 
               // Clear input
               spaceInput.value = '';
+              spaceInput.style.height = 'auto'; // Reset height after clearing
               return;
             }
 
@@ -3439,13 +3395,17 @@
       messageGroup.appendChild(userMsg);
       chatMessages.appendChild(messageGroup);
 
-      // 滚动到底部
-      chatMessages.scrollTop = chatMessages.scrollHeight;
+      // Ensure the message is fully visible
+      setTimeout(() => {
+        messageGroup.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      }, 50);
     }
 
     function showLoading() {
       loadingIndicator.style.display = 'flex';
-      chatMessages.scrollTop = chatMessages.scrollHeight;
+      setTimeout(() => {
+        loadingIndicator.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      }, 50);
     }
 
     function hideLoading() {
@@ -3725,7 +3685,11 @@
       }
 
       chatMessages.appendChild(messageGroup);
-      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      // Ensure the last message is fully visible with a slight delay for DOM rendering
+      setTimeout(() => {
+        messageGroup.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      }, 100);
     }
   </script>
 </body>
