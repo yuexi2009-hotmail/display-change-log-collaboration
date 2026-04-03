@@ -1450,8 +1450,7 @@
     }
 
     .data-card.wide {
-      grid-column: span 2;
-      grid-row: span 2;
+      grid-column: 1 / -1;
     }
 
     .data-card-header {
@@ -3002,6 +3001,19 @@
                     }
                   }, 100);
 
+                  // Auto-scroll to show the new sales trend chart
+                  setTimeout(() => {
+                    const salesCard = document.querySelector('.data-card.wide');
+                    const spaceContent = document.querySelector('.space-content');
+                    if (salesCard && spaceContent) {
+                      // Calculate position to show card in the middle of viewport
+                      const cardTop = salesCard.offsetTop;
+                      const containerHeight = spaceContent.clientHeight;
+                      const scrollPosition = cardTop - (containerHeight / 3);
+                      spaceContent.scrollTo({ top: scrollPosition, behavior: 'smooth' });
+                    }
+                  }, 200);
+
                   // Step 1: AI asks for data confirmation after chart is rendered
                   setTimeout(() => {
                     const confirmMessage = `
@@ -3075,6 +3087,19 @@
                   const recommendationCard = document.getElementById('recommendationCard');
                   if (recommendationTitle) recommendationTitle.style.display = 'block';
                   if (recommendationCard) recommendationCard.style.display = 'block';
+
+                  // Auto-scroll to show the new recommendation section
+                  setTimeout(() => {
+                    const spaceContent = document.querySelector('.space-content');
+                    if (recommendationTitle && spaceContent) {
+                      // Calculate position to show recommendation in the center of viewport
+                      const titleTop = recommendationTitle.offsetTop;
+                      const containerHeight = spaceContent.clientHeight;
+                      // Scroll so the recommendation appears near the center (subtract half container height)
+                      const scrollPosition = titleTop - (containerHeight / 2) + 100;
+                      spaceContent.scrollTo({ top: scrollPosition, behavior: 'smooth' });
+                    }
+                  }, 100);
 
                   // Step 3: AI sends final guidance message
                   setTimeout(() => {
