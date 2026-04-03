@@ -1426,7 +1426,6 @@
     }
 
     .data-card {
-      flex: 1;
       background: white;
       border-radius: 16px;
       border: 1px solid rgba(0, 0, 0, 0);
@@ -1435,7 +1434,7 @@
     }
 
     .data-card-header {
-      padding: 16px;
+      padding: 12px 16px;
       display: flex;
       gap: 8px;
       align-items: center;
@@ -1443,9 +1442,9 @@
     }
 
     .data-card-avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1464,7 +1463,7 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 4px;
     }
 
     .data-card-title {
@@ -1484,10 +1483,10 @@
     }
 
     .data-card-content {
-      padding: 0 16px 16px 16px;
+      padding: 0 16px 12px 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .data-field {
@@ -1593,9 +1592,9 @@
     .space-analyse-section {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       width: 100%;
-      margin-bottom: 26px;
+      margin-bottom: 20px;
     }
 
     .space-analyse-section .space-section-title {
@@ -1605,9 +1604,9 @@
 
     /* Space View - Cards Row */
     .space-cards-row {
-      display: flex;
-      flex-direction: row;
-      gap: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
       width: 100%;
     }
 
@@ -1615,8 +1614,7 @@
     .space-stacked-cards {
       display: flex;
       flex-direction: column;
-      gap: 20px;
-      flex: 1;
+      gap: 16px;
     }
 
     /* Space View - Recommendation Card */
@@ -2329,7 +2327,7 @@
                   <div class="data-card">
                     <div class="data-card-header">
                       <div class="data-card-avatar blue">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                           <path d="M2 17L12 22L22 17" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                           <path d="M2 12L12 17L22 12" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2367,7 +2365,7 @@
                   <div class="data-card">
                     <div class="data-card-header">
                       <div class="data-card-avatar blue">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                           <path d="M2 17L12 22L22 17" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                           <path d="M2 12L12 17L22 12" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -2812,7 +2810,7 @@
             }
 
             // Check if user is asking for sales data / trend
-            if (text.toLowerCase().includes('sales data') || text.toLowerCase().includes('sales') && text.toLowerCase().includes('trend')) {
+            if (text.toLowerCase().includes('sales data') || (text.toLowerCase().includes('sales') && text.toLowerCase().includes('trend'))) {
               // AI response
               setTimeout(() => {
                 const aiResponse = `
@@ -2838,12 +2836,16 @@
                 const spaceCardsRow = document.querySelector('.space-cards-row');
                 if (spaceCardsRow) {
                   const salesCard = `
-                    <div class="space-data-card" style="animation: fadeIn 0.5s ease-out;">
+                    <div class="data-card" style="animation: fadeIn 0.5s ease-out;">
                       <div class="data-card-header">
                         <div class="data-card-avatar green">
-                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M3 3v18h18" stroke="#00B072" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M18 8l-4 4-3-3-4 4" stroke="#00B072" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 3v18h18" stroke="#046C7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M18 8l-4 4-3-3-4 4" stroke="#046C7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="18" cy="8" r="1.5" fill="#046C7A"/>
+                            <circle cx="14" cy="12" r="1.5" fill="#046C7A"/>
+                            <circle cx="11" cy="9" r="1.5" fill="#046C7A"/>
+                            <circle cx="7" cy="13" r="1.5" fill="#046C7A"/>
                           </svg>
                         </div>
                         <div class="data-card-title-area">
@@ -2851,47 +2853,58 @@
                           <div class="data-card-subtitle">Oct 2025 - Mar 2026</div>
                         </div>
                       </div>
-                      <div class="data-card-content">
-                        <canvas id="salesTrendChart" style="width: 100%; height: 180px;"></canvas>
+                      <div class="data-card-content" style="height: 220px;">
+                        <canvas id="salesTrendChart" style="width: 100%; height: 100%;"></canvas>
                       </div>
                     </div>
                   `;
                   spaceCardsRow.insertAdjacentHTML('beforeend', salesCard);
 
-                  // Draw simple line chart
+                  // Draw line chart
                   setTimeout(() => {
                     const canvas = document.getElementById('salesTrendChart');
                     if (canvas) {
                       const ctx = canvas.getContext('2d');
-                      canvas.width = canvas.offsetWidth * 2;
-                      canvas.height = 360;
+                      const dpr = window.devicePixelRatio || 1;
+
+                      // Set actual canvas size
+                      const rect = canvas.getBoundingClientRect();
+                      canvas.width = rect.width * dpr;
+                      canvas.height = rect.height * dpr;
+                      ctx.scale(dpr, dpr);
+
+                      // Use display size for drawing
+                      const width = rect.width;
+                      const height = rect.height;
 
                       const data = [120, 145, 135, 168, 180, 195];
                       const labels = ['Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
-                      const max = Math.max(...data);
-                      const padding = 40;
-                      const chartHeight = canvas.height - padding * 2;
-                      const chartWidth = canvas.width - padding * 2;
+                      const max = Math.max(...data) * 1.15;
+                      const padding = { left: 30, right: 30, top: 30, bottom: 40 };
+                      const chartHeight = height - padding.top - padding.bottom;
+                      const chartWidth = width - padding.left - padding.right;
                       const stepX = chartWidth / (data.length - 1);
 
                       // Draw grid lines
-                      ctx.strokeStyle = '#E8ECF1';
+                      ctx.strokeStyle = '#F0F2F5';
                       ctx.lineWidth = 1;
-                      for (let i = 0; i <= 5; i++) {
-                        const y = padding + (chartHeight / 5) * i;
+                      for (let i = 0; i <= 4; i++) {
+                        const y = padding.top + (chartHeight / 4) * i;
                         ctx.beginPath();
-                        ctx.moveTo(padding, y);
-                        ctx.lineTo(canvas.width - padding, y);
+                        ctx.moveTo(padding.left, y);
+                        ctx.lineTo(width - padding.right, y);
                         ctx.stroke();
                       }
 
                       // Draw line
-                      ctx.strokeStyle = '#00B072';
-                      ctx.lineWidth = 3;
+                      ctx.strokeStyle = '#046C7A';
+                      ctx.lineWidth = 2;
+                      ctx.lineCap = 'round';
+                      ctx.lineJoin = 'round';
                       ctx.beginPath();
                       data.forEach((value, index) => {
-                        const x = padding + stepX * index;
-                        const y = padding + chartHeight - (value / max * chartHeight);
+                        const x = padding.left + stepX * index;
+                        const y = padding.top + chartHeight - (value / max * chartHeight);
                         if (index === 0) {
                           ctx.moveTo(x, y);
                         } else {
@@ -2900,32 +2913,32 @@
                       });
                       ctx.stroke();
 
-                      // Draw points
-                      ctx.fillStyle = '#00B072';
+                      // Draw points and values
+                      ctx.fillStyle = '#046C7A';
+                      ctx.font = 'bold 12px "72"';
+                      ctx.textAlign = 'center';
                       data.forEach((value, index) => {
-                        const x = padding + stepX * index;
-                        const y = padding + chartHeight - (value / max * chartHeight);
+                        const x = padding.left + stepX * index;
+                        const y = padding.top + chartHeight - (value / max * chartHeight);
+
+                        // Point
                         ctx.beginPath();
-                        ctx.arc(x, y, 6, 0, Math.PI * 2);
+                        ctx.arc(x, y, 4, 0, Math.PI * 2);
                         ctx.fill();
+
+                        // Value label
+                        ctx.fillStyle = '#1D2D3E';
+                        ctx.fillText(value + 'K', x, y - 10);
+                        ctx.fillStyle = '#046C7A';
                       });
 
-                      // Draw labels
-                      ctx.fillStyle = '#6A7780';
-                      ctx.font = '24px "72"';
+                      // Draw month labels
+                      ctx.fillStyle = '#556B82';
+                      ctx.font = '12px "72"';
                       ctx.textAlign = 'center';
                       labels.forEach((label, index) => {
-                        const x = padding + stepX * index;
-                        ctx.fillText(label, x, canvas.height - 10);
-                      });
-
-                      // Draw values
-                      ctx.fillStyle = '#131E29';
-                      ctx.font = 'bold 24px "72"';
-                      data.forEach((value, index) => {
-                        const x = padding + stepX * index;
-                        const y = padding + chartHeight - (value / max * chartHeight) - 15;
-                        ctx.fillText(value + 'K', x, y);
+                        const x = padding.left + stepX * index;
+                        ctx.fillText(label, x, height - 15);
                       });
                     }
                   }, 100);
