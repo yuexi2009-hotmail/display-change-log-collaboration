@@ -3172,36 +3172,39 @@
 • Forecast data
 • Seasonal factors
 • Major sales campaign factors
-• Number of open WTs
-
-                          <div style="display: flex; width: 414px; padding: 16px; flex-direction: column; align-items: flex-start; gap: 12px; border-radius: 24px; background: #FFF; box-shadow: 0px 1px 13px 0px rgba(0,0,0,0.12), 0px 1px 2px 0px rgba(0,0,0,0.12); margin: 24px 0;">
-                            <div style="display: flex; align-items: center; justify-content: space-between; align-self: stretch;">
-                              <p style="font-family: '72', sans-serif; font-size: 16px; font-weight: 700; margin: 0; color: #131E29;">Weekly Bin Size Analysis</p>
-                              <span style="display: flex; min-width: 22px; padding: 4px 7px; align-items: center; gap: 4px; border-radius: 0.5rem; border: 1px solid #D9D9D9; background: #FFF; font-family: '72', sans-serif; font-size: 12px; font-weight: 700; color: #2E2E2E; flex-shrink: 0;">
-                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                  <g clip-path="url(#clip0_3285_20107)">
-                                    <path d="M6 11C8.76142 11 11 8.76142 11 6C11 3.23858 8.76142 1 6 1C3.23858 1 1 3.23858 1 6C1 8.76142 3.23858 11 6 11Z" stroke="#556B82" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M6 3V6L8 7" stroke="#556B82" stroke-linecap="round" stroke-linejoin="round"/>
-                                  </g>
-                                  <defs>
-                                    <clipPath id="clip0_3285_20107">
-                                      <rect width="12" height="12" fill="white"/>
-                                    </clipPath>
-                                  </defs>
-                                </svg>
-                                Awaiting Activation
-                              </span>
+• Number of open WTs<div style="display: flex; width: 100%; max-width: 414px; padding: 16px; flex-direction: column; align-items: flex-start; gap: 12px; border-radius: 24px; background: #FFF; box-shadow: 0px 1px 13px 0px rgba(0,0,0,0.12), 0px 1px 2px 0px rgba(0,0,0,0.12); margin-top: 24px;">
+                            <div style="display: flex; align-items: center; gap: 8px; align-self: stretch; flex-wrap: wrap;">
+                              <div style="display: flex; align-items: center;">
+                                <p style="font-family: '72 Brand', '72', sans-serif; font-size: 16px; font-weight: 700; margin: 0; color: #131E29; line-height: normal;">Weekly Bin Size Analysis</p>
+                              </div>
+                              <div style="display: flex; align-items: center; flex-shrink: 0;">
+                                <span style="display: inline-flex; min-width: 22px; padding: 2px 6px; align-items: center; gap: 4px; border-radius: var(--sapButton_BorderCornerRadius, 0.5rem); border: 1px solid #D9D9D9; background: #FFF; font-family: '72', sans-serif; font-size: 12px; font-weight: 700; color: #2E2E2E; flex-shrink: 0; line-height: 12px; white-space: nowrap;">
+                                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink: 0; display: block;">
+                                    <g clip-path="url(#clip0_3285_20107)">
+                                      <path d="M6 11C8.76142 11 11 8.76142 11 6C11 3.23858 8.76142 1 6 1C3.23858 1 1 3.23858 1 6C1 8.76142 3.23858 11 6 11Z" stroke="#556B82" stroke-linecap="round" stroke-linejoin="round"/>
+                                      <path d="M6 3V6L8 7" stroke="#556B82" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </g>
+                                    <defs>
+                                      <clipPath id="clip0_3285_20107">
+                                        <rect width="12" height="12" fill="white"/>
+                                      </clipPath>
+                                    </defs>
+                                  </svg>
+                                  Awaiting Activation
+                                </span>
+                              </div>
                             </div>
-                            <div style="display: flex; align-items: center; align-self: stretch;">
-                              <p style="font-family: '72', sans-serif; font-size: 14px; margin: 0; color: #556B82;">
-                                <span style="font-weight: 700;">Last Update</span>: Draft in progress
+                          </div>
+                          <div>The job draft is created. Let me know if anything needs adjustments, if not activate this job.</div>
+                          <div style="display: inline-grid; grid-template-columns: max-content; grid-template-rows: max-content; place-items: start; line-height: 0;">
+                            <div style="border: 1px solid #5D36FF; border-radius: 200px; display: flex; align-items: center; justify-content: center; padding: 8px 16px;">
+                              <p style="font-family: '72 Brand', '72', sans-serif; font-weight: 400; font-size: 14px; color: #131E29; line-height: normal; margin: 0; max-width: 348px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                Activate Job
                               </p>
                             </div>
                           </div>
 
-The job draft is created. Let me know if anything needs adjustments, if not activate this job.
-
-                          <button class="activate-job-btn" id="activateJobBtn" style="display: inline-flex; padding: 8px 16px; justify-content: center; align-items: center; gap: 10px; border-radius: 200px; border: 1px solid #5D36FF; background: transparent; font-family: '72', sans-serif; font-size: 14px; font-weight: 400; color: #131E29; cursor: pointer; transition: all 0.2s ease;">
+                          <button class="activate-job-btn" id="activateJobBtn" style="display: none;">
                             Activate Job
                           </button>
                         </div>
