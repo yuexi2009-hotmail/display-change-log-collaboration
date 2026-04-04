@@ -3260,11 +3260,8 @@
                             </div>
                           </div>
 
-                          <div>The job draft is created. Let me know if anything needs adjustments, if not activate this job.</div><button class="activate-job-btn-new" style="display: inline-flex; padding: 8px 16px; justify-content: center; align-items: center; gap: 10px; border-radius: 200px; border: 1px solid var(--sapAssistantGradient, #5D36FF); background: transparent; cursor: pointer; margin-top: 24px;">
+                          <div>The job draft is created. Let me know if anything needs adjustments, if not activate this job.</div><button class="activate-job-btn-new" style="display: inline-flex; padding: 8px 16px; justify-content: center; align-items: center; gap: 10px; border-radius: 200px; border: 1px solid var(--sapAssistantGradient, #5D36FF); background: transparent; cursor: pointer; margin-top: 24px; margin-bottom: 24px;">
                             <span style="display: -webkit-box; max-width: 348px; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; color: var(--sapTitleColor); text-overflow: ellipsis; font-family: '72 Brand'; font-size: var(--Font-Size-sapFontSize, 14px); font-style: normal; font-weight: 400; line-height: normal;">Activate Job</span>
-                          </button>
-                          <button class="activate-job-btn" id="activateJobBtn" style="display: none;">
-                            Activate Job
                           </button>
                         </div>
                         <div class="ai-message-actions">
@@ -3281,46 +3278,6 @@
                   `;
                   spaceChatMessages.insertAdjacentHTML('beforeend', jobConfirmation);
                   spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
-
-                  // Add click handler for Activate Job button
-                  const activateBtn = document.getElementById('activateJobBtn');
-                  if (activateBtn) {
-                    activateBtn.addEventListener('click', function() {
-                      // Remove the button
-                      this.remove();
-
-                      // User message
-                      const userActivateMsg = `
-                        <div class="message-group">
-                          <div class="user-message">Activate</div>
-                        </div>
-                      `;
-                      spaceChatMessages.insertAdjacentHTML('beforeend', userActivateMsg);
-                      spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
-
-                      // AI confirmation
-                      setTimeout(() => {
-                        const activationConfirm = `
-                          <div class="message-group">
-                            <div class="ai-message">
-                              <div class="ai-message-content">Great! The weekly bin size analysis task has been activated. You will receive the first analysis report next Monday morning at 8:00 AM.</div>
-                              <div class="ai-message-actions">
-                                <button class="ai-action-btn" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
-                                <button class="ai-action-btn" title="Like"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
-                                <button class="ai-action-btn" title="Dislike"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
-                                <button class="ai-action-btn" title="Regenerate"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg></button>
-                                <button class="ai-action-btn" title="Read aloud"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
-                                <button class="ai-action-btn" title="Share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></button>
-                                <button class="ai-action-btn" title="More"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
-                              </div>
-                            </div>
-                          </div>
-                        `;
-                        spaceChatMessages.insertAdjacentHTML('beforeend', activationConfirm);
-                        spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
-                      }, 500);
-                    });
-                  }
 
                   // Add click handler for new Activate Job button
                   const activateBtnNew = document.querySelector('.activate-job-btn-new');
@@ -3364,7 +3321,7 @@
                         const activationConfirm = `
                           <div class="message-group">
                             <div class="ai-message">
-                              <div class="ai-message-content">Okay, I have set up the weekly bin size analysis task for you, which will be sent to you every Monday morning. The analysis will include: sales data, forecast data, seasonal factors, major sales campaign factors, and the number of open WTs. Do you want to activate the job?</div>
+                              <div class="ai-message-content">The job is now active you can view it in your <a href="#" style="color: var(--sapContent_Selected_ForegroundColor); font-family: 72; font-size: 14px; font-style: normal; font-weight: 700; line-height: 21px; text-decoration: none;">Jobs page</a>. Is there anything else I can help you with?</div>
                               <div class="ai-message-actions">
                                 <button class="ai-action-btn" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
                                 <button class="ai-action-btn" title="Like"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
