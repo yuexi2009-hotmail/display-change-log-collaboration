@@ -3135,7 +3135,140 @@
               return;
             }
 
-            // Step 2: Check if user confirms to proceed with analysis
+            // Step 2: Check if user wants to add factors to weekly analysis
+            if (text.toLowerCase().includes('seasonal') || text.toLowerCase().includes('campaign') || text.toLowerCase().includes('open wt')) {
+              // Show loading state
+              setTimeout(() => {
+                const loadingJobCreation = `
+                  <div class="message-group" id="jobCreationLoading">
+                    <div class="loading-indicator">
+                      <div class="loading-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                      </div>
+                      <span class="loading-text">Creating weekly bin size analysis task...</span>
+                    </div>
+                  </div>
+                `;
+                spaceChatMessages.insertAdjacentHTML('beforeend', loadingJobCreation);
+                spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
+
+                // After 2.5 seconds, remove loading and show confirmation + job card
+                setTimeout(() => {
+                  const loading = document.getElementById('jobCreationLoading');
+                  if (loading) {
+                    loading.remove();
+                  }
+
+                  // Show complete confirmation message with all three parts in ONE message-group
+                  const jobConfirmation = `
+                    <div class="message-group">
+                      <div class="ai-message">
+                        <div class="ai-message-content">
+                          Okay, I have set up the weekly bin size analysis task for you, which will be sent to you every Monday morning. The analysis will include:
+
+• Sales data
+• Forecast data
+• Seasonal factors
+• Major sales campaign factors
+• Number of open WTs
+
+                          <div style="display: flex; width: 414px; padding: 16px; flex-direction: column; align-items: flex-start; gap: 12px; border-radius: 24px; background: #FFF; box-shadow: 0px 1px 13px 0px rgba(0,0,0,0.12), 0px 1px 2px 0px rgba(0,0,0,0.12); margin: 24px 0;">
+                            <div style="display: flex; align-items: center; justify-content: space-between; align-self: stretch;">
+                              <p style="font-family: '72', sans-serif; font-size: 16px; font-weight: 700; margin: 0; color: #131E29;">Weekly Bin Size Analysis</p>
+                              <span style="display: flex; min-width: 22px; padding: 4px 7px; align-items: center; gap: 4px; border-radius: 0.5rem; border: 1px solid #D9D9D9; background: #FFF; font-family: '72', sans-serif; font-size: 12px; font-weight: 700; color: #2E2E2E; flex-shrink: 0;">
+                                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                  <g clip-path="url(#clip0_3285_20107)">
+                                    <path d="M6 11C8.76142 11 11 8.76142 11 6C11 3.23858 8.76142 1 6 1C3.23858 1 1 3.23858 1 6C1 8.76142 3.23858 11 6 11Z" stroke="#556B82" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M6 3V6L8 7" stroke="#556B82" stroke-linecap="round" stroke-linejoin="round"/>
+                                  </g>
+                                  <defs>
+                                    <clipPath id="clip0_3285_20107">
+                                      <rect width="12" height="12" fill="white"/>
+                                    </clipPath>
+                                  </defs>
+                                </svg>
+                                Awaiting Activation
+                              </span>
+                            </div>
+                            <div style="display: flex; align-items: center; align-self: stretch;">
+                              <p style="font-family: '72', sans-serif; font-size: 14px; margin: 0; color: #556B82;">
+                                <span style="font-weight: 700;">Last Update</span>: Draft in progress
+                              </p>
+                            </div>
+                          </div>
+
+The job draft is created. Let me know if anything needs adjustments, if not activate this job.
+
+                          <button class="activate-job-btn" id="activateJobBtn" style="display: inline-flex; padding: 8px 16px; justify-content: center; align-items: center; gap: 10px; border-radius: 200px; border: 1px solid #5D36FF; background: transparent; font-family: '72', sans-serif; font-size: 14px; font-weight: 400; color: #131E29; cursor: pointer; transition: all 0.2s ease;">
+                            Activate Job
+                          </button>
+                        </div>
+                        <div class="ai-message-actions">
+                          <button class="ai-action-btn" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                          <button class="ai-action-btn" title="Like"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+                          <button class="ai-action-btn" title="Dislike"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+                          <button class="ai-action-btn" title="Regenerate"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg></button>
+                          <button class="ai-action-btn" title="Read aloud"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+                          <button class="ai-action-btn" title="Share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></button>
+                          <button class="ai-action-btn" title="More"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                  spaceChatMessages.insertAdjacentHTML('beforeend', jobConfirmation);
+                  spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
+
+                  // Add click handler for Activate Job button
+                  const activateBtn = document.getElementById('activateJobBtn');
+                  if (activateBtn) {
+                    activateBtn.addEventListener('click', function() {
+                      // Remove the button
+                      this.remove();
+
+                      // User message
+                      const userActivateMsg = `
+                        <div class="message-group">
+                          <div class="user-message">Activate</div>
+                        </div>
+                      `;
+                      spaceChatMessages.insertAdjacentHTML('beforeend', userActivateMsg);
+                      spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
+
+                      // AI confirmation
+                      setTimeout(() => {
+                        const activationConfirm = `
+                          <div class="message-group">
+                            <div class="ai-message">
+                              <div class="ai-message-content">Great! The weekly bin size analysis task has been activated. You will receive the first analysis report next Monday morning at 8:00 AM.</div>
+                              <div class="ai-message-actions">
+                                <button class="ai-action-btn" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                                <button class="ai-action-btn" title="Like"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+                                <button class="ai-action-btn" title="Dislike"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+                                <button class="ai-action-btn" title="Regenerate"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg></button>
+                                <button class="ai-action-btn" title="Read aloud"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+                                <button class="ai-action-btn" title="Share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></button>
+                                <button class="ai-action-btn" title="More"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+                              </div>
+                            </div>
+                          </div>
+                        `;
+                        spaceChatMessages.insertAdjacentHTML('beforeend', activationConfirm);
+                        spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
+                      }, 500);
+                    });
+                  }
+                }, 2500);
+              }, 500);
+
+              // Clear input
+              spaceInput.value = '';
+              spaceInput.style.height = 'auto';
+              return;
+            }
+
+            // Step 3: Check if user confirms to proceed with analysis
             if (text.toLowerCase().includes('looks good') || text.toLowerCase().includes('go ahead') || text.toLowerCase().includes('proceed') || text.toLowerCase().includes('yes')) {
               // Create message with loading state first
               setTimeout(() => {
@@ -3376,6 +3509,36 @@
                   `;
                   spaceChatMessages.insertAdjacentHTML('beforeend', completionCard);
                   spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
+
+                  // Step 2: AI automatically suggests weekly monitoring after card appears
+                  setTimeout(() => {
+                    const suggestionMessage = `
+                      <div class="message-group">
+                        <div class="ai-message">
+                          <div class="ai-message-content">
+I notice this is a task that requires regular monitoring. I can help you with the following:
+
+• Set up a weekly bin size analysis task for you
+• Automatically identify products whose bin size does not match current sales volume or forecasts
+• Flag items that need bin size replacement
+
+Would you like to add other factors to the analysis?
+                          </div>
+                          <div class="ai-message-actions">
+                            <button class="ai-action-btn" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                            <button class="ai-action-btn" title="Like"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+                            <button class="ai-action-btn" title="Dislike"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+                            <button class="ai-action-btn" title="Regenerate"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg></button>
+                            <button class="ai-action-btn" title="Read aloud"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+                            <button class="ai-action-btn" title="Share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></button>
+                            <button class="ai-action-btn" title="More"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+                          </div>
+                        </div>
+                      </div>
+                    `;
+                    spaceChatMessages.insertAdjacentHTML('beforeend', suggestionMessage);
+                    spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
+                  }, 1000);
                 }, 3000);
               }, 500);
             }
