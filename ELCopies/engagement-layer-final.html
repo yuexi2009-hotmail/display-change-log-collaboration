@@ -2028,7 +2028,6 @@
 
     /* Job View Page Styles */
     .job-view {
-      display: none;
       flex-direction: row;
       width: calc(100% - 140px);
       height: 100%;
@@ -2043,6 +2042,7 @@
       right: 0;
       bottom: 0;
       box-sizing: border-box;
+      z-index: 10;
     }
 
     /* Job Left Pane */
@@ -3398,21 +3398,19 @@
           this.classList.add('active');
 
           // Handle specific navigation
-          const welcomePage = document.getElementById('welcomePage');
-          const chatMode = document.getElementById('chatMode');
+          const mainContent = document.querySelector('.main-content');
           const spaceView = document.getElementById('spaceView');
           const jobView = document.getElementById('jobView');
 
           // Hide all views first
-          if (welcomePage) welcomePage.style.display = 'none';
-          if (chatMode) chatMode.style.display = 'none';
+          if (mainContent) mainContent.style.display = 'none';
           if (spaceView) spaceView.style.display = 'none';
           if (jobView) jobView.style.display = 'none';
 
           // Show appropriate view based on button index
           if (index === 0) {
-            // First button - Conversations (show welcome or chat)
-            if (welcomePage) welcomePage.style.display = 'block';
+            // First button - Conversations (show chat content)
+            if (mainContent) mainContent.style.display = 'flex';
           } else if (index === 2) {
             // Third button - Spaces
             if (spaceView) spaceView.style.display = 'flex';
@@ -3431,13 +3429,11 @@
         e.preventDefault();
 
         // Hide all views
-        const welcomePage = document.getElementById('welcomePage');
-        const chatMode = document.getElementById('chatMode');
+        const mainContent = document.querySelector('.main-content');
         const spaceView = document.getElementById('spaceView');
         const jobView = document.getElementById('jobView');
 
-        if (welcomePage) welcomePage.style.display = 'none';
-        if (chatMode) chatMode.style.display = 'none';
+        if (mainContent) mainContent.style.display = 'none';
         if (spaceView) spaceView.style.display = 'none';
         if (jobView) jobView.style.display = 'flex';
 
@@ -4628,6 +4624,23 @@ Would you like to add other factors to the analysis?
         messageGroup.scrollIntoView({ behavior: 'smooth', block: 'end' });
       }, 100);
     }
+
+    // Initialize page - ensure Chat View is visible by default
+    (function initializeViews() {
+      const mainContent = document.querySelector('.main-content');
+      const spaceView = document.getElementById('spaceView');
+      const jobView = document.getElementById('jobView');
+
+      console.log('Initializing views:', { mainContent, spaceView, jobView });
+
+      // Show main content (Chat View) by default
+      if (mainContent) {
+        mainContent.style.display = 'flex';
+        console.log('Set main-content to display: flex');
+      }
+      if (spaceView) spaceView.style.display = 'none';
+      if (jobView) jobView.style.display = 'none';
+    })();
   </script>
 </body>
 </html>
