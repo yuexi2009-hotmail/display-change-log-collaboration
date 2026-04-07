@@ -2040,11 +2040,11 @@
     .job-view {
       display: flex;
       flex-direction: row;
-      width: calc(100% - 140px);
       height: 100%;
       min-height: 100vh;
       gap: 20px;
       padding-top: 20px;
+      padding-right: 20px;
       background: linear-gradient(119.36deg, #EDF7FF 0%, #EBEDFF 100%);
       position: absolute;
       top: 0;
@@ -2315,14 +2315,14 @@
 
     /* Job Right Pane */
     .job-right-pane {
-      flex: 0 0 60%;
+      flex: 1;
+      max-width: calc(60% - 20px);
       background: white;
       border-radius: 32px 32px 0 0;
       box-shadow: 0px 4px 46px 0px rgba(29, 33, 50, 0.04);
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      margin-right: 20px;
     }
 
     .job-detail-header {
