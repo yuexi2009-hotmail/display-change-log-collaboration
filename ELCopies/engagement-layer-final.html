@@ -2407,7 +2407,6 @@
       max-width: 320px;
       flex-direction: column;
       align-items: center;
-      margin-bottom: 16px;
     }
 
     .job-empty-title {
@@ -2430,21 +2429,32 @@
       border: 1px solid #D8D8D8;
       border-radius: 24px;
       padding: 24px;
-    }
-
-    .job-info-header {
       display: flex;
+      gap: 16px;
       align-items: flex-start;
-      margin-bottom: 16px;
     }
 
     .job-info-icon {
-      width: 48px;
-      height: 48px;
       display: flex;
+      padding: 0 12px 12px 12px;
       align-items: center;
       justify-content: center;
+      gap: 10px;
       border-radius: 24px;
+      flex-shrink: 0;
+    }
+
+    .job-info-icon svg {
+      width: 24px;
+      height: 24px;
+      aspect-ratio: 1/1;
+    }
+
+    .job-info-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
     .job-info-title {
@@ -2452,8 +2462,6 @@
       font-weight: 700;
       font-size: 16px;
       color: black;
-      flex: 1;
-      padding: 12px 0 8px 0;
     }
 
     .job-info-list {
@@ -3377,82 +3385,88 @@
 
             <div class="job-info-cards">
               <div class="job-info-card">
-                <div class="job-info-header">
-                  <div class="job-info-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                      <circle cx="12" cy="12" r="9"/>
-                      <circle cx="12" cy="12" r="4"/>
-                      <path d="M12 3v4m0 10v4m9-9h-4m-10 0H3"/>
-                    </svg>
-                  </div>
-                  <h3 class="job-info-title">Monitoring Scope</h3>
+                <div class="job-info-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <g clip-path="url(#clip0_66_19845)">
+                      <path d="M17.1182 2.99854C18.7122 2.99857 20.0813 3.9517 20.6909 5.31446C21.3006 6.67722 23.2031 12.5933 23.4536 13.3257C23.7041 14.0581 24.0073 14.9113 24.0073 15.7515C24.0073 18.651 21.6568 21.0015 18.7573 21.0015C15.9691 21.0015 13.6899 18.8278 13.519 16.0826L13.5222 14.9361C13.5222 14.1013 12.7591 13.5015 12.0161 13.5015C11.2006 13.5016 10.5368 14.1449 10.5015 14.9517L10.4883 16.0826C10.3174 18.8277 8.03971 21.0015 5.25146 21.0015C2.35197 21.0015 0.00146484 18.651 0.00146484 15.7515C0.00146484 15.1384 0.105655 14.5495 0.298828 14.0025C0.492001 13.4555 2.66403 6.60202 3.28564 5.26466C3.90726 3.9273 5.26035 2.99867 6.8335 2.99854C8.76424 2.99854 10.3634 4.398 10.6831 6.23731C11.094 6.08352 11.5397 6.00147 12.0044 6.00147C12.4482 6.00154 12.8733 6.08025 13.2686 6.2212C13.5946 4.38961 15.1929 2.99854 17.1182 2.99854ZM5.25146 12.7515C3.59461 12.7515 2.25146 14.0946 2.25146 15.7515C2.25146 17.4084 3.59461 18.7515 5.25146 18.7515C6.90832 18.7515 8.25146 17.4084 8.25146 15.7515C8.25146 14.0946 6.90832 12.7515 5.25146 12.7515ZM18.7573 12.7515C17.1005 12.7515 15.7573 14.0946 15.7573 15.7515C15.7573 17.4084 17.1005 18.7515 18.7573 18.7515C20.4142 18.7515 21.7573 17.4084 21.7573 15.7515C21.7573 14.0946 20.4142 12.7515 18.7573 12.7515ZM12.0044 8.25148C11.2595 8.25148 10.6375 8.78938 10.5103 9.49807L10.5015 9.49514V11.5694C10.9651 11.3655 11.4772 11.2515 12.0161 11.2515C12.546 11.2515 13.0499 11.3617 13.5073 11.5591V9.49514L13.4971 9.49807C13.3699 8.78955 12.749 8.25175 12.0044 8.25148ZM17.1182 5.24854C16.5555 5.24854 16.0582 5.52823 15.7573 5.95606V11.4434C16.6078 10.8501 17.6417 10.5015 18.7573 10.5015C19.2392 10.5015 19.7056 10.5674 20.1489 10.689L18.6021 6.21241C18.5908 6.17993 18.5809 6.14699 18.5728 6.11427C18.2891 5.59793 17.7451 5.24858 17.1182 5.24854ZM6.8335 5.24854C6.05658 5.2487 5.40145 5.78277 5.2207 6.50538L5.21338 6.50245L3.75586 10.7183C4.22991 10.5776 4.73177 10.5015 5.25146 10.5015C6.36708 10.5015 7.40101 10.8501 8.25146 11.4434V6.04542C7.95931 5.56795 7.43421 5.24854 6.8335 5.24854Z" fill="#767B7F"/>
+                    </g>
+                    <defs>
+                      <clipPath id="clip0_66_19845">
+                        <rect width="24" height="24" fill="white"/>
+                      </clipPath>
+                    </defs>
+                  </svg>
                 </div>
-                <div class="job-info-list">
-                  <div class="job-info-item">
-                    <div class="job-info-bullet"></div>
-                    <p class="job-info-text">Revenue and cost postings across European business units</p>
-                  </div>
-                  <div class="job-info-item">
-                    <div class="job-info-bullet"></div>
-                    <p class="job-info-text">Gross margin variance vs. expected baseline</p>
-                  </div>
-                  <div class="job-info-item">
-                    <div class="job-info-bullet"></div>
-                    <p class="job-info-text">Deviations exceeding 5% tolerance threshold</p>
-                  </div>
-                  <div class="job-info-item">
-                    <div class="job-info-bullet"></div>
-                    <p class="job-info-text">Price, discount, logistics, and cost allocation drivers</p>
-                  </div>
-                  <div class="job-info-item">
-                    <div class="job-info-bullet"></div>
-                    <p class="job-info-text">Cross-entity comparison for anomaly detection</p>
+                <div class="job-info-content">
+                  <h3 class="job-info-title">Monitoring Scope</h3>
+                  <div class="job-info-list">
+                    <div class="job-info-item">
+                      <div class="job-info-bullet"></div>
+                      <p class="job-info-text">Revenue and cost postings across European business units</p>
+                    </div>
+                    <div class="job-info-item">
+                      <div class="job-info-bullet"></div>
+                      <p class="job-info-text">Gross margin variance vs. expected baseline</p>
+                    </div>
+                    <div class="job-info-item">
+                      <div class="job-info-bullet"></div>
+                      <p class="job-info-text">Deviations exceeding 5% tolerance threshold</p>
+                    </div>
+                    <div class="job-info-item">
+                      <div class="job-info-bullet"></div>
+                      <p class="job-info-text">Price, discount, logistics, and cost allocation drivers</p>
+                    </div>
+                    <div class="job-info-item">
+                      <div class="job-info-bullet"></div>
+                      <p class="job-info-text">Cross-entity comparison for anomaly detection</p>
+                    </div>
                   </div>
                 </div>
               </div>
 
               <div class="job-info-card">
-                <div class="job-info-header">
-                  <div class="job-info-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5D36FF" stroke-width="1.5">
-                      <path d="M12 2L15 8L22 9L17 14L18 21L12 18L6 21L7 14L2 9L9 8L12 2Z" fill="#5D36FF" opacity="0.1"/>
-                    </svg>
-                  </div>
-                  <h3 class="job-info-title">Automatic Actions Allowed</h3>
+                <div class="job-info-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <g clip-path="url(#clip0_66_19891)">
+                      <path d="M7.16079 8.27658C7.50625 7.24114 8.99348 7.2412 9.33901 8.27658C10.5557 11.8482 12.1479 13.439 15.7228 14.6545C16.7592 15.0147 16.7592 16.5008 15.7228 16.8459C12.148 18.0615 10.5557 19.6523 9.33901 23.2238C8.99333 24.2588 7.50637 24.2589 7.16079 23.2238C5.94413 19.6522 4.35187 18.0615 0.776996 16.8459C-0.259033 16.4856 -0.258964 14.9999 0.776996 14.6545C4.35186 13.439 5.94413 11.8482 7.16079 8.27658ZM18.9074 0.426478C19.1025 -0.142202 19.8972 -0.142116 20.0924 0.426478C20.7524 2.37323 21.6229 3.24219 23.5729 3.90109C24.1426 4.09591 24.1426 4.90458 23.5729 5.09933C21.6229 5.75823 20.7524 6.62718 20.0924 8.57394C19.8971 9.14215 19.1026 9.14223 18.9074 8.57394C18.2474 6.62718 17.3769 5.75823 15.4269 5.09933C14.8577 4.9044 14.8577 4.09609 15.4269 3.90109C17.3769 3.24219 18.2474 2.37323 18.9074 0.426478Z" fill="#767B7F"/>
+                    </g>
+                    <defs>
+                      <clipPath id="clip0_66_19891">
+                        <rect width="24" height="24" fill="white"/>
+                      </clipPath>
+                    </defs>
+                  </svg>
                 </div>
-                <div class="job-info-list">
+                <div class="job-info-content">
+                  <h3 class="job-info-title">Automatic Actions Allowed</h3>
+                  <div class="job-info-list">
                   <div class="job-info-item">
-                    <svg class="job-info-check" viewBox="0 0 16 16" fill="none">
-                      <circle cx="8" cy="8" r="7" stroke="#107E3E" stroke-width="1.5"/>
-                      <path d="M5 8L7 10L11 6" stroke="#107E3E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <svg class="job-info-check" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12.6873 3.25411C12.9613 2.94356 13.4353 2.91377 13.7458 3.1877C14.0564 3.46172 14.0862 3.9357 13.8123 4.2463L6.31225 12.7463C6.16299 12.9155 5.94491 13.0082 5.71948 12.9992C5.49437 12.9901 5.28541 12.8806 5.15014 12.7004L2.15014 8.7004C1.90169 8.36913 1.96846 7.89918 2.29956 7.65059C2.63082 7.40214 3.10077 7.46891 3.34936 7.80001L5.79663 11.0627L12.6873 3.25411Z" fill="#758CA4" fill-opacity="0.5"/>
                     </svg>
                     <p class="job-info-text">Validate margin variance signals against financial controls</p>
                   </div>
                   <div class="job-info-item">
-                    <svg class="job-info-check" viewBox="0 0 16 16" fill="none">
-                      <circle cx="8" cy="8" r="7" stroke="#107E3E" stroke-width="1.5"/>
-                      <path d="M5 8L7 10L11 6" stroke="#107E3E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <svg class="job-info-check" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12.6873 3.25411C12.9613 2.94356 13.4353 2.91377 13.7458 3.1877C14.0564 3.46172 14.0862 3.9357 13.8123 4.2463L6.31225 12.7463C6.16299 12.9155 5.94491 13.0082 5.71948 12.9992C5.49437 12.9901 5.28541 12.8806 5.15014 12.7004L2.15014 8.7004C1.90169 8.36913 1.96846 7.89918 2.29956 7.65059C2.63082 7.40214 3.10077 7.46891 3.34936 7.80001L5.79663 11.0627L12.6873 3.25411Z" fill="#758CA4" fill-opacity="0.5"/>
                     </svg>
                     <p class="job-info-text">Identify likely root drivers (pricing, discounting, logistics, FX)</p>
                   </div>
                   <div class="job-info-item">
-                    <svg class="job-info-check" viewBox="0 0 16 16" fill="none">
-                      <circle cx="8" cy="8" r="7" stroke="#107E3E" stroke-width="1.5"/>
-                      <path d="M5 8L7 10L11 6" stroke="#107E3E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <svg class="job-info-check" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12.6873 3.25411C12.9613 2.94356 13.4353 2.91377 13.7458 3.1877C14.0564 3.46172 14.0862 3.9357 13.8123 4.2463L6.31225 12.7463C6.16299 12.9155 5.94491 13.0082 5.71948 12.9992C5.49437 12.9901 5.28541 12.8806 5.15014 12.7004L2.15014 8.7004C1.90169 8.36913 1.96846 7.89918 2.29956 7.65059C2.63082 7.40214 3.10077 7.46891 3.34936 7.80001L5.79663 11.0627L12.6873 3.25411Z" fill="#758CA4" fill-opacity="0.5"/>
                     </svg>
                     <p class="job-info-text">Generate variance explanation summaries</p>
                   </div>
                   <div class="job-info-item">
-                    <svg class="job-info-check" viewBox="0 0 16 16" fill="none">
-                      <circle cx="8" cy="8" r="7" stroke="#107E3E" stroke-width="1.5"/>
-                      <path d="M5 8L7 10L11 6" stroke="#107E3E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <svg class="job-info-check" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12.6873 3.25411C12.9613 2.94356 13.4353 2.91377 13.7458 3.1877C14.0564 3.46172 14.0862 3.9357 13.8123 4.2463L6.31225 12.7463C6.16299 12.9155 5.94491 13.0082 5.71948 12.9992C5.49437 12.9901 5.28541 12.8806 5.15014 12.7004L2.15014 8.7004C1.90169 8.36913 1.96846 7.89918 2.29956 7.65059C2.63082 7.40214 3.10077 7.46891 3.34936 7.80001L5.79663 11.0627L12.6873 3.25411Z" fill="#758CA4" fill-opacity="0.5"/>
                     </svg>
                     <p class="job-info-text">Prepare journal adjustment proposals within approval limits</p>
                   </div>
                   <div class="job-info-item">
-                    <svg class="job-info-check" viewBox="0 0 16 16" fill="none">
-                      <circle cx="8" cy="8" r="7" stroke="#107E3E" stroke-width="1.5"/>
-                      <path d="M5 8L7 10L11 6" stroke="#107E3E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <svg class="job-info-check" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M12.6873 3.25411C12.9613 2.94356 13.4353 2.91377 13.7458 3.1877C14.0564 3.46172 14.0862 3.9357 13.8123 4.2463L6.31225 12.7463C6.16299 12.9155 5.94491 13.0082 5.71948 12.9992C5.49437 12.9901 5.28541 12.8806 5.15014 12.7004L2.15014 8.7004C1.90169 8.36913 1.96846 7.89918 2.29956 7.65059C2.63082 7.40214 3.10077 7.46891 3.34936 7.80001L5.79663 11.0627L12.6873 3.25411Z" fill="#758CA4" fill-opacity="0.5"/>
                     </svg>
                     <p class="job-info-text">Notify responsible finance owners when deviations exceed policy thresholds</p>
                   </div>
