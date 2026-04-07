@@ -2030,35 +2030,38 @@
     .job-view {
       display: none;
       flex-direction: row;
-      width: 100%;
+      width: calc(100% - 140px);
       height: 100%;
       min-height: 100vh;
       gap: 20px;
-      background: #e9eefc;
+      padding-right: 20px;
+      padding-top: 20px;
+      background: linear-gradient(119.36deg, #EDF7FF 0%, #EBEDFF 100%);
       position: absolute;
       top: 0;
       left: 140px;
       right: 0;
       bottom: 0;
+      box-sizing: border-box;
     }
 
     /* Job Left Pane */
     .job-left-pane {
       width: 587px;
-      background: white;
-      border-radius: 0;
-      box-shadow: 0px 4px 46px 0px rgba(29, 33, 50, 0.04);
+      height: 1060px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      flex-shrink: 0;
     }
 
     .job-left-header {
+      height: 72px;
       padding: 24px 20px;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
     }
 
     .job-list-title {
@@ -2095,6 +2098,7 @@
       background: #5D36FF;
       border: 1px solid #5D36FF;
       color: white;
+      height: 36px;
       padding: 10px;
       border-radius: 8px;
       display: flex;
@@ -2110,8 +2114,8 @@
     .job-tab-bar {
       display: flex;
       gap: 12px;
+      align-items: center;
       padding: 0 20px;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
       position: relative;
     }
 
@@ -2242,17 +2246,19 @@
     /* Job Right Pane */
     .job-right-pane {
       flex: 1;
+      min-width: 320px;
       background: white;
       border-radius: 32px 32px 0 0;
       box-shadow: 0px 4px 46px 0px rgba(29, 33, 50, 0.04);
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      flex-shrink: 0;
     }
 
     .job-detail-header {
       padding: 24px 20px;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      flex-shrink: 0;
     }
 
     .job-breadcrumb {
@@ -2282,7 +2288,9 @@
       display: flex;
       gap: 32px;
       padding: 0 20px;
+      background: white;
       border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      flex-shrink: 0;
     }
 
     .job-detail-tab {
@@ -2315,8 +2323,10 @@
     .job-detail-content {
       flex: 1;
       overflow-y: auto;
+      overflow-x: hidden;
       background: #FBFBFB;
       padding: 16px 20px 48px;
+      min-height: 0;
     }
 
     .job-empty-state {
@@ -3101,16 +3111,13 @@
             </div>
             <div class="job-left-actions">
               <button class="job-icon-btn">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <circle cx="7" cy="7" r="5" stroke-linecap="round"/>
-                  <path d="M11 11L14 14" stroke-linecap="round"/>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M7 1C10.3137 1 13 3.68629 13 7C13 8.38646 12.528 9.66175 11.7383 10.6777L14.7803 13.7197C15.0732 14.0126 15.0732 14.4874 14.7803 14.7803C14.4874 15.0732 14.0126 15.0732 13.7197 14.7803L10.6777 11.7383C9.66175 12.528 8.38646 13 7 13C3.68629 13 1 10.3137 1 7C1 3.68629 3.68629 1 7 1ZM7 2.5C4.51472 2.5 2.5 4.51472 2.5 7C2.5 9.48528 4.51472 11.5 7 11.5C9.48528 11.5 11.5 9.48528 11.5 7C11.5 4.51472 9.48528 2.5 7 2.5Z" fill="#5D36FF"/>
                 </svg>
               </button>
               <button class="job-icon-btn">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path d="M3 6L8 3L13 6" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M3 10L8 7L13 10" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M3 14L8 11L13 14" stroke-linecap="round" stroke-linejoin="round"/>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M11.25 11C11.6642 11 12 11.3358 12 11.75C12 12.1642 11.6642 12.5 11.25 12.5H4.75C4.33579 12.5 4 12.1642 4 11.75C4 11.3358 4.33579 11 4.75 11H11.25ZM13.25 7C13.6642 7 14 7.33579 14 7.75C14 8.16421 13.6642 8.5 13.25 8.5H2.75C2.33579 8.5 2 8.16421 2 7.75C2 7.33579 2.33579 7 2.75 7H13.25ZM15.25 3.5C15.6642 3.5 16 3.83579 16 4.25C16 4.66421 15.6642 5 15.25 5H0.75C0.335786 5 0 4.66421 0 4.25C0 3.83579 0.335786 3.5 0.75 3.5H15.25Z" fill="#5D36FF"/>
                 </svg>
               </button>
               <button class="job-new-btn">
@@ -3126,7 +3133,7 @@
             <button class="job-tab">Needs Attention</button>
             <button class="job-tab job-tab-active">Active</button>
             <button class="job-tab">Completed</button>
-            <button class="job-draft-btn">Draft</button>
+            <button class="job-tab">Draft</button>
           </div>
 
           <div class="job-list-content">
