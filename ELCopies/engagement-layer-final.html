@@ -4990,19 +4990,14 @@
         const handleSpaceSend = () => {
           const text = spaceInput.value.trim();
           if (text) {
-            // Add user message to space chat
-            const spaceChatMessages = document.getElementById('spaceChatMessages');
-            if (spaceChatMessages) {
-              const userMessage = `
-                <div class="message-group">
-                  <div class="user-message">${text}</div>
-                </div>
-              `;
-              spaceChatMessages.insertAdjacentHTML('beforeend', userMessage);
-              spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
-            }
+            // Use unified addUserMessage to sync to all chats
+            addUserMessage(text);
 
-            // Check if user is asking for sales data / trend
+            // Clear input
+            spaceInput.value = '';
+            spaceInput.style.height = 'auto';
+
+            // Check if user is asking for sales data / trend (Space-specific functionality)
             if (text.toLowerCase().includes('sales data') || (text.toLowerCase().includes('sales') && text.toLowerCase().includes('trend'))) {
               // Step 1: Show loading state in chat
               setTimeout(() => {
@@ -5471,7 +5466,12 @@
               return;
             }
 
-            spaceInput.value = '';
+            // For all other messages, show generic AI response
+            showLoading();
+            setTimeout(() => {
+              const response = getAIResponse(text);
+              addAIMessage(response.text, { showCreateSpace: response.showCreateSpace });
+            }, 2000);
           }
         };
 
@@ -5660,32 +5660,71 @@ Would you like to add other factors to the analysis?
       }, 2500);
     }
 
+    // Sync messages to all three chat containers
+    function syncMessageToAllChats(messageHTML) {
+      const chatMessages = document.getElementById('chatMessages');
+      const spaceChatMessages = document.getElementById('spaceChatMessages');
+      const jobChatMessages = document.getElementById('jobChatMessages');
+
+      if (chatMessages) {
+        chatMessages.insertAdjacentHTML('beforeend', messageHTML);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+      if (spaceChatMessages) {
+        spaceChatMessages.insertAdjacentHTML('beforeend', messageHTML);
+        spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
+      }
+      if (jobChatMessages) {
+        jobChatMessages.insertAdjacentHTML('beforeend', messageHTML);
+        jobChatMessages.scrollTop = jobChatMessages.scrollHeight;
+      }
+    }
+
     function addUserMessage(text) {
-      const messageGroup = document.createElement('div');
-      messageGroup.className = 'message-group';
+      const messageHTML = `
+        <div class="message-group">
+          <div class="user-message">${text}</div>
+        </div>
+      `;
 
-      const userMsg = document.createElement('div');
-      userMsg.className = 'user-message';
-      userMsg.textContent = text;
-
-      messageGroup.appendChild(userMsg);
-      chatMessages.appendChild(messageGroup);
-
-      // Ensure the message is fully visible
-      setTimeout(() => {
-        messageGroup.scrollIntoView({ behavior: 'smooth', block: 'end' });
-      }, 50);
+      syncMessageToAllChats(messageHTML);
     }
 
     function showLoading() {
-      loadingIndicator.style.display = 'flex';
-      setTimeout(() => {
-        loadingIndicator.scrollIntoView({ behavior: 'smooth', block: 'end' });
-      }, 50);
+      const loadingHTML = `
+        <div class="message-group loading-indicator-group" id="loadingIndicatorGroup">
+          <div class="loading-indicator">
+            <div class="loading-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      syncMessageToAllChats(loadingHTML);
     }
 
     function hideLoading() {
-      loadingIndicator.style.display = 'none';
+      // Remove loading from all three chat containers
+      const chatMessages = document.getElementById('chatMessages');
+      const spaceChatMessages = document.getElementById('spaceChatMessages');
+      const jobChatMessages = document.getElementById('jobChatMessages');
+
+      [chatMessages, spaceChatMessages, jobChatMessages].forEach(container => {
+        if (container) {
+          const loadingGroup = container.querySelector('#loadingIndicatorGroup');
+          if (loadingGroup) {
+            loadingGroup.remove();
+          }
+        }
+      });
+
+      // Also hide the original loadingIndicator if it exists
+      if (loadingIndicator) {
+        loadingIndicator.style.display = 'none';
+      }
     }
 
     function updateTopBarTitle(title) {
@@ -5882,90 +5921,89 @@ Would you like to add other factors to the analysis?
     function addAIMessage(text, options = {}) {
       hideLoading();
 
-      const messageGroup = document.createElement('div');
-      messageGroup.className = 'message-group';
-
-      const aiMsg = document.createElement('div');
-      aiMsg.className = 'ai-message';
-      aiMsg.textContent = text;
-
-      messageGroup.appendChild(aiMsg);
-
-      // Add action icons with correct SVGs
-      const aiActions = document.createElement('div');
-      aiActions.className = 'ai-message-actions';
-      aiActions.innerHTML = `
-        <button class="ai-action-btn" title="Copy">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M12.8043 16.0018H6.3971C5.07583 16.0018 4.00343 14.9294 4.00343 13.6081V5.59906C4.00343 4.2778 5.07583 3.2054 6.3971 3.2054H12.8043C14.1256 3.2054 15.198 4.2778 15.198 5.59906V13.6081C15.1931 14.9248 14.1311 16.0018 12.8043 16.0018ZM6.3971 4.7891C5.95143 4.7891 5.58714 5.15371 5.58714 5.59906V13.6081C5.58714 14.0538 5.95175 14.4181 6.3971 14.4181H12.8043C13.25 14.4181 13.6144 14.0535 13.6144 13.6081V5.59906C13.6144 5.15339 13.2497 4.7891 12.8043 4.7891H6.3971ZM1.59165 12.7982C1.1702 12.7982 0.799805 12.4605 0.799805 12.0063V2.39543C0.799805 1.07417 1.8722 0.00177002 3.19347 0.00177002H11.2025C11.6147 0.00177002 11.9944 0.334528 11.9944 0.793619C11.9944 1.21539 11.6518 1.58547 11.2025 1.58547H3.19347C2.7478 1.58547 2.38351 1.95008 2.38351 2.39543V12.0063C2.37856 12.4142 2.05472 12.7982 1.59165 12.7982Z" fill="#5B738B"/>
-          </svg>
-        </button>
-        <button class="ai-action-btn" title="Thumbs up">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M15.3951 6.00506C14.8698 5.3559 14.0998 4.94194 13.2025 4.94194H9.99679V2.54231C9.99679 1.10252 8.80533 0 7.4558 0C7.09271 0 6.8222 0.251863 6.71985 0.515327L4.63979 6.00821H1.79655C0.80891 6.00821 0 6.81754 0 7.80567V14.2127C0.010159 15.1907 0.819066 16 1.80671 16H11.928C13.2281 16 14.3632 15.1022 14.649 13.8453L15.9337 8.37308C16.0992 7.6521 15.9676 6.7056 15.3951 6.00506ZM1.5883 14.0454V8.00723C1.5883 7.81819 1.72085 7.63248 1.87747 7.58748H3.01213V14.4166H1.88196C1.72566 14.3989 1.5883 14.2393 1.5883 14.0454ZM14.3938 8.01676L13.1092 13.489C12.9675 14.0563 12.4831 14.4259 11.9326 14.4259H4.60074V7.5968H5.22044C5.49362 7.5968 5.80491 7.40755 5.92943 7.08148L7.85795 1.98859C8.08673 2.20821 8.41868 2.43766 8.41868 2.9564V5.74089C8.41868 6.17926 8.76974 6.53052 9.20791 6.53052H13.2175C13.6443 6.53052 13.9674 6.74617 14.1635 6.9864C14.3755 7.24848 14.4768 7.65474 14.3938 8.01676Z" fill="#5B738B"/>
-          </svg>
-        </button>
-        <button class="ai-action-btn" title="Thumbs down">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M0.59588 9.9988C1.12191 10.6475 1.89315 11.0612 2.79183 11.0612H6.00257V13.4593C6.00257 14.8982 7.19109 16 8.54273 16C8.90639 16 9.1773 15.7483 9.27979 15.485L11.353 9.9956H14.2006C15.1898 9.9956 16 9.18679 16 8.19928V1.79634C16 0.808815 15.1898 0 14.2006 0H4.06348C2.76144 0 1.62458 0.897223 1.33825 2.15334L0.0666005 7.62179C-0.0991256 8.35192 0.0325645 9.30801 0.59588 9.9988ZM14.4194 1.95334V7.98769C14.4194 8.17662 14.2866 8.36227 14.1298 8.40718H12.9978V1.58244H14.1298C14.2968 1.61026 14.4194 1.76443 14.4194 1.95334ZM1.61334 7.98748L2.89548 2.51872C3.03738 1.95172 3.52254 1.58244 4.07396 1.58244H11.4127V8.40718H10.7921C10.5184 8.40718 10.2066 8.59631 10.082 8.92217L8.15046 14.0118C7.92125 13.7924 7.58886 13.5631 7.58886 13.0446V10.262C7.58886 9.82384 7.23718 9.47282 6.79839 9.47282H2.79183C2.36435 9.47282 2.04078 9.25727 1.84434 9.01719C1.62716 8.75611 1.52573 8.35463 1.61334 7.98748Z" fill="#5B738B"/>
-          </svg>
-        </button>
-        <button class="ai-action-btn" title="Refresh">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M9.55144 5.73152C9.5872 6.14391 9.95812 6.46516 10.3706 6.46516H15.1538C15.6246 6.46516 16 6.09008 16 5.6197V0.84991C16 0.352772 15.5621 -0.0713591 15.0154 0.0222996C14.6255 0.0668989 14.2986 0.414275 14.2986 0.83653V3.16225C12.7381 1.2106 10.6162 0 7.99762 0C3.52411 0.00477194 0 3.62653 0 7.99969C0 12.2592 3.42818 16 8.04007 16C11.6936 16 15.0411 13.3314 15.8118 9.78305C15.9031 9.36288 15.6665 8.87616 15.1701 8.7716C14.6203 8.65815 14.2356 9.04996 14.1577 9.41275C13.5915 12.0624 11.0793 14.2502 8.10393 14.2949C4.60069 14.3484 1.68654 11.5312 1.68654 8.00417C1.68654 4.55038 4.51815 1.69982 7.9923 1.69982C10.3041 1.69982 12.2681 2.99561 13.3661 4.75971H10.3799C9.90427 4.76979 9.48006 5.18086 9.55144 5.73152Z" fill="#5B738B"/>
-          </svg>
-        </button>
-        <button class="ai-action-btn" title="Read aloud">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M12.8421 14.2813C12.6195 14.2813 12.4289 14.1902 12.3011 14.0473C12.0454 13.772 12.001 13.3085 12.34 12.9949C13.7091 11.6965 14.5378 9.87264 14.5184 8.05345C14.4942 6.03553 13.6221 4.34289 12.3355 3.10752C11.9916 2.77422 12.0508 2.3156 12.2966 2.05509C12.5571 1.77983 13.0296 1.71609 13.349 2.01618C15.0302 3.59423 16 5.79284 16 8.04892C16 10.3645 14.9869 12.5264 13.349 14.0816C13.2257 14.2095 13.0451 14.2813 12.8421 14.2813ZM10.6257 12.3199C10.4035 12.3199 10.1981 12.2186 10.0652 12.0712C9.78772 11.7551 9.80706 11.2965 10.1234 11.0187C10.9595 10.2665 11.4932 9.22937 11.4932 8.05345C11.4932 6.94351 10.9922 5.85856 10.1234 5.08816C9.8025 4.80166 9.79676 4.33365 10.0652 4.03573C10.3743 3.69705 10.8375 3.73179 11.1176 3.97753C12.2219 4.94456 12.9841 6.42961 12.9841 8.05345C12.9841 9.58487 12.3189 11.0557 11.1176 12.1294C10.9955 12.2527 10.829 12.3199 10.6257 12.3199ZM8.20879 14.0459C8.04893 14.0459 7.8834 13.9832 7.77517 13.9045L3.73828 11.0206H0.745448C0.33112 11.0206 0 10.6895 0 10.2752V5.84252C0 5.4282 0.33112 5.09707 0.745448 5.09707H3.72805L7.76943 2.21264C7.9793 2.05645 8.28178 2.02293 8.5444 2.15896C8.7612 2.26749 8.94852 2.50235 8.94852 2.82659V13.3198C8.94852 13.6474 8.73283 13.8882 8.5444 13.9874C8.43792 14.0116 8.33425 14.0459 8.20879 14.0459ZM1.48605 9.5198H3.97228C4.11973 9.5198 4.26114 9.55959 4.40591 9.66123L7.46331 11.8485V4.25928L4.41076 6.44655C4.26567 6.5482 4.13784 6.58797 3.95901 6.58797H1.48605V9.5198Z" fill="#5B738B"/>
-          </svg>
-        </button>
-        <button class="ai-action-btn" title="Add to Space">
-          <svg width="19" height="18" viewBox="0 0 19 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M6.68537 1.25401C8.11023 0.389532 9.89037 0.389611 11.3153 1.25401L15.8914 4.03136C17.4304 4.96571 17.6126 7.06285 16.4403 8.27452C16.0629 7.93549 15.5671 7.7296 15.0281 7.7296C13.8711 7.72977 12.9071 8.6718 12.9071 9.86632V10.5245L12.8533 10.5577H12.2C11.2897 10.5578 10.4999 11.1414 10.2039 11.9718C9.03169 12.3008 7.75806 12.1412 6.68537 11.4903L4.49885 10.1642L3.03596 11.0519C2.45371 11.4055 2.45362 12.2598 3.03596 12.6134L7.61115 15.3898C8.46614 15.9084 9.53552 15.9085 10.3905 15.3898L11.5067 14.711C11.725 14.7873 11.9577 14.8321 12.2 14.8321H12.9071V15.5235C12.9071 15.6728 12.9214 15.8181 12.95 15.9581L11.3153 16.9503C9.89026 17.8149 8.11035 17.815 6.68537 16.9503L2.11018 14.1739C0.362364 13.1133 0.362361 10.551 2.11018 9.49034L2.74983 9.10265L2.11018 8.71398C0.362535 7.65334 0.362531 5.09199 2.11018 4.03136L6.68537 1.25401ZM15.0281 9.09483C15.1712 9.09483 15.3039 9.13634 15.4188 9.20421L15.4705 9.23546C15.6694 9.37504 15.8006 9.60501 15.8006 9.86632V11.923L17.199 11.9259C17.181 12.4707 17.0053 13.0104 16.6707 13.464L15.8006 13.4659V14.2286L14.2567 15.1651V13.4659H13.5604L14.9647 12.6134C15.5472 12.2599 15.5472 11.4054 14.9647 11.0519L14.2567 10.6222V9.86632C14.2567 9.44037 14.6022 9.095 15.0281 9.09483ZM10.3905 2.81456C9.53554 2.29578 8.46613 2.29594 7.61115 2.81456L3.03596 5.59191C2.45362 5.94542 2.45376 6.79881 3.03596 7.15245L7.61115 9.9298C8.46617 10.4485 9.53547 10.4486 10.3905 9.9298L14.9647 7.15245C15.5471 6.79886 15.5472 5.94541 14.9647 5.59191L10.3905 2.81456Z" fill="#5B738B"/>
-            <path d="M15.8016 9.87376C15.8016 9.44771 15.4562 9.10233 15.0302 9.10233C14.6041 9.10233 14.2587 9.44771 14.2587 9.87376V11.9309H12.2016C11.7756 11.9309 11.4302 12.2763 11.4302 12.7023C11.4302 13.1284 11.7756 13.4738 12.2016 13.4738H14.2587V15.5309C14.2588 15.9569 14.6041 16.3023 15.0302 16.3023C15.4562 16.3023 15.8016 15.9569 15.8016 15.5309V13.4738L17.9381 13.4697C18.3269 13.43 18.6301 13.1016 18.6302 12.7023C18.6302 12.3031 18.3269 11.9746 17.9381 11.9349L15.8016 11.9309V9.87376Z" fill="#5B738B"/>
-          </svg>
-        </button>
-        <button class="ai-action-btn" title="More">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M2.41741 9.63528C3.35077 9.63528 4.10778 8.87827 4.10778 7.94491C4.10778 7.01155 3.35077 6.25455 2.41741 6.25455C1.48405 6.25455 0.727051 7.01626 0.727051 7.94962C0.727051 8.88298 1.48405 9.63528 2.41741 9.63528ZM13.8207 9.63528C14.754 9.63528 15.511 8.87827 15.511 7.94491C15.511 7.01155 14.754 6.25455 13.8207 6.25455C12.8873 6.25455 12.1303 7.01626 12.1303 7.94962C12.1303 8.88298 12.8873 9.63528 13.8207 9.63528ZM8.11905 9.63528C9.05236 9.63528 9.80472 8.87827 9.80472 7.94962C9.80472 7.02095 9.04771 6.26395 8.11905 6.26395C7.19037 6.26395 6.43337 7.01626 6.43337 7.94962C6.43337 8.88298 7.18567 9.63528 8.11905 9.63528Z" fill="#5B738B"/>
-          </svg>
-        </button>
+      // Build the AI message HTML
+      let messageHTML = `
+        <div class="message-group">
+          <div class="ai-message">
+            <div class="ai-message-content">${text}</div>
+            <div class="ai-message-actions">
+              <button class="ai-action-btn" title="Copy">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </button>
+              <button class="ai-action-btn" title="Like">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+                </svg>
+              </button>
+              <button class="ai-action-btn" title="Dislike">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/>
+                </svg>
+              </button>
+              <button class="ai-action-btn" title="Regenerate">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+                </svg>
+              </button>
+              <button class="ai-action-btn" title="Read aloud">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                </svg>
+              </button>
+              <button class="ai-action-btn" title="Share">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+                  <polyline points="16 6 12 2 8 6"/>
+                  <line x1="12" y1="2" x2="12" y2="15"/>
+                </svg>
+              </button>
+              <button class="ai-action-btn" title="More">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="1"/>
+                  <circle cx="19" cy="12" r="1"/>
+                  <circle cx="5" cy="12" r="1"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
       `;
-      messageGroup.appendChild(aiActions);
 
-      // Add Create Space Card if needed
+      // Sync to all chat containers
+      syncMessageToAllChats(messageHTML);
+
+      // Add Create Space Card if needed (only to main chat)
       if (options.showCreateSpace) {
-        const spaceCard = document.createElement('div');
-        spaceCard.className = 'create-space-card';
-        spaceCard.innerHTML = `
-          <div class="space-card-title">Create a space to Return Order 13034557</div>
-          <div class="space-card-description">The space contains contextual data to help you process the return order.</div>
-          <div class="space-card-button-row">
-            <button class="space-card-button">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-              Create Space
-            </button>
+        const spaceCardHTML = `
+          <div class="create-space-card">
+            <div class="space-card-title">Create a space to Return Order 13034557</div>
+            <div class="space-card-description">The space contains contextual data to help you process the return order.</div>
+            <div class="space-card-button-row">
+              <button class="space-card-button">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                Create Space
+              </button>
+            </div>
           </div>
         `;
 
-        // Add Create Space button handler
-        const createBtn = spaceCard.querySelector('.space-card-button');
-        if (createBtn) {
-          createBtn.addEventListener('click', handleCreateSpace);
+        const chatMessages = document.getElementById('chatMessages');
+        if (chatMessages) {
+          chatMessages.insertAdjacentHTML('beforeend', spaceCardHTML);
+
+          // Add Create Space button handler
+          const createBtn = chatMessages.querySelector('.create-space-card .space-card-button');
+          if (createBtn) {
+            createBtn.addEventListener('click', handleCreateSpace);
+          }
         }
-
-        messageGroup.appendChild(spaceCard);
       }
-
-      chatMessages.appendChild(messageGroup);
-
-      // Ensure the last message is fully visible with a slight delay for DOM rendering
-      setTimeout(() => {
-        messageGroup.scrollIntoView({ behavior: 'smooth', block: 'end' });
-      }, 100);
     }
 
     // Initialize page - ensure Chat View is visible by default
@@ -6221,44 +6259,19 @@ Would you like to add other factors to the analysis?
       const handleJobSend = () => {
         const text = jobChatInput.value.trim();
         if (text) {
-          // Add user message to job chat
-          const jobChatMessages = document.getElementById('jobChatMessages');
-          if (jobChatMessages) {
-            const userMessage = `
-              <div class="message-group">
-                <div class="user-message">${text}</div>
-              </div>
-            `;
-            jobChatMessages.insertAdjacentHTML('beforeend', userMessage);
-            jobChatMessages.scrollTop = jobChatMessages.scrollHeight;
-          }
+          // Use unified addUserMessage to sync to all chats
+          addUserMessage(text);
 
           // Clear input and reset height
           jobChatInput.value = '';
           jobChatInput.style.height = 'auto';
 
-          // Simple AI response after a delay
+          // Show loading and AI response
+          showLoading();
           setTimeout(() => {
-            if (jobChatMessages) {
-              const aiMessage = `
-                <div class="message-group">
-                  <div class="ai-message">
-                    <div class="ai-message-content">I received your message: "${text}". How can I help you with this job?</div>
-                    <div class="ai-message-actions">
-                      <button class="ai-action-btn" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
-                      <button class="ai-action-btn" title="Like"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
-                      <button class="ai-action-btn" title="Dislike"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
-                      <button class="ai-action-btn" title="Regenerate"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg></button>
-                      <button class="ai-action-btn" title="Read aloud"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
-                      <button class="ai-action-btn" title="Share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></button>
-                    </div>
-                  </div>
-                </div>
-              `;
-              jobChatMessages.insertAdjacentHTML('beforeend', aiMessage);
-              jobChatMessages.scrollTop = jobChatMessages.scrollHeight;
-            }
-          }, 800);
+            const response = getAIResponse(text);
+            addAIMessage(response.text, { showCreateSpace: response.showCreateSpace });
+          }, 2000);
         }
       };
 
@@ -6273,9 +6286,6 @@ Would you like to add other factors to the analysis?
 
     // Job Push Notification Function
     function pushJobResultToChat() {
-      const chatMessages = document.getElementById('chatMessages');
-      if (!chatMessages) return;
-
       // Get current time for timestamp
       const now = new Date();
       const time = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
@@ -6370,9 +6380,8 @@ Please review the details below.</div>
         </div>
       `;
 
-      // Insert the push notification
-      chatMessages.insertAdjacentHTML('beforeend', pushHTML);
-      chatMessages.scrollTop = chatMessages.scrollHeight;
+      // Insert the push notification to all chat containers
+      syncMessageToAllChats(pushHTML);
 
       // Show chat view if not already visible
       const chatView = document.getElementById('chatView');
