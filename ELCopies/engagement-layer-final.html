@@ -1079,15 +1079,25 @@
     .space-view {
       display: none;
       flex-direction: row;
-      width: 100%;
       height: 100%;
+      min-height: 100vh;
       gap: 20px;
-      background: #e9eefc;
+      padding-top: 20px;
+      padding-right: 20px;
+      background: linear-gradient(119.36deg, #EDF7FF 0%, #EBEDFF 100%);
+      position: absolute;
+      top: 0;
+      left: 140px;
+      right: 0;
+      bottom: 0;
+      box-sizing: border-box;
+      z-index: 10;
     }
 
     /* Space View - Main Content Area */
     .space-main-content {
-      width: 70%;
+      flex: 1;
+      max-width: calc(70% - 20px);
       display: flex;
       padding: 0;
       flex-direction: column;
@@ -1096,6 +1106,7 @@
       overflow: hidden;
       background: white;
       border-radius: 32px 32px 0 0;
+      box-shadow: 0px 4px 46px 0px rgba(29, 33, 50, 0.04);
     }
 
     /* Space View - Header */
@@ -2040,6 +2051,7 @@
     .job-view {
       display: flex;
       flex-direction: row;
+      flex-wrap: nowrap;
       height: 100%;
       min-height: 100vh;
       gap: 20px;
@@ -2315,8 +2327,9 @@
 
     /* Job Right Pane */
     .job-right-pane {
-      flex: 1;
+      flex: 1 1 auto;
       max-width: calc(60% - 20px);
+      min-width: 0;
       background: white;
       border-radius: 32px 32px 0 0;
       box-shadow: 0px 4px 46px 0px rgba(29, 33, 50, 0.04);
@@ -2328,6 +2341,315 @@
     .job-detail-header {
       padding: 24px 20px;
       flex-shrink: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .job-header-left {
+      flex: 1;
+    }
+
+    .job-header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 0;
+    }
+
+    /* Job header button styles - circular 48px buttons */
+    .job-header-actions .icon-btn {
+      display: flex;
+      width: 48px;
+      height: 48px;
+      padding: 8px;
+      justify-content: center;
+      align-items: center;
+      border-radius: 48px;
+      background: #F5F6F7;
+      border: 1px solid #F5F6F7;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .job-header-actions .icon-btn:hover {
+      background: #E8EAED;
+      border-color: #E8EAED;
+    }
+
+    .job-header-actions .icon-btn.active {
+      background: #E8F3FF;
+      border-color: #E8F3FF;
+    }
+
+    /* Job View - Hide left pane */
+    .job-view.hide-list .job-left-pane {
+      display: none;
+    }
+
+    .job-view.hide-list .job-right-pane {
+      flex: 1 1 auto;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    /* Job View - Show chat panel */
+    .job-view.show-chat .job-right-pane {
+      flex: 1 1 auto;
+      max-width: calc(70% - 20px);
+      min-width: 0;
+    }
+
+    .job-view.show-chat .job-chat-panel {
+      display: flex;
+    }
+
+    .job-view.hide-list.show-chat .job-right-pane {
+      flex: 1 1 auto;
+      max-width: calc(70% - 20px);
+      min-width: 0;
+    }
+
+    /* Job View - Right Chat Panel (same as Space View) */
+    .job-chat-panel {
+      width: 30%;
+      flex-shrink: 0;
+      background: white;
+      border-radius: 32px 32px 0 0;
+      display: none;
+      flex-direction: column;
+      border-left: 1px solid #E8ECF1;
+    }
+
+    .job-chat-panel.visible {
+      display: flex;
+    }
+
+    .job-chat-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #E8ECF1;
+      font-size: 14px;
+      font-weight: 600;
+      color: #131E29;
+      display: flex;
+      align-items: center;
+      border-radius: 0 32px 0 0;
+    }
+
+    .job-chat-content {
+      flex: 1;
+      padding: 20px 20px 8px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Reuse chat message styles in job panel */
+    .job-chat-content .message-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .job-chat-content .user-message {
+      display: flex;
+      padding: 14px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      border-radius: 16px 16px 2px 16px;
+      background: #7458FF;
+      color: white;
+      align-self: flex-end;
+      font-family: '72', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 21px;
+    }
+
+    /* AI message - no background, same as Chat Mode */
+    .job-chat-content .ai-message {
+      display: flex;
+      padding: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      align-self: flex-start;
+      color: #131E29;
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 80%;
+      background: transparent;
+      white-space: pre-line;
+    }
+
+    .job-chat-content .ai-message-content {
+      width: 100%;
+      white-space: pre-line;
+    }
+
+    .job-chat-content .ai-message-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: -8px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+
+    .job-chat-content .message-group:last-child .ai-message-actions {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .job-chat-content .message-group:hover .ai-message-actions {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* AI message action icons - same as Chat Mode */
+    .job-chat-content .ai-action-btn {
+      display: flex;
+      width: 38px;
+      height: 44px;
+      min-height: 44px;
+      padding: 3px 0;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border-radius: 8px;
+      color: #6A7780;
+    }
+
+    .job-chat-content .ai-action-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .job-chat-content .ai-action-btn:hover {
+      background: rgba(93, 54, 255, 0.08);
+      color: #5D36FF;
+    }
+
+    .job-chat-input {
+      padding: 16px 20px;
+      border-top: 1px solid #E8ECF1;
+    }
+
+    .job-chat-input-wrapper {
+      display: flex;
+      padding: 14px 14px 10px 14px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 16px;
+      align-self: stretch;
+      border-radius: 30px;
+      border: 1px solid rgba(93, 54, 255, 0.40);
+      background: #FFF;
+      box-shadow: 0 0 0 2px #FFF inset, 0 0 2px 0 rgba(120, 88, 255, 0.16), 0 8px 16px 0 rgba(120, 88, 255, 0.10);
+    }
+
+    .job-chat-input-wrapper textarea {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-family: '72', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      color: #131E29;
+      resize: none;
+      background: transparent;
+    }
+
+    .job-chat-input-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .job-chat-input-left {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .job-input-icon-wrapper {
+      display: flex;
+      padding: 6px;
+      align-items: center;
+      gap: 10px;
+      border-radius: 200px;
+      background: #F5F6F7;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .job-input-icon-wrapper:hover {
+      background: #E8ECF1;
+    }
+
+    .job-input-icon-btn {
+      display: flex;
+      padding: 6px;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      border-radius: 200px;
+      transition: all 0.2s ease;
+    }
+
+    .job-input-icon-btn:hover {
+      background: #F5F6F7;
+    }
+
+    .job-tag-pill {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 8px;
+      background: #DED3FF;
+      border-radius: 100px;
+      height: 28px;
+      box-sizing: border-box;
+    }
+
+    .job-tag-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: #5D36FF;
+    }
+
+    .job-send-wrapper {
+      display: flex;
+      padding: 6px;
+      align-items: center;
+      gap: 10px;
+      border-radius: 200px;
+      background: #F5F6F7;
+    }
+
+    .job-send-btn {
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: none;
+      cursor: pointer;
     }
 
     .job-breadcrumb {
@@ -3297,26 +3619,55 @@
         </div>
 
         <!-- Right Pane - Job Details -->
-        <div class="job-right-pane">
+        <div class="job-right-pane" id="jobRightPane">
           <div class="job-detail-header">
-            <div class="job-breadcrumb">Jobs</div>
-            <h1 class="job-detail-title">Weekly Bin Size Analysis</h1>
-            <p class="job-detail-subtitle">Warehouse Optimization · One-Off Analytical</p>
-            <div style="margin-top: 8px;">
-              <span class="job-status-tag-schedule">
-                <svg class="job-status-icon" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="1" y="2" width="10" height="9" rx="1" stroke="#046C7A" stroke-width="1.2" fill="none"/>
-                  <line x1="3.5" y1="0.5" x2="3.5" y2="3.5" stroke="#046C7A" stroke-width="1" stroke-linecap="round"/>
-                  <line x1="8.5" y1="0.5" x2="8.5" y2="3.5" stroke="#046C7A" stroke-width="1" stroke-linecap="round"/>
-                  <line x1="1" y1="4.5" x2="11" y2="4.5" stroke="#046C7A" stroke-width="1"/>
-                  <circle cx="3.5" cy="7" r="0.5" fill="#046C7A"/>
-                  <circle cx="6" cy="7" r="0.5" fill="#046C7A"/>
-                  <circle cx="8.5" cy="7" r="0.5" fill="#046C7A"/>
-                  <circle cx="3.5" cy="9" r="0.5" fill="#046C7A"/>
-                  <circle cx="6" cy="9" r="0.5" fill="#046C7A"/>
+            <div class="job-header-left">
+              <div class="job-breadcrumb">Jobs</div>
+              <h1 class="job-detail-title">Weekly Bin Size Analysis</h1>
+              <p class="job-detail-subtitle">Warehouse Optimization · One-Off Analytical</p>
+              <div style="margin-top: 8px;">
+                <span class="job-status-tag-schedule">
+                  <svg class="job-status-icon" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="1" y="2" width="10" height="9" rx="1" stroke="#046C7A" stroke-width="1.2" fill="none"/>
+                    <line x1="3.5" y1="0.5" x2="3.5" y2="3.5" stroke="#046C7A" stroke-width="1" stroke-linecap="round"/>
+                    <line x1="8.5" y1="0.5" x2="8.5" y2="3.5" stroke="#046C7A" stroke-width="1" stroke-linecap="round"/>
+                    <line x1="1" y1="4.5" x2="11" y2="4.5" stroke="#046C7A" stroke-width="1"/>
+                    <circle cx="3.5" cy="7" r="0.5" fill="#046C7A"/>
+                    <circle cx="6" cy="7" r="0.5" fill="#046C7A"/>
+                    <circle cx="8.5" cy="7" r="0.5" fill="#046C7A"/>
+                    <circle cx="3.5" cy="9" r="0.5" fill="#046C7A"/>
+                    <circle cx="6" cy="9" r="0.5" fill="#046C7A"/>
+                  </svg>
+                  Waiting for Schedule
+                </span>
+              </div>
+            </div>
+            <div class="job-header-actions">
+              <button class="icon-btn" title="More">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M2 6C3.10457 6 4 6.89543 4 8C4 9.10457 3.10457 10 2 10C0.89543 10 0 9.10457 0 8C0 6.89543 0.89543 6 2 6ZM8 6C9.10457 6 10 6.89543 10 8C10 9.10457 9.10457 10 8 10C6.89543 10 6 9.10457 6 8C6 6.89543 6.89543 6 8 6ZM14 6C15.1046 6 16 6.89543 16 8C16 9.10457 15.1046 10 14 10C12.8954 10 12 9.10457 12 8C12 6.89543 12.8954 6 14 6Z" fill="#0064D9"/>
                 </svg>
-                Waiting for Schedule
-              </span>
+              </button>
+              <button class="icon-btn active" id="toggleJobList" title="Toggle Job List">
+                <svg width="20" height="18" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 1H17C18.1046 1 19 1.89543 19 3V15C19 16.1046 18.1046 17 17 17H3C1.89543 17 1 16.1046 1 15V3C1 1.89543 1.89543 1 3 1ZM3 1H5M7 1L7 17M11 12L14 9L11 6" stroke="#0057D2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button class="icon-btn" id="toggleJobChat" title="Toggle Chat">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g clip-path="url(#clip0_115_38792)">
+                    <path d="M0 3.6119C7.53742e-05 1.61714 1.59895 7.6231e-05 3.57129 0H10C10.5523 0 11 0.452806 11 1.01137C11 1.56994 10.5523 2.02274 10 2.02274H3.57129C2.70352 2.02282 2.00008 2.73427 2 3.6119V16.7745L5.43555 13.2999L5.50879 13.2328C5.68672 13.0852 5.91045 13.0037 6.14258 13.0036H16.4287C17.2964 13.0036 17.9998 12.292 18 11.4145V10.0594C18.0003 9.50105 18.4479 9.04802 19 9.04802C19.5521 9.04802 19.9997 9.50105 20 10.0594V11.4145C19.9998 13.4091 18.401 15.0263 16.4287 15.0264H6.55664L1.70703 19.9311C1.42103 20.2204 0.990862 20.3069 0.617188 20.1504C0.243586 19.9938 0 19.6251 0 19.2161V3.6119Z" fill="#0057D2"/>
+                    <path d="M19.043 4.16217C19.9834 4.45547 19.9834 5.80197 19.043 6.0953L17.2435 6.6568C16.9275 6.75535 16.6802 7.00564 16.5826 7.32516L16.0268 9.14585C15.7367 10.0969 14.4054 10.097 14.1154 9.14585L13.5602 7.32586C13.4628 7.00643 13.2158 6.75551 12.9 6.6568L11.0991 6.0953L10.9334 6.02825C10.162 5.63756 10.2175 4.43713 11.0991 4.16217L12.9 3.60066C13.1764 3.51428 13.3998 3.31157 13.5167 3.04824L13.5609 2.93231L14.1154 1.11162C14.4054 0.160524 15.7368 0.160522 16.0268 1.11162L16.5826 2.93231C16.668 3.21197 16.8677 3.43844 17.1282 3.55667L17.2435 3.60066L19.043 4.16217ZM16.8009 5.04982C16.0109 4.80336 15.3928 4.17822 15.1491 3.37928L15.0711 3.12297L14.993 3.37928C14.7494 4.17826 14.1313 4.8034 13.3413 5.04982L13.0885 5.12804L13.3413 5.20765L13.4877 5.25793C14.1593 5.51431 14.6898 6.05088 14.9433 6.73013L14.993 6.87819L15.0711 7.1331L15.1491 6.87819C15.3927 6.07923 16.0109 5.45411 16.8009 5.20765L17.0536 5.12804L16.8009 5.04982Z" fill="#0057D2"/>
+                    <path d="M5 11.1251C4.44772 11.1251 4 10.6723 4 10.1137C4 9.55515 4.44772 9.10234 5 9.10234L10 9.10234C10.5523 9.10234 11 9.55515 11 10.1137C11 10.6723 10.5523 11.1251 10 11.1251L5 11.1251Z" fill="#0057D2"/>
+                    <path d="M5 7.0796C4.44772 7.0796 4 6.62679 4 6.06823C4 5.50966 4.44772 5.05686 5 5.05686L8 5.05686C8.55228 5.05686 9 5.50966 9 6.06823C9 6.62679 8.55228 7.0796 8 7.0796L5 7.0796Z" fill="#0057D2"/>
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_115_38792">
+                      <rect width="20" height="20" fill="white"/>
+                    </clipPath>
+                  </defs>
+                </svg>
+              </button>
             </div>
           </div>
 
@@ -3478,6 +3829,75 @@
                     </svg>
                     <p class="job-info-text">Notify responsible finance owners when deviations exceed policy thresholds</p>
                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <!-- Right Chat Panel (same as Space View) -->
+        <div class="job-chat-panel" id="jobChatPanel">
+          <div class="job-chat-header">
+            <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 8px;">
+              <path d="M0 3.6119C7.53742e-05 1.61714 1.59895 7.6231e-05 3.57129 0H10C10.5523 0 11 0.452806 11 1.01137C11 1.56994 10.5523 2.02274 10 2.02274H3.57129C2.70352 2.02282 2.00008 2.73427 2 3.6119V16.7745L5.43555 13.2999L5.50879 13.2328C5.68672 13.0852 5.91045 13.0037 6.14258 13.0036H16.4287C17.2964 13.0036 17.9998 12.292 18 11.4145V10.0594C18.0003 9.50105 18.4479 9.04802 19 9.04802C19.5521 9.04802 19.9997 9.50105 20 10.0594V11.4145C19.9998 13.4091 18.401 15.0263 16.4287 15.0264H6.55664L1.70703 19.9311C1.42103 20.2204 0.990862 20.3069 0.617188 20.1504C0.243586 19.9938 0 19.6251 0 19.2161V3.6119Z" fill="#131E29"/>
+              <path d="M19.043 4.16217C19.9834 4.45547 19.9834 5.80197 19.043 6.0953L17.2435 6.6568C16.9275 6.75535 16.6802 7.00564 16.5826 7.32516L16.0268 9.14585C15.7367 10.0969 14.4054 10.097 14.1154 9.14585L13.5602 7.32586C13.4628 7.00643 13.2158 6.75551 12.9 6.6568L11.0991 6.0953L10.9334 6.02825C10.162 5.63756 10.2175 4.43713 11.0991 4.16217L12.9 3.60066C13.1764 3.51428 13.3998 3.31157 13.5167 3.04824L13.5609 2.93231L14.1154 1.11162C14.4054 0.160524 15.7368 0.160522 16.0268 1.11162L16.5826 2.93231C16.668 3.21197 16.8677 3.43844 17.1282 3.55667L17.2435 3.60066L19.043 4.16217ZM16.8009 5.04982C16.0109 4.80336 15.3928 4.17822 15.1491 3.37928L15.0711 3.12297L14.993 3.37928C14.7494 4.17826 14.1313 4.8034 13.3413 5.04982L13.0885 5.12804L13.3413 5.20765L13.4877 5.25793C14.1593 5.51431 14.6898 6.05088 14.9433 6.73013L14.993 6.87819L15.0711 7.1331L15.1491 6.87819C15.3927 6.07923 16.0109 5.45411 16.8009 5.20765L17.0536 5.12804L16.8009 5.04982Z" fill="#131E29"/>
+              <path d="M5 11.1251C4.44772 11.1251 4 10.6723 4 10.1137C4 9.55515 4.44772 9.10234 5 9.10234L10 9.10234C10.5523 9.10234 11 9.55515 11 10.1137C11 10.6723 10.5523 11.1251 10 11.1251L5 11.1251Z" fill="#131E29"/>
+              <path d="M5 7.0796C4.44772 7.0796 4 6.62679 4 6.06823C4 5.50966 4.44772 5.05686 5 5.05686L8 5.05686C8.55228 5.05686 9 5.50966 9 6.06823C9 6.62679 8.55228 7.0796 8 7.0796L5 7.0796Z" fill="#131E29"/>
+            </svg>
+            Weekly Bin Size Analysis
+          </div>
+          <div class="job-chat-content" id="jobChatMessages">
+            <!-- Chat messages will be copied here -->
+          </div>
+          <div class="job-chat-input">
+            <div class="job-chat-input-wrapper">
+              <!-- Row 1: Text Input -->
+              <textarea rows="1" placeholder="Ask Joule or create anything..."></textarea>
+
+              <!-- Row 2: Action Buttons -->
+              <div class="job-chat-input-actions">
+                <div class="job-chat-input-left">
+                  <!-- Add button with background -->
+                  <button class="job-input-icon-wrapper">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M8 3v10M3 8h10" stroke="#5D36FF" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  </button>
+
+                  <!-- @ button without background (no border) -->
+                  <button class="job-input-icon-btn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <g clip-path="url(#clip0_47_31180)">
+                        <path d="M7.99512 0C12.4405 9.05009e-05 16 3.55645 16 8C16 9.26439 15.7927 10.2549 15.3096 10.9453C14.7883 11.6903 14.0307 11.9707 13.2393 11.9707C12.2726 11.9707 11.4242 11.4844 10.9775 10.6279C10.2474 11.4512 9.18312 11.9707 8.00488 11.9707C5.82295 11.9706 4.03125 10.1817 4.03125 8C4.03125 5.81829 5.82295 4.02939 8.00488 4.0293C8.93723 4.0293 9.79809 4.35599 10.4785 4.90039C10.4785 4.34894 10.8143 4.0293 11.2285 4.0293C11.6427 4.02936 11.9785 4.36512 11.9785 4.7793V8C11.9785 9.64835 12.2035 9.80869 12.3975 10.0859C12.7679 10.615 13.7106 10.615 14.0811 10.0859C14.3028 9.76911 14.5 9.14891 14.5 8C14.5 4.38586 11.613 1.50009 7.99512 1.5C4.3785 1.5 1.5 4.38444 1.5 8C1.5 11.6141 4.38698 14.4999 8.00488 14.5C9.37779 14.5 10.6038 14.0677 11.6318 13.4072C11.9803 13.1836 12.4442 13.2844 12.668 13.6328C12.8918 13.9812 12.7906 14.445 12.4424 14.6689C11.207 15.4625 9.70375 16 8.00488 16C3.55953 15.9999 1.32038e-07 12.4435 0 8C0 3.55776 3.54832 0 7.99512 0ZM8.00488 5.5293C6.65039 5.52939 5.53125 6.6477 5.53125 8C5.53125 9.3523 6.65039 10.4706 8.00488 10.4707C9.36098 10.4707 10.4785 9.36093 10.4785 8C10.4785 6.64764 9.35945 5.5293 8.00488 5.5293Z" fill="#5D36FF"/>
+                      </g>
+                      <defs>
+                        <clipPath id="clip0_47_31180">
+                          <rect width="16" height="16" fill="white"/>
+                        </clipPath>
+                      </defs>
+                    </svg>
+                  </button>
+
+                  <!-- Job Tag/Pill -->
+                  <div class="job-tag-pill">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path fill-rule="evenodd" clip-rule="evenodd" d="M5.41989 5.55572C5.03021 5.01953 4.8 4.35742 4.8 3.64094C4.8 1.85353 6.23269 0.404549 8 0.404549C9.76731 0.404549 11.2 1.85353 11.2 3.64094C11.2 4.4349 10.9173 5.16208 10.4482 5.72516L12.474 9.3212C12.5812 9.31023 12.69 9.30462 12.8 9.30462C14.5673 9.30462 16 10.7536 16 12.541C16 14.3284 14.5673 15.7774 12.8 15.7774C11.3089 15.7774 10.0561 14.746 9.70081 13.3501H6.29919C5.94395 14.746 4.69107 15.7774 3.2 15.7774C1.43269 15.7774 0 14.3284 0 12.541C0 10.7701 1.40636 9.3314 3.15115 9.30499L5.41989 5.55572ZM4.77469 9.72294L6.67255 6.58659C7.07693 6.77329 7.52645 6.87733 8 6.87733C8.40053 6.87733 8.78388 6.8029 9.13725 6.66698L10.9561 9.89558C10.3454 10.3318 9.89247 10.9788 9.70081 11.7319L6.29919 11.7319C6.08033 10.8719 5.52077 10.1503 4.77469 9.72294ZM8 5.25913C7.11634 5.25913 6.4 4.53464 6.4 3.64094C6.4 2.74723 7.11634 2.02274 8 2.02274C8.88366 2.02274 9.6 2.74723 9.6 3.64094C9.6 4.53464 8.88366 5.25913 8 5.25913ZM3.2 14.1592C2.31634 14.1592 1.6 13.4347 1.6 12.541C1.6 11.6473 2.31634 10.9228 3.2 10.9228C4.08366 10.9228 4.8 11.6473 4.8 12.541C4.8 13.4347 4.08366 14.1592 3.2 14.1592ZM11.2 12.541C11.2 11.6473 11.9163 10.9228 12.8 10.9228C13.6837 10.9228 14.4 11.6473 14.4 12.541C14.4 13.4347 13.6837 14.1592 12.8 14.1592C11.9163 14.1592 11.2 13.4347 11.2 12.541Z" fill="#5D36FF"/>
+                    </svg>
+                    <span class="job-tag-text">Job</span>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M11.7197 3.21967C12.0126 2.92678 12.4873 2.92678 12.7802 3.21967C13.0731 3.51257 13.0731 3.98735 12.7802 4.28022L9.06051 7.99996L12.7802 11.7197C13.0731 12.0126 13.0731 12.4874 12.7802 12.7802C12.4874 13.0731 12.0126 13.0731 11.7197 12.7802L7.99996 9.06051L4.28022 12.7802C3.98734 13.0731 3.51257 13.0731 3.21967 12.7802C2.92678 12.4873 2.92678 12.0126 3.21967 11.7197L6.93941 7.99996L3.21967 4.28022C2.92678 3.98733 2.92678 3.51256 3.21967 3.21967C3.51256 2.92678 3.98733 2.92678 4.28022 3.21967L7.99996 6.93941L11.7197 3.21967Z" fill="#5D36FF"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Send button with background -->
+                <div class="job-send-wrapper">
+                  <button class="job-send-btn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M13.9831 1.04845C14.576 0.823145 15.1769 1.42403 14.9515 2.01694L10.198 14.5262C9.96256 15.1455 9.06334 15.1616 8.80538 14.5516L6.61234 9.35832L1.4503 7.19558C0.838661 6.93901 0.853622 6.03776 1.47375 5.80197L13.9831 1.04845ZM8.06948 8.95274L9.45918 12.2433L12.3119 4.73477L8.06948 8.95274ZM3.76354 6.53787L7.00423 7.89532L11.2183 3.70471L3.76354 6.53787Z" fill="#5D36FF"/>
+                    </svg>
+                  </button>
                 </div>
               </div>
             </div>
@@ -4798,6 +5218,130 @@ Would you like to add other factors to the analysis?
       if (spaceView) spaceView.style.display = 'none';
       if (jobView) jobView.style.display = 'none';
     })();
+
+    // Job View - Toggle Job List Panel
+    const toggleJobListBtn = document.getElementById('toggleJobList');
+    const jobView = document.getElementById('jobView');
+
+    if (toggleJobListBtn && jobView) {
+      toggleJobListBtn.addEventListener('click', function() {
+        // If chat is open, close it first
+        if (jobView.classList.contains('show-chat')) {
+          jobView.classList.remove('show-chat');
+          const toggleJobChatBtn = document.getElementById('toggleJobChat');
+          if (toggleJobChatBtn) {
+            toggleJobChatBtn.classList.remove('active');
+          }
+        }
+
+        // Toggle the hide-list class on job-view
+        jobView.classList.toggle('hide-list');
+
+        // Toggle active state on button
+        this.classList.toggle('active');
+      });
+    }
+
+    // Job View - Toggle Chat Panel
+    const toggleJobChatBtn = document.getElementById('toggleJobChat');
+    const jobChatPanel = document.getElementById('jobChatPanel');
+
+    if (toggleJobChatBtn && jobChatPanel && jobView) {
+      toggleJobChatBtn.addEventListener('click', function() {
+        // If job list is visible, hide it first
+        if (!jobView.classList.contains('hide-list')) {
+          jobView.classList.add('hide-list');
+          const toggleJobListBtn = document.getElementById('toggleJobList');
+          if (toggleJobListBtn) {
+            toggleJobListBtn.classList.remove('active');
+          }
+        }
+
+        // Toggle show-chat class on job-view
+        jobView.classList.toggle('show-chat');
+
+        // Toggle active state on button
+        this.classList.toggle('active');
+
+        // Copy chat messages from main chat to job chat panel when opening
+        if (jobView.classList.contains('show-chat')) {
+          const mainChatMessages = document.getElementById('chatMessages');
+          const jobChatMessages = document.getElementById('jobChatMessages');
+
+          if (mainChatMessages && jobChatMessages) {
+            // Clone all messages from main chat
+            jobChatMessages.innerHTML = mainChatMessages.innerHTML;
+          }
+        }
+      });
+    }
+
+    // Job View - Chat Input Handler
+    const jobChatInput = document.querySelector('.job-chat-input-wrapper textarea');
+    const jobSendBtn = document.querySelector('.job-send-btn');
+
+    if (jobChatInput && jobSendBtn) {
+      // Auto-resize textarea
+      function autoResizeJobTextarea() {
+        jobChatInput.style.height = 'auto';
+        const newHeight = Math.min(jobChatInput.scrollHeight, 120);
+        jobChatInput.style.height = newHeight + 'px';
+      }
+
+      jobChatInput.addEventListener('input', autoResizeJobTextarea);
+
+      const handleJobSend = () => {
+        const text = jobChatInput.value.trim();
+        if (text) {
+          // Add user message to job chat
+          const jobChatMessages = document.getElementById('jobChatMessages');
+          if (jobChatMessages) {
+            const userMessage = `
+              <div class="message-group">
+                <div class="user-message">${text}</div>
+              </div>
+            `;
+            jobChatMessages.insertAdjacentHTML('beforeend', userMessage);
+            jobChatMessages.scrollTop = jobChatMessages.scrollHeight;
+          }
+
+          // Clear input and reset height
+          jobChatInput.value = '';
+          jobChatInput.style.height = 'auto';
+
+          // Simple AI response after a delay
+          setTimeout(() => {
+            if (jobChatMessages) {
+              const aiMessage = `
+                <div class="message-group">
+                  <div class="ai-message">
+                    <div class="ai-message-content">I received your message: "${text}". How can I help you with this job?</div>
+                    <div class="ai-message-actions">
+                      <button class="ai-action-btn" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                      <button class="ai-action-btn" title="Like"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+                      <button class="ai-action-btn" title="Dislike"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+                      <button class="ai-action-btn" title="Regenerate"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg></button>
+                      <button class="ai-action-btn" title="Read aloud"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+                      <button class="ai-action-btn" title="Share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></button>
+                    </div>
+                  </div>
+                </div>
+              `;
+              jobChatMessages.insertAdjacentHTML('beforeend', aiMessage);
+              jobChatMessages.scrollTop = jobChatMessages.scrollHeight;
+            }
+          }, 800);
+        }
+      };
+
+      jobSendBtn.addEventListener('click', handleJobSend);
+      jobChatInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          handleJobSend();
+        }
+      });
+    }
   </script>
 </body>
 </html>
