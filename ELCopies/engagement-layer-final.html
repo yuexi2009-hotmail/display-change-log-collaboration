@@ -1077,8 +1077,9 @@
 
     /* Space View Page Styles */
     .space-view {
-      display: none;
+      display: flex;
       flex-direction: row;
+      flex-wrap: nowrap;
       height: 100%;
       min-height: 100vh;
       gap: 20px;
@@ -1094,19 +1095,205 @@
       z-index: 10;
     }
 
+    .space-view.hidden {
+      display: none !important;
+    }
+
+    /* Space Left Pane */
+    .space-left-pane {
+      flex: 0 0 40%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .space-left-header {
+      height: 72px;
+      padding: 24px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .space-list-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #131E29;
+      font-family: '72', sans-serif;
+    }
+
+    .space-left-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .space-icon-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border: none;
+      background: transparent;
+      border-radius: 48px;
+      cursor: pointer;
+      padding: 8px;
+      transition: background 0.2s ease;
+    }
+
+    .space-icon-btn:hover {
+      background: rgba(0, 0, 0, 0.05);
+    }
+
+    .space-new-btn {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      justify-content: center;
+      min-height: 26px;
+      padding: 10px;
+      background: #0070F2;
+      border: 1px solid #0070F2;
+      border-radius: 8px;
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      font-family: '72', sans-serif;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .space-new-btn:hover {
+      background: #0064D9;
+    }
+
+    /* Space Cards List */
+    .space-list-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 20px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .space-card-item {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid #BCDDFC;
+      border-radius: 32px;
+      box-shadow: 0px 4px 46px 0px rgba(29, 33, 50, 0.04);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .space-card-selected {
+      background: white;
+      border-color: #BCDDFC;
+    }
+
+    .space-card-content {
+      display: flex;
+      flex-direction: column;
+      padding: 8px;
+    }
+
+    .space-card-header {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px;
+    }
+
+    .space-card-user-info {
+      display: flex;
+      flex: 1;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .space-card-avatar {
+      width: 48px;
+      height: 48px;
+      max-width: 48px;
+      max-height: 48px;
+      flex-shrink: 0;
+      background: #D1EFFF;
+      border: 1px solid #D1EFFF;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px;
+    }
+
+    .space-card-text-container {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+      justify-content: center;
+    }
+
+    .space-card-title {
+      font-size: 14px;
+      font-weight: bold;
+      color: #131E29;
+      font-family: '72', sans-serif;
+      margin: 0;
+      line-height: 1;
+    }
+
+    .space-card-meta {
+      font-size: 14px;
+      color: #556B82;
+      font-family: '72', sans-serif;
+      margin: 0;
+      line-height: 1;
+    }
+
+    .space-card-overflow-btn {
+      width: 26px;
+      min-height: 26px;
+      padding: 5px 8px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .space-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 8px;
+    }
+
+    .space-card-description {
+      font-size: 14px;
+      color: #556B82;
+      font-family: '72', sans-serif;
+      margin: 0;
+      line-height: 1.4;
+    }
+
     /* Space View - Main Content Area */
     .space-main-content {
-      flex: 1;
-      max-width: calc(70% - 20px);
+      flex: 1 1 auto;
+      max-width: calc(60% - 20px);
+      min-width: 0;
       display: flex;
       padding: 0;
       flex-direction: column;
       align-items: flex-start;
-      gap: 0;
       overflow: hidden;
-      background: white;
       border-radius: 32px 32px 0 0;
-      box-shadow: 0px 4px 46px 0px rgba(29, 33, 50, 0.04);
     }
 
     /* Space View - Header */
@@ -1119,6 +1306,7 @@
       align-items: center;
       align-self: stretch;
       width: 100%;
+      background-color: white;
     }
 
     .space-header-left {
@@ -1193,7 +1381,14 @@
       border-color: #E8ECF1;
     }
 
-    /* Space View - Last Button (Share/Chat) */
+    /* Space View - Toggle buttons active state (higher specificity) */
+    .space-header-actions .icon-btn:nth-child(3).active,
+    .space-header-actions .icon-btn:nth-child(4).active {
+      background: #E8F3FF !important;
+      border-color: #E8F3FF !important;
+    }
+
+    /* Space View - Last Button (toggleSpaceChat) */
     .space-header-actions .icon-btn:last-child {
       display: flex;
       width: 48px;
@@ -1202,14 +1397,15 @@
       justify-content: center;
       align-items: center;
       border-radius: 100px;
-      background: #EDF6FF;
-      border: none;
+      background: #F5F6F7;
+      border: 1px solid #F5F6F7;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .space-header-actions .icon-btn:last-child:hover {
-      background: #D6EAFF;
+      background: #E8ECF1;
+      border-color: #E8ECF1;
     }
 
     /* Space View - Content with loading cards */
@@ -1443,7 +1639,7 @@
 
     /* Real Data Cards - initially hidden */
     .space-data-cards {
-      display: none;
+      display: flex;
       flex-direction: column;
       gap: 20px;
       width: 100%;
@@ -1456,6 +1652,11 @@
     .space-content.loaded .skeleton-section-title,
     .space-content.loaded .skeleton-cards-row,
     .space-content.loaded .skeleton-recommendation-card {
+      display: none;
+    }
+
+    /* Hide real content when loading (no loaded class) */
+    .space-content:not(.loaded) .space-data-cards {
       display: none;
     }
 
@@ -1806,11 +2007,40 @@
     /* Space View - Right Chat Panel (narrower) */
     .space-chat-panel {
       width: 30%;
+      flex-shrink: 0;
       background: white;
       border-radius: 32px 32px 0 0;
-      display: flex;
+      display: none;
       flex-direction: column;
       border-left: 1px solid #E8ECF1;
+    }
+
+    /* Space View - Hide left pane */
+    .space-view.hide-list .space-left-pane {
+      display: none;
+    }
+
+    .space-view.hide-list .space-main-content {
+      flex: 1 1 auto;
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    /* Space View - Show chat panel */
+    .space-view.show-chat .space-main-content {
+      flex: 1 1 auto;
+      max-width: calc(70% - 20px);
+      min-width: 0;
+    }
+
+    .space-view.show-chat .space-chat-panel {
+      display: flex;
+    }
+
+    .space-view.hide-list.show-chat .space-main-content {
+      flex: 1 1 auto;
+      max-width: calc(70% - 20px);
+      min-width: 0;
     }
 
     .space-chat-header {
@@ -3016,447 +3246,7 @@
         </div>
 
         <!-- Space View Page (点击 View Space 后显示) -->
-        <div class="space-view" id="spaceView">
-          <!-- Main Content Area -->
-          <div class="space-main-content">
-            <!-- Header -->
-            <div class="space-header">
-              <div class="space-header-left">
-                <div class="space-header-breadcrumb">SPACES</div>
-                <div class="space-header-title">Change Fixed Bin Assignment for Product TG21</div>
-              </div>
-              <div class="space-header-actions">
-                <button class="icon-btn" title="Insights">
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M1.3125 10.2812C2.01244 10.2813 2.625 10.8936 2.625 11.5938C2.625 12.2939 2.01244 12.9062 1.3125 12.9062C0.612563 12.9062 3.73742e-08 12.2939 0 11.5938C0 10.8936 0.612563 10.2812 1.3125 10.2812ZM13.3438 10.9375C13.7062 10.9375 14 11.2313 14 11.5938C14 11.9562 13.7062 12.25 13.3438 12.25H5.03125C4.66881 12.25 4.375 11.9562 4.375 11.5938C4.375 11.2313 4.66881 10.9375 5.03125 10.9375H13.3438ZM1.3125 5.6875C2.01244 5.6875 2.625 6.29988 2.625 7C2.625 7.70012 2.01244 8.3125 1.3125 8.3125C0.612563 8.3125 3.73742e-08 7.70012 0 7C0 6.29988 0.612563 5.6875 1.3125 5.6875ZM13.3438 6.125C13.7062 6.125 14 6.41881 14 6.78125C14 7.14369 13.7062 7.4375 13.3438 7.4375H5.03125C4.66881 7.4375 4.375 7.14369 4.375 6.78125C4.375 6.41881 4.66881 6.125 5.03125 6.125H13.3438ZM1.3125 1.09375C2.01244 1.09375 2.625 1.70613 2.625 2.40625C2.625 3.10637 2.01244 3.71875 1.3125 3.71875C0.612563 3.71875 3.73742e-08 3.10637 0 2.40625C0 1.70613 0.612563 1.09375 1.3125 1.09375ZM13.3438 1.75C13.7062 1.75 14 2.04381 14 2.40625C14 2.76869 13.7062 3.0625 13.3438 3.0625H5.03125C4.66881 3.0625 4.375 2.76869 4.375 2.40625C4.375 2.04381 4.66881 1.75 5.03125 1.75H13.3438Z" fill="#0064D9"/>
-                  </svg>
-                  <span>Insights</span>
-                </button>
-                <button class="icon-btn" title="More">
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M2 6C3.10457 6 4 6.89543 4 8C4 9.10457 3.10457 10 2 10C0.89543 10 0 9.10457 0 8C0 6.89543 0.89543 6 2 6ZM8 6C9.10457 6 10 6.89543 10 8C10 9.10457 9.10457 10 8 10C6.89543 10 6 9.10457 6 8C6 6.89543 6.89543 6 8 6ZM14 6C15.1046 6 16 6.89543 16 8C16 9.10457 15.1046 10 14 10C12.8954 10 12 9.10457 12 8C12 6.89543 12.8954 6 14 6Z" fill="#0064D9"/>
-                  </svg>
-                </button>
-                <button class="icon-btn" title="Split">
-                  <svg width="20" height="18" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M3 1H17C18.1046 1 19 1.89543 19 3V15C19 16.1046 18.1046 17 17 17H3C1.89543 17 1 16.1046 1 15V3C1 1.89543 1.89543 1 3 1ZM3 1H5M7 1L7 17M11 12L14 9L11 6" stroke="#0057D2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </button>
-                <button class="icon-btn" title="Share">
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <g clip-path="url(#clip0_43_28822)">
-                      <path d="M0 3.6119C7.53742e-05 1.61714 1.59895 7.6231e-05 3.57129 0H10C10.5523 0 11 0.452806 11 1.01137C11 1.56994 10.5523 2.02274 10 2.02274H3.57129C2.70352 2.02282 2.00008 2.73427 2 3.6119V16.7745L5.43555 13.2999L5.50879 13.2328C5.68672 13.0852 5.91045 13.0037 6.14258 13.0036H16.4287C17.2964 13.0036 17.9998 12.292 18 11.4145V10.0594C18.0003 9.50105 18.4479 9.04802 19 9.04802C19.5521 9.04802 19.9997 9.50105 20 10.0594V11.4145C19.9998 13.4091 18.401 15.0263 16.4287 15.0264H6.55664L1.70703 19.9311C1.42103 20.2204 0.990862 20.3069 0.617188 20.1504C0.243586 19.9938 0 19.6251 0 19.2161V3.6119Z" fill="#0057D2"/>
-                      <path d="M19.043 4.16217C19.9834 4.45547 19.9834 5.80197 19.043 6.0953L17.2435 6.6568C16.9275 6.75535 16.6802 7.00564 16.5826 7.32516L16.0268 9.14585C15.7367 10.0969 14.4054 10.097 14.1154 9.14585L13.5602 7.32586C13.4628 7.00643 13.2158 6.75551 12.9 6.6568L11.0991 6.0953L10.9334 6.02825C10.162 5.63756 10.2175 4.43713 11.0991 4.16217L12.9 3.60066C13.1764 3.51428 13.3998 3.31157 13.5167 3.04824L13.5609 2.93231L14.1154 1.11162C14.4054 0.160524 15.7368 0.160522 16.0268 1.11162L16.5826 2.93231C16.668 3.21197 16.8677 3.43844 17.1282 3.55667L17.2435 3.60066L19.043 4.16217ZM16.8009 5.04982C16.0109 4.80336 15.3928 4.17822 15.1491 3.37928L15.0711 3.12297L14.993 3.37928C14.7494 4.17826 14.1313 4.8034 13.3413 5.04982L13.0885 5.12804L13.3413 5.20765L13.4877 5.25793C14.1593 5.51431 14.6898 6.05088 14.9433 6.73013L14.993 6.87819L15.0711 7.1331L15.1491 6.87819C15.3927 6.07923 16.0109 5.45411 16.8009 5.20765L17.0536 5.12804L16.8009 5.04982Z" fill="#0057D2"/>
-                      <path d="M5 11.1251C4.44772 11.1251 4 10.6723 4 10.1137C4 9.55515 4.44772 9.10234 5 9.10234L10 9.10234C10.5523 9.10234 11 9.55515 11 10.1137C11 10.6723 10.5523 11.1251 10 11.1251L5 11.1251Z" fill="#0057D2"/>
-                      <path d="M5 7.0796C4.44772 7.0796 4 6.62679 4 6.06823C4 5.50966 4.44772 5.05686 5 5.05686L8 5.05686C8.55228 5.05686 9 5.50966 9 6.06823C9 6.62679 8.55228 7.0796 8 7.0796L5 7.0796Z" fill="#0057D2"/>
-                    </g>
-                    <defs>
-                      <clipPath id="clip0_43_28822">
-                        <rect width="20" height="20" fill="white"/>
-                      </clipPath>
-                    </defs>
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            <!-- Content with Loading Cards -->
-            <div class="space-content" id="spaceContent">
-              <!-- Loading Skeleton -->
-              <!-- Section 1: Analyse Current Status Skeleton -->
-              <div class="skeleton-section-title"></div>
-              <div class="skeleton-cards-row">
-                <!-- Skeleton Card 1: Current Fix Bin info -->
-                <div class="skeleton-card">
-                  <div class="skeleton-card-header">
-                    <div class="skeleton-avatar"></div>
-                    <div class="skeleton-header-text">
-                      <div class="skeleton-line medium"></div>
-                      <div class="skeleton-line short"></div>
-                    </div>
-                  </div>
-                  <div class="skeleton-card-body">
-                    <div class="skeleton-data-field">
-                      <div class="skeleton-line short"></div>
-                      <div class="skeleton-line value"></div>
-                    </div>
-                    <div class="skeleton-data-field">
-                      <div class="skeleton-line short"></div>
-                      <div class="skeleton-line value"></div>
-                    </div>
-                    <div class="skeleton-data-field">
-                      <div class="skeleton-line short"></div>
-                      <div class="skeleton-line value"></div>
-                    </div>
-                    <div class="skeleton-data-field">
-                      <div class="skeleton-line short"></div>
-                      <div class="skeleton-line value"></div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Skeleton Card 2: Weekly Sales Data -->
-                <div class="skeleton-card">
-                  <div class="skeleton-card-header">
-                    <div class="skeleton-avatar"></div>
-                    <div class="skeleton-header-text">
-                      <div class="skeleton-line medium"></div>
-                      <div class="skeleton-line short"></div>
-                    </div>
-                  </div>
-                  <div class="skeleton-card-body">
-                    <div class="skeleton-kpi-block">
-                      <div class="skeleton-kpi-number"></div>
-                      <div class="skeleton-kpi-label"></div>
-                    </div>
-                    <div class="skeleton-kpi-block">
-                      <div class="skeleton-kpi-number"></div>
-                      <div class="skeleton-kpi-label"></div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Skeleton Card 3 & 4: Stacked -->
-                <div class="skeleton-stacked-cards">
-                  <div class="skeleton-card small">
-                    <div class="skeleton-card-header">
-                      <div class="skeleton-avatar"></div>
-                      <div class="skeleton-header-text">
-                        <div class="skeleton-line medium"></div>
-                        <div class="skeleton-line short"></div>
-                      </div>
-                    </div>
-                    <div class="skeleton-card-body">
-                      <div class="skeleton-kpi-block">
-                        <div class="skeleton-kpi-number"></div>
-                        <div class="skeleton-kpi-label"></div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="skeleton-card small">
-                    <div class="skeleton-card-header">
-                      <div class="skeleton-avatar"></div>
-                      <div class="skeleton-header-text">
-                        <div class="skeleton-line medium"></div>
-                        <div class="skeleton-line short"></div>
-                      </div>
-                    </div>
-                    <div class="skeleton-card-body">
-                      <div class="skeleton-kpi-block">
-                        <div class="skeleton-kpi-number"></div>
-                        <div class="skeleton-kpi-label"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Section 2: Recommendation Skeleton (hidden by default) -->
-              <div class="skeleton-section-title" style="display: none;"></div>
-              <div class="skeleton-recommendation-card" style="display: none;">
-                <div class="skeleton-recommendation-header">
-                  <div class="skeleton-recommendation-avatar"></div>
-                  <div class="skeleton-header-text">
-                    <div class="skeleton-line long"></div>
-                    <div class="skeleton-line medium"></div>
-                  </div>
-                </div>
-                <div class="skeleton-table">
-                  <div class="skeleton-table-header">
-                    <div class="skeleton-table-header-line"></div>
-                  </div>
-                  <div class="skeleton-table-row">
-                    <div class="skeleton-table-cell small"></div>
-                    <div class="skeleton-table-cell medium"></div>
-                    <div class="skeleton-table-cell medium"></div>
-                    <div class="skeleton-table-cell medium"></div>
-                    <div class="skeleton-table-cell large"></div>
-                    <div class="skeleton-table-cell small"></div>
-                  </div>
-                  <div class="skeleton-table-row">
-                    <div class="skeleton-table-cell small"></div>
-                    <div class="skeleton-table-cell medium"></div>
-                    <div class="skeleton-table-cell medium"></div>
-                    <div class="skeleton-table-cell medium"></div>
-                    <div class="skeleton-table-cell large"></div>
-                    <div class="skeleton-table-cell small"></div>
-                  </div>
-                  <div class="skeleton-table-row">
-                    <div class="skeleton-table-cell small"></div>
-                    <div class="skeleton-table-cell medium"></div>
-                    <div class="skeleton-table-cell medium"></div>
-                    <div class="skeleton-table-cell medium"></div>
-                    <div class="skeleton-table-cell large"></div>
-                    <div class="skeleton-table-cell small"></div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Real Data Cards - initially hidden -->
-              <div class="space-data-cards" id="spaceDataCards">
-                <!-- Section 1: Analyse Current Status -->
-                <div class="space-analyse-section">
-                  <div class="space-section-title">Analyse Current Status</div>
-                  <div class="space-cards-row">
-                  <!-- Card 1: Current Fix Bin info -->
-                  <div class="data-card">
-                    <div class="data-card-header">
-                      <div class="data-card-avatar blue">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                          <path d="M2 17L12 22L22 17" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                          <path d="M2 12L12 17L22 12" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                      </div>
-                      <div class="data-card-title-area">
-                        <div class="data-card-title">Current Fix Bin info</div>
-                        <div class="data-card-subtitle">10100001</div>
-                      </div>
-                    </div>
-                    <div class="data-card-content">
-                      <div class="data-field">
-                        <div class="data-field-label">Storage Bin</div>
-                        <div class="data-field-value">SF01-03-04</div>
-                      </div>
-                      <div class="data-field">
-                        <div class="data-field-label">Available Stock</div>
-                        <div class="data-field-value">1122</div>
-                      </div>
-                      <div class="data-field">
-                        <div class="data-field-label">Physical Stock</div>
-                        <div class="data-field-value">2222</div>
-                      </div>
-                      <div class="data-field warning">
-                        <div class="data-field-label">Open WT</div>
-                        <div class="data-field-value">20</div>
-                        <div class="warning-message">
-                          <span class="warning-title">⚠️ Open WT: </span>Multiple open warehouse tasks found. We recommend completing existing tasks first or reconsidering the update. <span class="warning-link">Check Open WT</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Card 2: Weekly Sales Data -->
-                  <div class="data-card">
-                    <div class="data-card-header">
-                      <div class="data-card-avatar blue">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                          <path d="M2 17L12 22L22 17" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                          <path d="M2 12L12 17L22 12" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                      </div>
-                      <div class="data-card-title-area">
-                        <div class="data-card-title">Weekly Sales Data</div>
-                        <div class="data-card-subtitle">10100001</div>
-                      </div>
-                    </div>
-                    <div class="data-card-content">
-                      <div class="kpi-container">
-                        <div class="kpi-value-row">
-                          <div class="kpi-number">150</div>
-                          <div class="kpi-unit">units/week</div>
-                        </div>
-                        <div class="kpi-label">Sales Velocity</div>
-                      </div>
-                      <div class="kpi-container">
-                        <div class="kpi-value-row">
-                          <div class="kpi-number">25</div>
-                          <div class="kpi-unit">%</div>
-                        </div>
-                        <div class="kpi-label">Of Current Bin Capacity</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Card 3 & 4: Pending Orders + Sales Forecast (stacked vertically) -->
-                  <div class="space-stacked-cards">
-                    <!-- Card 3: Pending Orders -->
-                    <div class="data-card">
-                      <div class="data-card-header">
-                        <div class="data-card-avatar blue">
-                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M2 17L12 22L22 17" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M2 12L12 17L22 12" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                          </svg>
-                        </div>
-                        <div class="data-card-title-area">
-                          <div class="data-card-title">Pending Orders</div>
-                          <div class="data-card-subtitle">10100001</div>
-                        </div>
-                      </div>
-                      <div class="data-card-content">
-                        <div class="kpi-container">
-                          <div class="kpi-value-row">
-                            <div class="kpi-number">150</div>
-                            <div class="kpi-unit">units/week</div>
-                          </div>
-                          <div class="kpi-label">Pending Orders</div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Card 4: Sales Forecast -->
-                    <div class="data-card">
-                      <div class="data-card-header">
-                        <div class="data-card-avatar green">
-                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M22 12L18 8M22 12L18 16M22 12H12M10 6H7C5.89543 6 5 6.89543 5 8V16C5 17.1046 5.89543 18 7 18H10" stroke="#046C7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                          </svg>
-                        </div>
-                        <div class="data-card-title-area">
-                          <div class="data-card-title">Sales Forecast</div>
-                          <div class="data-card-subtitle">10100001</div>
-                        </div>
-                      </div>
-                      <div class="data-card-content">
-                        <div class="kpi-container">
-                          <div class="kpi-value-row">
-                            <div class="kpi-number">+20</div>
-                            <div class="kpi-unit">%</div>
-                          </div>
-                          <div class="kpi-label">Compare with March 2026</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Recommendation -->
-              <div class="space-section-title" id="recommendationTitle" style="display: none;">Recommendation</div>
-              <div class="space-recommendation-card" id="recommendationCard" style="display: none;">
-                <!-- Card Header -->
-                <div class="space-recommendation-header">
-                  <div class="space-recommendation-avatar">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" stroke="#046C7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                      <polyline points="3.27 6.96 12 12.01 20.73 6.96" stroke="#046C7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                      <line x1="12" y1="22.08" x2="12" y2="12" stroke="#046C7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                  </div>
-                  <div class="space-recommendation-title-area">
-                    <div class="space-recommendation-main-title">New Fixed Bin Assignment Recommendation</div>
-                    <div class="space-recommendation-subtitle">Product TG 21</div>
-                  </div>
-                </div>
-
-                <!-- Table -->
-                  <div class="space-recommendation-table">
-                    <table>
-                      <thead>
-                        <tr>
-                          <th>Option</th>
-                          <th>Storage bin</th>
-                          <th>Storage type</th>
-                          <th>Section</th>
-                          <th>Reasoning</th>
-                          <th>Action</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td>1</td>
-                          <td>SF01-01-03</td>
-                          <td>0011</td>
-                          <td>002</td>
-                          <td>Not confirmed</td>
-                          <td><button class="action-link">Select</button></td>
-                        </tr>
-                        <tr>
-                          <td>1</td>
-                          <td>SF01-01-12</td>
-                          <td>0012</td>
-                          <td>001</td>
-                          <td>Not confirmed</td>
-                          <td><button class="action-link">Select</button></td>
-                        </tr>
-                        <tr>
-                          <td>1</td>
-                          <td>SF01-01-34</td>
-                          <td>0012</td>
-                          <td>001</td>
-                          <td>Not confirmed</td>
-                          <td><button class="action-link">Select</button></td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Chat Panel (narrower) - Reuse chat messages -->
-          <div class="space-chat-panel">
-            <div class="space-chat-header">
-              <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 8px;">
-                <path d="M0 3.6119C7.53742e-05 1.61714 1.59895 7.6231e-05 3.57129 0H10C10.5523 0 11 0.452806 11 1.01137C11 1.56994 10.5523 2.02274 10 2.02274H3.57129C2.70352 2.02282 2.00008 2.73427 2 3.6119V16.7745L5.43555 13.2999L5.50879 13.2328C5.68672 13.0852 5.91045 13.0037 6.14258 13.0036H16.4287C17.2964 13.0036 17.9998 12.292 18 11.4145V10.0594C18.0003 9.50105 18.4479 9.04802 19 9.04802C19.5521 9.04802 19.9997 9.50105 20 10.0594V11.4145C19.9998 13.4091 18.401 15.0263 16.4287 15.0264H6.55664L1.70703 19.9311C1.42103 20.2204 0.990862 20.3069 0.617188 20.1504C0.243586 19.9938 0 19.6251 0 19.2161V3.6119Z" fill="#131E29"/>
-                <path d="M19.043 4.16217C19.9834 4.45547 19.9834 5.80197 19.043 6.0953L17.2435 6.6568C16.9275 6.75535 16.6802 7.00564 16.5826 7.32516L16.0268 9.14585C15.7367 10.0969 14.4054 10.097 14.1154 9.14585L13.5602 7.32586C13.4628 7.00643 13.2158 6.75551 12.9 6.6568L11.0991 6.0953L10.9334 6.02825C10.162 5.63756 10.2175 4.43713 11.0991 4.16217L12.9 3.60066C13.1764 3.51428 13.3998 3.31157 13.5167 3.04824L13.5609 2.93231L14.1154 1.11162C14.4054 0.160524 15.7368 0.160522 16.0268 1.11162L16.5826 2.93231C16.668 3.21197 16.8677 3.43844 17.1282 3.55667L17.2435 3.60066L19.043 4.16217ZM16.8009 5.04982C16.0109 4.80336 15.3928 4.17822 15.1491 3.37928L15.0711 3.12297L14.993 3.37928C14.7494 4.17826 14.1313 4.8034 13.3413 5.04982L13.0885 5.12804L13.3413 5.20765L13.4877 5.25793C14.1593 5.51431 14.6898 6.05088 14.9433 6.73013L14.993 6.87819L15.0711 7.1331L15.1491 6.87819C15.3927 6.07923 16.0109 5.45411 16.8009 5.20765L17.0536 5.12804L16.8009 5.04982Z" fill="#131E29"/>
-                <path d="M5 11.1251C4.44772 11.1251 4 10.6723 4 10.1137C4 9.55515 4.44772 9.10234 5 9.10234L10 9.10234C10.5523 9.10234 11 9.55515 11 10.1137C11 10.6723 10.5523 11.1251 10 11.1251L5 11.1251Z" fill="#131E29"/>
-                <path d="M5 7.0796C4.44772 7.0796 4 6.62679 4 6.06823C4 5.50966 4.44772 5.05686 5 5.05686L8 5.05686C8.55228 5.05686 9 5.50966 9 6.06823C9 6.62679 8.55228 7.0796 8 7.0796L5 7.0796Z" fill="#131E29"/>
-              </svg>
-              Change Fixed Bin Assignment for Product...
-            </div>
-            <div class="space-chat-content" id="spaceChatMessages">
-              <!-- 聊天记录会从 chatMessages 复制到这里 -->
-            </div>
-            <div class="space-chat-input">
-              <div class="space-chat-input-wrapper">
-                <!-- Row 1: Text Input -->
-                <textarea rows="1" placeholder="Ask Joule or create anything..."></textarea>
-
-                <!-- Row 2: Action Buttons -->
-                <div class="space-chat-input-actions">
-                  <div class="space-chat-input-left">
-                    <!-- Add button with background -->
-                    <button class="space-input-icon-wrapper">
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M8 3v10M3 8h10" stroke="#5D36FF" stroke-width="1.5" stroke-linecap="round"/>
-                      </svg>
-                    </button>
-
-                    <!-- @ button without background (no border) -->
-                    <button class="space-input-icon-btn">
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <g clip-path="url(#clip0_47_31180)">
-                          <path d="M7.99512 0C12.4405 9.05009e-05 16 3.55645 16 8C16 9.26439 15.7927 10.2549 15.3096 10.9453C14.7883 11.6903 14.0307 11.9707 13.2393 11.9707C12.2726 11.9707 11.4242 11.4844 10.9775 10.6279C10.2474 11.4512 9.18312 11.9707 8.00488 11.9707C5.82295 11.9706 4.03125 10.1817 4.03125 8C4.03125 5.81829 5.82295 4.02939 8.00488 4.0293C8.93723 4.0293 9.79809 4.35599 10.4785 4.90039C10.4785 4.34894 10.8143 4.0293 11.2285 4.0293C11.6427 4.02936 11.9785 4.36512 11.9785 4.7793V8C11.9785 9.64835 12.2035 9.80869 12.3975 10.0859C12.7679 10.615 13.7106 10.615 14.0811 10.0859C14.3028 9.76911 14.5 9.14891 14.5 8C14.5 4.38586 11.613 1.50009 7.99512 1.5C4.3785 1.5 1.5 4.38444 1.5 8C1.5 11.6141 4.38698 14.4999 8.00488 14.5C9.37779 14.5 10.6038 14.0677 11.6318 13.4072C11.9803 13.1836 12.4442 13.2844 12.668 13.6328C12.8918 13.9812 12.7906 14.445 12.4424 14.6689C11.207 15.4625 9.70375 16 8.00488 16C3.55953 15.9999 1.32038e-07 12.4435 0 8C0 3.55776 3.54832 0 7.99512 0ZM8.00488 5.5293C6.65039 5.52939 5.53125 6.6477 5.53125 8C5.53125 9.3523 6.65039 10.4706 8.00488 10.4707C9.36098 10.4707 10.4785 9.36093 10.4785 8C10.4785 6.64764 9.35945 5.5293 8.00488 5.5293Z" fill="#5D36FF"/>
-                        </g>
-                        <defs>
-                          <clipPath id="clip0_47_31180">
-                            <rect width="16" height="16" fill="white"/>
-                          </clipPath>
-                        </defs>
-                      </svg>
-                    </button>
-
-                    <!-- Space Tag/Pill -->
-                    <div class="space-tag-pill">
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M10.058 1.11481C8.79138 0.346332 7.20897 0.346332 5.94236 1.11481L1.87517 3.58319C0.321707 4.52598 0.321711 6.80283 1.87517 7.74562L2.44427 8.09101L1.87517 8.43619C0.321556 9.37896 0.321559 11.6566 1.87517 12.5994L5.94236 15.067C7.20905 15.8356 8.79129 15.8356 10.058 15.067L14.1252 12.5994C15.6788 11.6566 15.6788 9.37896 14.1252 8.43619L13.556 8.09106L14.1252 7.74562C15.6786 6.80283 15.6786 4.52598 14.1252 3.58319L10.058 1.11481ZM2.69861 9.82367L3.99899 9.03457L5.94236 10.214C7.20897 10.9825 8.79138 10.9825 10.058 10.214L12.0012 9.03469L13.3017 9.82367C13.8196 10.1379 13.8196 10.8977 13.3017 11.2119L9.23533 13.6795C8.47529 14.1407 7.52505 14.1407 6.76502 13.6795L2.69861 11.2119C2.18074 10.8977 2.18074 10.1379 2.69861 9.82367ZM6.76502 2.50229C7.52505 2.04108 8.47529 2.04108 9.23533 2.50229L13.3017 4.97067C13.8196 5.28492 13.8196 6.04389 13.3017 6.35814L9.23533 8.82652C8.47529 9.28773 7.52505 9.28773 6.76502 8.82652L2.69861 6.35814C2.18074 6.04388 2.18074 5.28492 2.69861 4.97067L6.76502 2.50229Z" fill="#5D36FF"/>
-                      </svg>
-                      <span class="space-tag-text">Space</span>
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M11.7197 3.21967C12.0126 2.92678 12.4873 2.92678 12.7802 3.21967C13.0731 3.51257 13.0731 3.98735 12.7802 4.28022L9.06051 7.99996L12.7802 11.7197C13.0731 12.0126 13.0731 12.4874 12.7802 12.7802C12.4874 13.0731 12.0126 13.0731 11.7197 12.7802L7.99996 9.06051L4.28022 12.7802C3.98734 13.0731 3.51257 13.0731 3.21967 12.7802C2.92678 12.4873 2.92678 12.0126 3.21967 11.7197L6.93941 7.99996L3.21967 4.28022C2.92678 3.98733 2.92678 3.51256 3.21967 3.21967C3.51256 2.92678 3.98733 2.92678 4.28022 3.21967L7.99996 6.93941L11.7197 3.21967Z" fill="#5D36FF"/>
-                      </svg>
-                    </div>
-                  </div>
-
-                  <!-- Send button with background -->
-                  <div class="space-send-wrapper">
-                    <button class="space-send-btn">
-                      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M13.9831 1.04845C14.576 0.823145 15.1769 1.42403 14.9515 2.01694L10.198 14.5262C9.96256 15.1455 9.06334 15.1616 8.80538 14.5516L6.61234 9.35832L1.4503 7.19558C0.838661 6.93901 0.853622 6.03776 1.47375 5.80197L13.9831 1.04845ZM8.06948 8.95274L9.45918 12.2433L12.3119 4.73477L8.06948 8.95274ZM3.76354 6.53787L7.00423 7.89532L11.2183 3.70471L3.76354 6.53787Z" fill="#5D36FF"/>
-                      </svg>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
+        <!-- Space View moved to after main-container -->
         <!-- Input Area (固定在底部) -->
         <div class="input-area-bottom">
           <div class="input-wrapper">
@@ -3499,6 +3289,684 @@
           <div class="bottom-disclaimer">Joule uses AI. Verify results.</div>
         </div>
       </div>
+
+
+      <!-- Space View Page (点击 Space 按钮后显示) -->
+      <div class="space-view" id="spaceView" style="display: none;">
+        <!-- Space Left Pane -->
+        <div class="space-left-pane">
+          <!-- Header -->
+          <div class="space-left-header">
+            <div style="flex: 1;">
+              <p class="space-list-title">Spaces</p>
+            </div>
+            <div class="space-left-actions">
+              <button class="space-icon-btn" title="Search">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 6.5C1 3.46243 3.46243 1 6.5 1C9.53757 1 12 3.46243 12 6.5C12 7.74512 11.5841 8.89468 10.8802 9.81274L14.5336 13.4661C14.7889 13.7215 14.7889 14.1361 14.5336 14.3914C14.2782 14.6467 13.8637 14.6467 13.6083 14.3914L9.955 10.7381C9.03693 11.4421 7.88738 11.858 6.64226 11.858C3.60469 11.858 1.14226 9.39558 1.14226 6.35801C1.14226 3.32044 3.60469 0.858008 6.64226 0.858008C9.67983 0.858008 12.1423 3.32044 12.1423 6.35801C12.1423 7.60313 11.7263 8.75268 11.0223 9.67074C10.318 10.5888 9.1686 11.0048 7.92348 11.0048C4.88591 11.0048 2.42348 8.54235 2.42348 5.50478C2.42348 2.46721 4.88591 0.00478149 7.92348 0.00478149C10.961 0.00478149 13.4235 2.46721 13.4235 5.50478C13.4235 5.89628 13.7415 6.21428 14.133 6.21428C14.5245 6.21428 14.8425 5.89628 14.8425 5.50478C14.8425 1.65271 11.7756 -1.41421 7.92348 -1.41421C4.07141 -1.41421 1.00448 1.65271 1.00448 5.50478C1.00448 9.35685 4.07141 12.4238 7.92348 12.4238C9.55088 12.4238 10.9973 11.8378 12.0953 10.8555L15.3921 14.1523C15.8824 14.6426 16.6826 14.6426 17.1729 14.1523C17.6632 13.662 17.6632 12.8618 17.1729 12.3715L13.8761 9.07474C14.8584 7.97672 15.4444 6.53025 15.4444 4.90285C15.4444 0.82 12.0064 -2.61801 7.92348 -2.61801C3.84054 -2.61801 0.40253 0.82 0.40253 4.90285C0.40253 8.98571 3.84054 12.4237 7.92348 12.4237L7.92348 12.4238Z" fill="#0064D9"/>
+                </svg>
+              </button>
+              <button class="space-icon-btn" title="Sort">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M2.5 3.5H13.5M2.5 6.5H11.5M2.5 9.5H9.5M2.5 12.5H7.5" stroke="#0064D9" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <button class="space-new-btn">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 1V15M1 8H15" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                New Space
+              </button>
+            </div>
+          </div>
+
+          <!-- Space Cards List -->
+          <div class="space-list-content">
+            <!-- Card 1: Bank Statement Reconciliation -->
+            <div class="space-card-item space-card-selected">
+              <div class="space-card-content">
+                <div class="space-card-header">
+                  <div class="space-card-user-info">
+                    <div class="space-card-avatar">
+                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M1 4.5C1 2.567 2.567 1 4.5 1H13.5C15.433 1 17 2.567 17 4.5V9H1V4.5ZM1 10H17V13.5C17 15.433 15.433 17 13.5 17H4.5C2.567 17 1 15.433 1 13.5V10ZM5 13.25C5 12.8358 5.33579 12.5 5.75 12.5H8.25C8.66421 12.5 9 12.8358 9 13.25C9 13.6642 8.66421 14 8.25 14H5.75C5.33579 14 5 13.6642 5 13.25Z" fill="#0064D9"/>
+                      </svg>
+                    </div>
+                    <div class="space-card-text-container">
+                      <p class="space-card-title">Bank Statement Reconciliation Dec 12</p>
+                      <p class="space-card-meta">Updated just now</p>
+                    </div>
+                  </div>
+                  <button class="space-card-overflow-btn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M8 10C8.82843 10 9.5 9.32843 9.5 8.5C9.5 7.67157 8.82843 7 8 7C7.17157 7 6.5 7.67157 6.5 8.5C6.5 9.32843 7.17157 10 8 10Z" fill="#0064D9"/>
+                      <path d="M8 4C8.82843 4 9.5 3.32843 9.5 2.5C9.5 1.67157 8.82843 1 8 1C7.17157 1 6.5 1.67157 6.5 2.5C6.5 3.32843 7.17157 4 8 4Z" fill="#0064D9"/>
+                      <path d="M8 15C8.82843 15 9.5 14.3284 9.5 13.5C9.5 12.6716 8.82843 12 8 12C7.17157 12 6.5 12.6716 6.5 13.5C6.5 14.3284 7.17157 15 8 15Z" fill="#0064D9"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="space-card-body">
+                  <p class="space-card-description">Your transactions are sorted by confidence level—focus on reviewing the exceptions while high-confidence matches are ready to process automatically.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Silverline Systems Support Case -->
+            <div class="space-card-item">
+              <div class="space-card-content">
+                <div class="space-card-header">
+                  <div class="space-card-user-info">
+                    <div class="space-card-avatar">
+                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 2C2.44772 2 2 2.44772 2 3V15C2 15.5523 2.44772 16 3 16H15C15.5523 16 16 15.5523 16 15V3C16 2.44772 15.5523 2 15 2H3ZM5.5 6.5C5.5 5.94772 5.94772 5.5 6.5 5.5H11.5C12.0523 5.5 12.5 5.94772 12.5 6.5C12.5 7.05228 12.0523 7.5 11.5 7.5H6.5C5.94772 7.5 5.5 7.05228 5.5 6.5ZM6.5 9.5C5.94772 9.5 5.5 9.94772 5.5 10.5C5.5 11.0523 5.94772 11.5 6.5 11.5H11.5C12.0523 11.5 12.5 11.0523 12.5 10.5C12.5 9.94772 12.0523 9.5 11.5 9.5H6.5Z" fill="#0064D9"/>
+                      </svg>
+                    </div>
+                    <div class="space-card-text-container">
+                      <p class="space-card-title">Silverline Systems Support Case</p>
+                      <p class="space-card-meta">Updated just now</p>
+                    </div>
+                  </div>
+                  <button class="space-card-overflow-btn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M8 10C8.82843 10 9.5 9.32843 9.5 8.5C9.5 7.67157 8.82843 7 8 7C7.17157 7 6.5 7.67157 6.5 8.5C6.5 9.32843 7.17157 10 8 10Z" fill="#0064D9"/>
+                      <path d="M8 4C8.82843 4 9.5 3.32843 9.5 2.5C9.5 1.67157 8.82843 1 8 1C7.17157 1 6.5 1.67157 6.5 2.5C6.5 3.32843 7.17157 4 8 4Z" fill="#0064D9"/>
+                      <path d="M8 15C8.82843 15 9.5 14.3284 9.5 13.5C9.5 12.6716 8.82843 12 8 12C7.17157 12 6.5 12.6716 6.5 13.5C6.5 14.3284 7.17157 15 8 15Z" fill="#0064D9"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="space-card-body">
+                  <p class="space-card-description">A defective product was reported for delivery 38970. Review the proposed actions, check the damaged shipment, and coordinate with Bikepros to resolve the issue.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Negotiation Training -->
+            <div class="space-card-item">
+              <div class="space-card-content">
+                <div class="space-card-header">
+                  <div class="space-card-user-info">
+                    <div class="space-card-avatar">
+                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 2C10.1046 2 11 2.89543 11 4C11 5.10457 10.1046 6 9 6C7.89543 6 7 5.10457 7 4C7 2.89543 7.89543 2 9 2ZM9 8C10.6569 8 12 9.34315 12 11V14H6V11C6 9.34315 7.34315 8 9 8Z" fill="#0064D9"/>
+                      </svg>
+                    </div>
+                    <div class="space-card-text-container">
+                      <p class="space-card-title">Negotiation Training</p>
+                      <p class="space-card-meta">Updated 12 minutes ago</p>
+                    </div>
+                  </div>
+                  <button class="space-card-overflow-btn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M8 10C8.82843 10 9.5 9.32843 9.5 8.5C9.5 7.67157 8.82843 7 8 7C7.17157 7 6.5 7.67157 6.5 8.5C6.5 9.32843 7.17157 10 8 10Z" fill="#0064D9"/>
+                      <path d="M8 4C8.82843 4 9.5 3.32843 9.5 2.5C9.5 1.67157 8.82843 1 8 1C7.17157 1 6.5 1.67157 6.5 2.5C6.5 3.32843 7.17157 4 8 4Z" fill="#0064D9"/>
+                      <path d="M8 15C8.82843 15 9.5 14.3284 9.5 13.5C9.5 12.6716 8.82843 12 8 12C7.17157 12 6.5 12.6716 6.5 13.5C6.5 14.3284 7.17157 15 8 15Z" fill="#0064D9"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="space-card-body">
+                  <p class="space-card-description">From basic introduction to grow to an intermediate learner, this content will reach the goal of building confidence in negotiations for Tom Doe.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4: Bikepros Support Case -->
+            <div class="space-card-item">
+              <div class="space-card-content">
+                <div class="space-card-header">
+                  <div class="space-card-user-info">
+                    <div class="space-card-avatar">
+                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 2C2.44772 2 2 2.44772 2 3V15C2 15.5523 2.44772 16 3 16H15C15.5523 16 16 15.5523 16 15V3C16 2.44772 15.5523 2 15 2H3ZM5.5 6.5C5.5 5.94772 5.94772 5.5 6.5 5.5H11.5C12.0523 5.5 12.5 5.94772 12.5 6.5C12.5 7.05228 12.0523 7.5 11.5 7.5H6.5C5.94772 7.5 5.5 7.05228 5.5 6.5ZM6.5 9.5C5.94772 9.5 5.5 9.94772 5.5 10.5C5.5 11.0523 5.94772 11.5 6.5 11.5H11.5C12.0523 11.5 12.5 11.0523 12.5 10.5C12.5 9.94772 12.0523 9.5 11.5 9.5H6.5Z" fill="#0064D9"/>
+                      </svg>
+                    </div>
+                    <div class="space-card-text-container">
+                      <p class="space-card-title">Bikepros Support Case</p>
+                      <p class="space-card-meta">Updated 28 minutes ago</p>
+                    </div>
+                  </div>
+                  <button class="space-card-overflow-btn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M8 10C8.82843 10 9.5 9.32843 9.5 8.5C9.5 7.67157 8.82843 7 8 7C7.17157 7 6.5 7.67157 6.5 8.5C6.5 9.32843 7.17157 10 8 10Z" fill="#0064D9"/>
+                      <path d="M8 4C8.82843 4 9.5 3.32843 9.5 2.5C9.5 1.67157 8.82843 1 8 1C7.17157 1 6.5 1.67157 6.5 2.5C6.5 3.32843 7.17157 4 8 4Z" fill="#0064D9"/>
+                      <path d="M8 15C8.82843 15 9.5 14.3284 9.5 13.5C9.5 12.6716 8.82843 12 8 12C7.17157 12 6.5 12.6716 6.5 13.5C6.5 14.3284 7.17157 15 8 15Z" fill="#0064D9"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="space-card-body">
+                  <p class="space-card-description">A defective product was reported for delivery 38970. Review the proposed actions, check the damaged shipment, and coordinate with Bikepros to resolve the issue.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 5: Cash Flow Improvement -->
+            <div class="space-card-item">
+              <div class="space-card-content">
+                <div class="space-card-header">
+                  <div class="space-card-user-info">
+                    <div class="space-card-avatar">
+                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 3C3 1.89543 3.89543 1 5 1H13C14.1046 1 15 1.89543 15 3V15C15 16.1046 14.1046 17 13 17H5C3.89543 17 3 16.1046 3 15V3ZM7 6C6.44772 6 6 6.44772 6 7C6 7.55228 6.44772 8 7 8H11C11.5523 8 12 7.55228 12 7C12 6.44772 11.5523 6 11 6H7ZM7 10C6.44772 10 6 10.4477 6 11C6 11.5523 6.44772 12 7 12H11C11.5523 12 12 11.5523 12 11C12 10.4477 11.5523 10 11 10H7Z" fill="#0064D9"/>
+                      </svg>
+                    </div>
+                    <div class="space-card-text-container">
+                      <p class="space-card-title">Cash Flow Improvement</p>
+                      <p class="space-card-meta">Updated 2 hours ago</p>
+                    </div>
+                  </div>
+                  <button class="space-card-overflow-btn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M8 10C8.82843 10 9.5 9.32843 9.5 8.5C9.5 7.67157 8.82843 7 8 7C7.17157 7 6.5 7.67157 6.5 8.5C6.5 9.32843 7.17157 10 8 10Z" fill="#0064D9"/>
+                      <path d="M8 4C8.82843 4 9.5 3.32843 9.5 2.5C9.5 1.67157 8.82843 1 8 1C7.17157 1 6.5 1.67157 6.5 2.5C6.5 3.32843 7.17157 4 8 4Z" fill="#0064D9"/>
+                      <path d="M8 15C8.82843 15 9.5 14.3284 9.5 13.5C9.5 12.6716 8.82843 12 8 12C7.17157 12 6.5 12.6716 6.5 13.5C6.5 14.3284 7.17157 15 8 15Z" fill="#0064D9"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="space-card-body">
+                  <p class="space-card-description">Release $5M in working capital through DSO, DPO, and inventory optimization. Currently $0.9M released (18%) - ahead of plan.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 6: ApexHarbor Group Contract -->
+            <div class="space-card-item">
+              <div class="space-card-content">
+                <div class="space-card-header">
+                  <div class="space-card-user-info">
+                    <div class="space-card-avatar">
+                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 2C2.89543 2 2 2.89543 2 4V14C2 15.1046 2.89543 16 4 16H14C15.1046 16 16 15.1046 16 14V4C16 2.89543 15.1046 2 14 2H4ZM6 6.5C5.72386 6.5 5.5 6.72386 5.5 7C5.5 7.27614 5.72386 7.5 6 7.5H12C12.2761 7.5 12.5 7.27614 12.5 7C12.5 6.72386 12.2761 6.5 12 6.5H6ZM6 9.5C5.72386 9.5 5.5 9.72386 5.5 10C5.5 10.2761 5.72386 10.5 6 10.5H12C12.2761 10.5 12.5 10.2761 12.5 10C12.5 9.72386 12.2761 9.5 12 9.5H6Z" fill="#0064D9"/>
+                      </svg>
+                    </div>
+                    <div class="space-card-text-container">
+                      <p class="space-card-title">ApexHarbor Group Contract</p>
+                      <p class="space-card-meta">Updated 02/13/2026</p>
+                    </div>
+                  </div>
+                  <button class="space-card-overflow-btn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M8 10C8.82843 10 9.5 9.32843 9.5 8.5C9.5 7.67157 8.82843 7 8 7C7.17157 7 6.5 7.67157 6.5 8.5C6.5 9.32843 7.17157 10 8 10Z" fill="#0064D9"/>
+                      <path d="M8 4C8.82843 4 9.5 3.32843 9.5 2.5C9.5 1.67157 8.82843 1 8 1C7.17157 1 6.5 1.67157 6.5 2.5C6.5 3.32843 7.17157 4 8 4Z" fill="#0064D9"/>
+                      <path d="M8 15C8.82843 15 9.5 14.3284 9.5 13.5C9.5 12.6716 8.82843 12 8 12C7.17157 12 6.5 12.6716 6.5 13.5C6.5 14.3284 7.17157 15 8 15Z" fill="#0064D9"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="space-card-body">
+                  <p class="space-card-description">Your transactions are sorted by confidence level—focus on reviewing the exceptions while high-confidence matches are ready to process automatically.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 7: Leadership Training -->
+            <div class="space-card-item">
+              <div class="space-card-content">
+                <div class="space-card-header">
+                  <div class="space-card-user-info">
+                    <div class="space-card-avatar">
+                      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 2C10.1046 2 11 2.89543 11 4C11 5.10457 10.1046 6 9 6C7.89543 6 7 5.10457 7 4C7 2.89543 7.89543 2 9 2ZM9 8C10.6569 8 12 9.34315 12 11V14H6V11C6 9.34315 7.34315 8 9 8Z" fill="#0064D9"/>
+                      </svg>
+                    </div>
+                    <div class="space-card-text-container">
+                      <p class="space-card-title">Leadership Training</p>
+                      <p class="space-card-meta">Updated 01/27/2026</p>
+                    </div>
+                  </div>
+                  <button class="space-card-overflow-btn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M8 10C8.82843 10 9.5 9.32843 9.5 8.5C9.5 7.67157 8.82843 7 8 7C7.17157 7 6.5 7.67157 6.5 8.5C6.5 9.32843 7.17157 10 8 10Z" fill="#0064D9"/>
+                      <path d="M8 4C8.82843 4 9.5 3.32843 9.5 2.5C9.5 1.67157 8.82843 1 8 1C7.17157 1 6.5 1.67157 6.5 2.5C6.5 3.32843 7.17157 4 8 4Z" fill="#0064D9"/>
+                      <path d="M8 15C8.82843 15 9.5 14.3284 9.5 13.5C9.5 12.6716 8.82843 12 8 12C7.17157 12 6.5 12.6716 6.5 13.5C6.5 14.3284 7.17157 15 8 15Z" fill="#0064D9"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="space-card-body">
+                  <p class="space-card-description">From basic introduction to grow to an intermediate learner, this content will reach the goal of building confidence in negotiations for Tom Doe.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="space-main-content">
+          <!-- Header -->
+          <div class="space-header">
+            <div class="space-header-left">
+              <div class="space-header-breadcrumb">SPACES</div>
+              <div class="space-header-title">Change Fixed Bin Assignment for Product TG21</div>
+            </div>
+            <div class="space-header-actions">
+              <button class="icon-btn" title="Insights">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1.3125 10.2812C2.01244 10.2813 2.625 10.8936 2.625 11.5938C2.625 12.2939 2.01244 12.9062 1.3125 12.9062C0.612563 12.9062 3.73742e-08 12.2939 0 11.5938C0 10.8936 0.612563 10.2812 1.3125 10.2812ZM13.3438 10.9375C13.7062 10.9375 14 11.2313 14 11.5938C14 11.9562 13.7062 12.25 13.3438 12.25H5.03125C4.66881 12.25 4.375 11.9562 4.375 11.5938C4.375 11.2313 4.66881 10.9375 5.03125 10.9375H13.3438ZM1.3125 5.6875C2.01244 5.6875 2.625 6.29988 2.625 7C2.625 7.70012 2.01244 8.3125 1.3125 8.3125C0.612563 8.3125 3.73742e-08 7.70012 0 7C0 6.29988 0.612563 5.6875 1.3125 5.6875ZM13.3438 6.125C13.7062 6.125 14 6.41881 14 6.78125C14 7.14369 13.7062 7.4375 13.3438 7.4375H5.03125C4.66881 7.4375 4.375 7.14369 4.375 6.78125C4.375 6.41881 4.66881 6.125 5.03125 6.125H13.3438ZM1.3125 1.09375C2.01244 1.09375 2.625 1.70613 2.625 2.40625C2.625 3.10637 2.01244 3.71875 1.3125 3.71875C0.612563 3.71875 3.73742e-08 3.10637 0 2.40625C0 1.70613 0.612563 1.09375 1.3125 1.09375ZM13.3438 1.75C13.7062 1.75 14 2.04381 14 2.40625C14 2.76869 13.7062 3.0625 13.3438 3.0625H5.03125C4.66881 3.0625 4.375 2.76869 4.375 2.40625C4.375 2.04381 4.66881 1.75 5.03125 1.75H13.3438Z" fill="#0064D9"/>
+                </svg>
+                <span>Insights</span>
+              </button>
+              <button class="icon-btn" title="More">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M2 6C3.10457 6 4 6.89543 4 8C4 9.10457 3.10457 10 2 10C0.89543 10 0 9.10457 0 8C0 6.89543 0.89543 6 2 6ZM8 6C9.10457 6 10 6.89543 10 8C10 9.10457 9.10457 10 8 10C6.89543 10 6 9.10457 6 8C6 6.89543 6.89543 6 8 6ZM14 6C15.1046 6 16 6.89543 16 8C16 9.10457 15.1046 10 14 10C12.8954 10 12 9.10457 12 8C12 6.89543 12.8954 6 14 6Z" fill="#0064D9"/>
+                </svg>
+              </button>
+              <button class="icon-btn active" id="toggleSpaceList" title="Toggle Space List">
+                <svg width="20" height="18" viewBox="0 0 20 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 1H17C18.1046 1 19 1.89543 19 3V15C19 16.1046 18.1046 17 17 17H3C1.89543 17 1 16.1046 1 15V3C1 1.89543 1.89543 1 3 1ZM3 1H5M7 1L7 17M11 12L14 9L11 6" stroke="#0057D2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button class="icon-btn" id="toggleSpaceChat" title="Toggle Chat">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <g clip-path="url(#clip0_space_chat)">
+                    <path d="M0 3.6119C7.53742e-05 1.61714 1.59895 7.6231e-05 3.57129 0H10C10.5523 0 11 0.452806 11 1.01137C11 1.56994 10.5523 2.02274 10 2.02274H3.57129C2.70352 2.02282 2.00008 2.73427 2 3.6119V16.7745L5.43555 13.2999L5.50879 13.2328C5.68672 13.0852 5.91045 13.0037 6.14258 13.0036H16.4287C17.2964 13.0036 17.9998 12.292 18 11.4145V10.0594C18.0003 9.50105 18.4479 9.04802 19 9.04802C19.5521 9.04802 19.9997 9.50105 20 10.0594V11.4145C19.9998 13.4091 18.401 15.0263 16.4287 15.0264H6.55664L1.70703 19.9311C1.42103 20.2204 0.990862 20.3069 0.617188 20.1504C0.243586 19.9938 0 19.6251 0 19.2161V3.6119Z" fill="#0057D2"/>
+                    <path d="M19.043 4.16217C19.9834 4.45547 19.9834 5.80197 19.043 6.0953L17.2435 6.6568C16.9275 6.75535 16.6802 7.00564 16.5826 7.32516L16.0268 9.14585C15.7367 10.0969 14.4054 10.097 14.1154 9.14585L13.5602 7.32586C13.4628 7.00643 13.2158 6.75551 12.9 6.6568L11.0991 6.0953L10.9334 6.02825C10.162 5.63756 10.2175 4.43713 11.0991 4.16217L12.9 3.60066C13.1764 3.51428 13.3998 3.31157 13.5167 3.04824L13.5609 2.93231L14.1154 1.11162C14.4054 0.160524 15.7368 0.160522 16.0268 1.11162L16.5826 2.93231C16.668 3.21197 16.8677 3.43844 17.1282 3.55667L17.2435 3.60066L19.043 4.16217ZM16.8009 5.04982C16.0109 4.80336 15.3928 4.17822 15.1491 3.37928L15.0711 3.12297L14.993 3.37928C14.7494 4.17826 14.1313 4.8034 13.3413 5.04982L13.0885 5.12804L13.3413 5.20765L13.4877 5.25793C14.1593 5.51431 14.6898 6.05088 14.9433 6.73013L14.993 6.87819L15.0711 7.1331L15.1491 6.87819C15.3927 6.07923 16.0109 5.45411 16.8009 5.20765L17.0536 5.12804L16.8009 5.04982Z" fill="#0057D2"/>
+                    <path d="M5 11.1251C4.44772 11.1251 4 10.6723 4 10.1137C4 9.55515 4.44772 9.10234 5 9.10234L10 9.10234C10.5523 9.10234 11 9.55515 11 10.1137C11 10.6723 10.5523 11.1251 10 11.1251L5 11.1251Z" fill="#0057D2"/>
+                    <path d="M5 7.0796C4.44772 7.0796 4 6.62679 4 6.06823C4 5.50966 4.44772 5.05686 5 5.05686L8 5.05686C8.55228 5.05686 9 5.50966 9 6.06823C9 6.62679 8.55228 7.0796 8 7.0796L5 7.0796Z" fill="#0057D2"/>
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_space_chat">
+                      <rect width="20" height="20" fill="white"/>
+                    </clipPath>
+                  </defs>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Content with Loading Cards -->
+          <div class="space-content" id="spaceContent">
+            <!-- Loading Skeleton -->
+            <!-- Section 1: Analyse Current Status Skeleton -->
+            <div class="skeleton-section-title"></div>
+            <div class="skeleton-cards-row">
+              <!-- Skeleton Card 1: Current Fix Bin info -->
+              <div class="skeleton-card">
+                <div class="skeleton-card-header">
+                  <div class="skeleton-avatar"></div>
+                  <div class="skeleton-header-text">
+                    <div class="skeleton-line medium"></div>
+                    <div class="skeleton-line short"></div>
+                  </div>
+                </div>
+                <div class="skeleton-card-body">
+                  <div class="skeleton-data-field">
+                    <div class="skeleton-line short"></div>
+                    <div class="skeleton-line value"></div>
+                  </div>
+                  <div class="skeleton-data-field">
+                    <div class="skeleton-line short"></div>
+                    <div class="skeleton-line value"></div>
+                  </div>
+                  <div class="skeleton-data-field">
+                    <div class="skeleton-line short"></div>
+                    <div class="skeleton-line value"></div>
+                  </div>
+                  <div class="skeleton-data-field">
+                    <div class="skeleton-line short"></div>
+                    <div class="skeleton-line value"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Skeleton Card 2: Weekly Sales Data -->
+              <div class="skeleton-card">
+                <div class="skeleton-card-header">
+                  <div class="skeleton-avatar"></div>
+                  <div class="skeleton-header-text">
+                    <div class="skeleton-line medium"></div>
+                    <div class="skeleton-line short"></div>
+                  </div>
+                </div>
+                <div class="skeleton-card-body">
+                  <div class="skeleton-kpi-block">
+                    <div class="skeleton-kpi-number"></div>
+                    <div class="skeleton-kpi-label"></div>
+                  </div>
+                  <div class="skeleton-kpi-block">
+                    <div class="skeleton-kpi-number"></div>
+                    <div class="skeleton-kpi-label"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Skeleton Card 3 & 4: Stacked -->
+              <div class="skeleton-stacked-cards">
+                <div class="skeleton-card small">
+                  <div class="skeleton-card-header">
+                    <div class="skeleton-avatar"></div>
+                    <div class="skeleton-header-text">
+                      <div class="skeleton-line medium"></div>
+                      <div class="skeleton-line short"></div>
+                    </div>
+                  </div>
+                  <div class="skeleton-card-body">
+                    <div class="skeleton-kpi-block">
+                      <div class="skeleton-kpi-number"></div>
+                      <div class="skeleton-kpi-label"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="skeleton-card small">
+                  <div class="skeleton-card-header">
+                    <div class="skeleton-avatar"></div>
+                    <div class="skeleton-header-text">
+                      <div class="skeleton-line medium"></div>
+                      <div class="skeleton-line short"></div>
+                    </div>
+                  </div>
+                  <div class="skeleton-card-body">
+                    <div class="skeleton-kpi-block">
+                      <div class="skeleton-kpi-number"></div>
+                      <div class="skeleton-kpi-label"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section 2: Recommendation Skeleton (hidden by default) -->
+            <div class="skeleton-section-title" style="display: none;"></div>
+            <div class="skeleton-recommendation-card" style="display: none;">
+              <div class="skeleton-recommendation-header">
+                <div class="skeleton-recommendation-avatar"></div>
+                <div class="skeleton-header-text">
+                  <div class="skeleton-line long"></div>
+                  <div class="skeleton-line medium"></div>
+                </div>
+              </div>
+              <div class="skeleton-table">
+                <div class="skeleton-table-header">
+                  <div class="skeleton-table-header-line"></div>
+                </div>
+                <div class="skeleton-table-row">
+                  <div class="skeleton-table-cell small"></div>
+                  <div class="skeleton-table-cell medium"></div>
+                  <div class="skeleton-table-cell medium"></div>
+                  <div class="skeleton-table-cell medium"></div>
+                  <div class="skeleton-table-cell large"></div>
+                  <div class="skeleton-table-cell small"></div>
+                </div>
+                <div class="skeleton-table-row">
+                  <div class="skeleton-table-cell small"></div>
+                  <div class="skeleton-table-cell medium"></div>
+                  <div class="skeleton-table-cell medium"></div>
+                  <div class="skeleton-table-cell medium"></div>
+                  <div class="skeleton-table-cell large"></div>
+                  <div class="skeleton-table-cell small"></div>
+                </div>
+                <div class="skeleton-table-row">
+                  <div class="skeleton-table-cell small"></div>
+                  <div class="skeleton-table-cell medium"></div>
+                  <div class="skeleton-table-cell medium"></div>
+                  <div class="skeleton-table-cell medium"></div>
+                  <div class="skeleton-table-cell large"></div>
+                  <div class="skeleton-table-cell small"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Real Data Cards - initially hidden -->
+            <div class="space-data-cards loaded" id="spaceDataCards">
+              <!-- Section 1: Analyse Current Status -->
+              <div class="space-analyse-section">
+                <div class="space-section-title">Analyse Current Status</div>
+                <div class="space-cards-row">
+                <!-- Card 1: Current Fix Bin info -->
+                <div class="data-card">
+                  <div class="data-card-header">
+                    <div class="data-card-avatar blue">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                    <div class="data-card-title-area">
+                      <div class="data-card-title">Current Fix Bin info</div>
+                      <div class="data-card-subtitle">10100001</div>
+                    </div>
+                  </div>
+                  <div class="data-card-content">
+                    <div class="data-field">
+                      <div class="data-field-label">Storage Bin</div>
+                      <div class="data-field-value">SF01-03-04</div>
+                    </div>
+                    <div class="data-field">
+                      <div class="data-field-label">Available Stock</div>
+                      <div class="data-field-value">1122</div>
+                    </div>
+                    <div class="data-field">
+                      <div class="data-field-label">Physical Stock</div>
+                      <div class="data-field-value">2222</div>
+                    </div>
+                    <div class="data-field warning">
+                      <div class="data-field-label">Open WT</div>
+                      <div class="data-field-value">20</div>
+                      <div class="warning-message">
+                        <span class="warning-title">⚠️ Open WT: </span>Multiple open warehouse tasks found. We recommend completing existing tasks first or reconsidering the update. <span class="warning-link">Check Open WT</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Card 2: Weekly Sales Data -->
+                <div class="data-card">
+                  <div class="data-card-header">
+                    <div class="data-card-avatar blue">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                    <div class="data-card-title-area">
+                      <div class="data-card-title">Weekly Sales Data</div>
+                      <div class="data-card-subtitle">10100001</div>
+                    </div>
+                  </div>
+                  <div class="data-card-content">
+                    <div class="kpi-container">
+                      <div class="kpi-value-row">
+                        <div class="kpi-number">150</div>
+                        <div class="kpi-unit">units/week</div>
+                      </div>
+                      <div class="kpi-label">Sales Velocity</div>
+                    </div>
+                    <div class="kpi-container">
+                      <div class="kpi-value-row">
+                        <div class="kpi-number">25</div>
+                        <div class="kpi-unit">%</div>
+                      </div>
+                      <div class="kpi-label">Of Current Bin Capacity</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Card 3 & 4: Pending Orders + Sales Forecast (stacked vertically) -->
+                <div class="space-stacked-cards">
+                  <!-- Card 3: Pending Orders -->
+                  <div class="data-card">
+                    <div class="data-card-header">
+                      <div class="data-card-avatar blue">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                          <path d="M2 17L12 22L22 17" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                          <path d="M2 12L12 17L22 12" stroke="#0070F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </div>
+                      <div class="data-card-title-area">
+                        <div class="data-card-title">Pending Orders</div>
+                        <div class="data-card-subtitle">10100001</div>
+                      </div>
+                    </div>
+                    <div class="data-card-content">
+                      <div class="kpi-container">
+                        <div class="kpi-value-row">
+                          <div class="kpi-number">150</div>
+                          <div class="kpi-unit">units/week</div>
+                        </div>
+                        <div class="kpi-label">Pending Orders</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Card 4: Sales Forecast -->
+                  <div class="data-card">
+                    <div class="data-card-header">
+                      <div class="data-card-avatar green">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M22 12L18 8M22 12L18 16M22 12H12M10 6H7C5.89543 6 5 6.89543 5 8V16C5 17.1046 5.89543 18 7 18H10" stroke="#046C7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                      </div>
+                      <div class="data-card-title-area">
+                        <div class="data-card-title">Sales Forecast</div>
+                        <div class="data-card-subtitle">10100001</div>
+                      </div>
+                    </div>
+                    <div class="data-card-content">
+                      <div class="kpi-container">
+                        <div class="kpi-value-row">
+                          <div class="kpi-number">+20</div>
+                          <div class="kpi-unit">%</div>
+                        </div>
+                        <div class="kpi-label">Compare with March 2026</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recommendation -->
+            <div class="space-section-title" id="recommendationTitle" style="display: none;">Recommendation</div>
+            <div class="space-recommendation-card" id="recommendationCard" style="display: none;">
+              <!-- Card Header -->
+              <div class="space-recommendation-header">
+                <div class="space-recommendation-avatar">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" stroke="#046C7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <polyline points="3.27 6.96 12 12.01 20.73 6.96" stroke="#046C7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="12" y1="22.08" x2="12" y2="12" stroke="#046C7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="space-recommendation-title-area">
+                  <div class="space-recommendation-main-title">New Fixed Bin Assignment Recommendation</div>
+                  <div class="space-recommendation-subtitle">Product TG 21</div>
+                </div>
+              </div>
+
+              <!-- Table -->
+                <div class="space-recommendation-table">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Option</th>
+                        <th>Storage bin</th>
+                        <th>Storage type</th>
+                        <th>Section</th>
+                        <th>Reasoning</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>1</td>
+                        <td>SF01-01-03</td>
+                        <td>0011</td>
+                        <td>002</td>
+                        <td>Not confirmed</td>
+                        <td><button class="action-link">Select</button></td>
+                      </tr>
+                      <tr>
+                        <td>1</td>
+                        <td>SF01-01-12</td>
+                        <td>0012</td>
+                        <td>001</td>
+                        <td>Not confirmed</td>
+                        <td><button class="action-link">Select</button></td>
+                      </tr>
+                      <tr>
+                        <td>1</td>
+                        <td>SF01-01-34</td>
+                        <td>0012</td>
+                        <td>001</td>
+                        <td>Not confirmed</td>
+                        <td><button class="action-link">Select</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Chat Panel (narrower) - Reuse chat messages -->
+        <div class="space-chat-panel">
+          <div class="space-chat-header">
+            <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right: 8px;">
+              <path d="M0 3.6119C7.53742e-05 1.61714 1.59895 7.6231e-05 3.57129 0H10C10.5523 0 11 0.452806 11 1.01137C11 1.56994 10.5523 2.02274 10 2.02274H3.57129C2.70352 2.02282 2.00008 2.73427 2 3.6119V16.7745L5.43555 13.2999L5.50879 13.2328C5.68672 13.0852 5.91045 13.0037 6.14258 13.0036H16.4287C17.2964 13.0036 17.9998 12.292 18 11.4145V10.0594C18.0003 9.50105 18.4479 9.04802 19 9.04802C19.5521 9.04802 19.9997 9.50105 20 10.0594V11.4145C19.9998 13.4091 18.401 15.0263 16.4287 15.0264H6.55664L1.70703 19.9311C1.42103 20.2204 0.990862 20.3069 0.617188 20.1504C0.243586 19.9938 0 19.6251 0 19.2161V3.6119Z" fill="#131E29"/>
+              <path d="M19.043 4.16217C19.9834 4.45547 19.9834 5.80197 19.043 6.0953L17.2435 6.6568C16.9275 6.75535 16.6802 7.00564 16.5826 7.32516L16.0268 9.14585C15.7367 10.0969 14.4054 10.097 14.1154 9.14585L13.5602 7.32586C13.4628 7.00643 13.2158 6.75551 12.9 6.6568L11.0991 6.0953L10.9334 6.02825C10.162 5.63756 10.2175 4.43713 11.0991 4.16217L12.9 3.60066C13.1764 3.51428 13.3998 3.31157 13.5167 3.04824L13.5609 2.93231L14.1154 1.11162C14.4054 0.160524 15.7368 0.160522 16.0268 1.11162L16.5826 2.93231C16.668 3.21197 16.8677 3.43844 17.1282 3.55667L17.2435 3.60066L19.043 4.16217ZM16.8009 5.04982C16.0109 4.80336 15.3928 4.17822 15.1491 3.37928L15.0711 3.12297L14.993 3.37928C14.7494 4.17826 14.1313 4.8034 13.3413 5.04982L13.0885 5.12804L13.3413 5.20765L13.4877 5.25793C14.1593 5.51431 14.6898 6.05088 14.9433 6.73013L14.993 6.87819L15.0711 7.1331L15.1491 6.87819C15.3927 6.07923 16.0109 5.45411 16.8009 5.20765L17.0536 5.12804L16.8009 5.04982Z" fill="#131E29"/>
+              <path d="M5 11.1251C4.44772 11.1251 4 10.6723 4 10.1137C4 9.55515 4.44772 9.10234 5 9.10234L10 9.10234C10.5523 9.10234 11 9.55515 11 10.1137C11 10.6723 10.5523 11.1251 10 11.1251L5 11.1251Z" fill="#131E29"/>
+              <path d="M5 7.0796C4.44772 7.0796 4 6.62679 4 6.06823C4 5.50966 4.44772 5.05686 5 5.05686L8 5.05686C8.55228 5.05686 9 5.50966 9 6.06823C9 6.62679 8.55228 7.0796 8 7.0796L5 7.0796Z" fill="#131E29"/>
+            </svg>
+            Change Fixed Bin Assignment for Product...
+          </div>
+          <div class="space-chat-content" id="spaceChatMessages">
+            <!-- 聊天记录会从 chatMessages 复制到这里 -->
+          </div>
+          <div class="space-chat-input">
+            <div class="space-chat-input-wrapper">
+              <!-- Row 1: Text Input -->
+              <textarea rows="1" placeholder="Ask Joule or create anything..."></textarea>
+
+              <!-- Row 2: Action Buttons -->
+              <div class="space-chat-input-actions">
+                <div class="space-chat-input-left">
+                  <!-- Add button with background -->
+                  <button class="space-input-icon-wrapper">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M8 3v10M3 8h10" stroke="#5D36FF" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                  </button>
+
+                  <!-- @ button without background (no border) -->
+                  <button class="space-input-icon-btn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <g clip-path="url(#clip0_47_31180)">
+                        <path d="M7.99512 0C12.4405 9.05009e-05 16 3.55645 16 8C16 9.26439 15.7927 10.2549 15.3096 10.9453C14.7883 11.6903 14.0307 11.9707 13.2393 11.9707C12.2726 11.9707 11.4242 11.4844 10.9775 10.6279C10.2474 11.4512 9.18312 11.9707 8.00488 11.9707C5.82295 11.9706 4.03125 10.1817 4.03125 8C4.03125 5.81829 5.82295 4.02939 8.00488 4.0293C8.93723 4.0293 9.79809 4.35599 10.4785 4.90039C10.4785 4.34894 10.8143 4.0293 11.2285 4.0293C11.6427 4.02936 11.9785 4.36512 11.9785 4.7793V8C11.9785 9.64835 12.2035 9.80869 12.3975 10.0859C12.7679 10.615 13.7106 10.615 14.0811 10.0859C14.3028 9.76911 14.5 9.14891 14.5 8C14.5 4.38586 11.613 1.50009 7.99512 1.5C4.3785 1.5 1.5 4.38444 1.5 8C1.5 11.6141 4.38698 14.4999 8.00488 14.5C9.37779 14.5 10.6038 14.0677 11.6318 13.4072C11.9803 13.1836 12.4442 13.2844 12.668 13.6328C12.8918 13.9812 12.7906 14.445 12.4424 14.6689C11.207 15.4625 9.70375 16 8.00488 16C3.55953 15.9999 1.32038e-07 12.4435 0 8C0 3.55776 3.54832 0 7.99512 0ZM8.00488 5.5293C6.65039 5.52939 5.53125 6.6477 5.53125 8C5.53125 9.3523 6.65039 10.4706 8.00488 10.4707C9.36098 10.4707 10.4785 9.36093 10.4785 8C10.4785 6.64764 9.35945 5.5293 8.00488 5.5293Z" fill="#5D36FF"/>
+                      </g>
+                      <defs>
+                        <clipPath id="clip0_47_31180">
+                          <rect width="16" height="16" fill="white"/>
+                        </clipPath>
+                      </defs>
+                    </svg>
+                  </button>
+
+                  <!-- Space Tag/Pill -->
+                  <div class="space-tag-pill">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M10.058 1.11481C8.79138 0.346332 7.20897 0.346332 5.94236 1.11481L1.87517 3.58319C0.321707 4.52598 0.321711 6.80283 1.87517 7.74562L2.44427 8.09101L1.87517 8.43619C0.321556 9.37896 0.321559 11.6566 1.87517 12.5994L5.94236 15.067C7.20905 15.8356 8.79129 15.8356 10.058 15.067L14.1252 12.5994C15.6788 11.6566 15.6788 9.37896 14.1252 8.43619L13.556 8.09106L14.1252 7.74562C15.6786 6.80283 15.6786 4.52598 14.1252 3.58319L10.058 1.11481ZM2.69861 9.82367L3.99899 9.03457L5.94236 10.214C7.20897 10.9825 8.79138 10.9825 10.058 10.214L12.0012 9.03469L13.3017 9.82367C13.8196 10.1379 13.8196 10.8977 13.3017 11.2119L9.23533 13.6795C8.47529 14.1407 7.52505 14.1407 6.76502 13.6795L2.69861 11.2119C2.18074 10.8977 2.18074 10.1379 2.69861 9.82367ZM6.76502 2.50229C7.52505 2.04108 8.47529 2.04108 9.23533 2.50229L13.3017 4.97067C13.8196 5.28492 13.8196 6.04389 13.3017 6.35814L9.23533 8.82652C8.47529 9.28773 7.52505 9.28773 6.76502 8.82652L2.69861 6.35814C2.18074 6.04388 2.18074 5.28492 2.69861 4.97067L6.76502 2.50229Z" fill="#5D36FF"/>
+                    </svg>
+                    <span class="space-tag-text">Space</span>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M11.7197 3.21967C12.0126 2.92678 12.4873 2.92678 12.7802 3.21967C13.0731 3.51257 13.0731 3.98735 12.7802 4.28022L9.06051 7.99996L12.7802 11.7197C13.0731 12.0126 13.0731 12.4874 12.7802 12.7802C12.4874 13.0731 12.0126 13.0731 11.7197 12.7802L7.99996 9.06051L4.28022 12.7802C3.98734 13.0731 3.51257 13.0731 3.21967 12.7802C2.92678 12.4873 2.92678 12.0126 3.21967 11.7197L6.93941 7.99996L3.21967 4.28022C2.92678 3.98733 2.92678 3.51256 3.21967 3.21967C3.51256 2.92678 3.98733 2.92678 4.28022 3.21967L7.99996 6.93941L11.7197 3.21967Z" fill="#5D36FF"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Send button with background -->
+                <div class="space-send-wrapper">
+                  <button class="space-send-btn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M13.9831 1.04845C14.576 0.823145 15.1769 1.42403 14.9515 2.01694L10.198 14.5262C9.96256 15.1455 9.06334 15.1616 8.80538 14.5516L6.61234 9.35832L1.4503 7.19558C0.838661 6.93901 0.853622 6.03776 1.47375 5.80197L13.9831 1.04845ZM8.06948 8.95274L9.45918 12.2433L12.3119 4.73477L8.06948 8.95274ZM3.76354 6.53787L7.00423 7.89532L11.2183 3.70471L3.76354 6.53787Z" fill="#5D36FF"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
 
       <!-- Job View Page -->
       <div class="job-view" id="jobView" style="display: none;">
@@ -3966,6 +4434,9 @@
       }, 100);
     }
 
+    // Initialize: Space View starts with 'hidden' class in HTML
+    // Navigation code will remove it when needed
+
     // Navigation interactions
     const navBtns = document.querySelectorAll('.nav-item');
     navBtns.forEach((btn, index) => {
@@ -3979,7 +4450,7 @@
           const spaceView = document.getElementById('spaceView');
           const jobView = document.getElementById('jobView');
 
-          // Hide all views first
+          // Hide all views first using CSS class
           if (mainContent) mainContent.style.display = 'none';
           if (spaceView) spaceView.style.display = 'none';
           if (jobView) jobView.style.display = 'none';
@@ -3988,6 +4459,32 @@
           if (index === 0) {
             // First button - Conversations (show chat content)
             if (mainContent) mainContent.style.display = 'flex';
+
+            // Restore chat view and related elements
+            const chatView = document.getElementById('chatView');
+            const welcomeView = document.getElementById('welcomeView');
+            const contentArea = document.querySelector('.content-area');
+            const topBar = document.querySelector('.top-bar');
+
+            // Show chat view and content area
+            if (chatView) chatView.style.display = 'flex';
+            if (contentArea) contentArea.style.display = 'flex';
+            if (topBar) topBar.style.display = 'flex';
+            if (welcomeView) welcomeView.style.display = 'none';
+
+            // Show bottom input area
+            const bottomInputArea = document.querySelector('.input-area-bottom');
+            if (bottomInputArea) {
+              bottomInputArea.style.display = 'flex';
+            }
+
+            // Re-enable "View Space" button
+            const viewSpaceBtn = document.querySelector('.space-view-button');
+            if (viewSpaceBtn) {
+              viewSpaceBtn.disabled = false;
+              viewSpaceBtn.style.opacity = '1';
+              viewSpaceBtn.style.cursor = 'pointer';
+            }
           } else if (index === 2) {
             // Third button - Spaces
             if (spaceView) spaceView.style.display = 'flex';
@@ -4093,6 +4590,23 @@
       const spaceView = document.getElementById('spaceView');
       if (spaceView) {
         spaceView.style.display = 'flex';
+
+        // Auto-open chat panel and hide space list (preserve context from chat)
+        spaceView.classList.add('hide-list');
+        spaceView.classList.add('show-chat');
+
+        // Update toggle button states
+        const toggleSpaceListBtn = document.getElementById('toggleSpaceList');
+        const toggleSpaceChatBtn = document.getElementById('toggleSpaceChat');
+        if (toggleSpaceListBtn) toggleSpaceListBtn.classList.remove('active');
+        if (toggleSpaceChatBtn) toggleSpaceChatBtn.classList.add('active');
+
+        // Copy chat messages to space chat panel
+        const mainChatMessages = document.getElementById('chatMessages');
+        const spaceChatMessages = document.getElementById('spaceChatMessages');
+        if (mainChatMessages && spaceChatMessages) {
+          spaceChatMessages.innerHTML = mainChatMessages.innerHTML;
+        }
       }
 
       // Disable "View Space" button since we're already in Space View
@@ -4103,17 +4617,20 @@
         viewSpaceBtn.style.cursor = 'not-allowed';
       }
 
-      // Reset loading state (show skeleton, hide real cards)
+      // Check if content was already loaded before
       const spaceContent = document.getElementById('spaceContent');
       const spaceDataCards = document.getElementById('spaceDataCards');
-      if (spaceContent && spaceDataCards) {
+      const isFirstLoad = spaceContent && !spaceContent.classList.contains('loaded');
+
+      // Only show loading on first load
+      if (isFirstLoad && spaceContent && spaceDataCards) {
         spaceContent.classList.remove('loaded');
         spaceDataCards.classList.remove('loaded');
       }
 
-      // Show AI loading immediately when skeleton cards appear
+      // Show AI loading immediately when skeleton cards appear (only on first load)
       const spaceChatMessages = document.getElementById('spaceChatMessages');
-      if (spaceChatMessages) {
+      if (isFirstLoad && spaceChatMessages) {
         // Immediately show loading indicator in chat (synchronized with skeleton cards)
         const loadingMessage = `
           <div class="message-group" id="spaceInitialLoading">
@@ -5271,6 +5788,73 @@ Would you like to add other factors to the analysis?
           if (mainChatMessages && jobChatMessages) {
             // Clone all messages from main chat
             jobChatMessages.innerHTML = mainChatMessages.innerHTML;
+          }
+        }
+      });
+    }
+
+    // Space View - Toggle Space List Panel
+    const toggleSpaceListBtn = document.getElementById('toggleSpaceList');
+    const spaceView = document.getElementById('spaceView');
+
+    if (toggleSpaceListBtn && spaceView) {
+      toggleSpaceListBtn.addEventListener('click', function() {
+        // If chat is open, close it first
+        if (spaceView.classList.contains('show-chat')) {
+          spaceView.classList.remove('show-chat');
+          const toggleSpaceChatBtn = document.getElementById('toggleSpaceChat');
+          if (toggleSpaceChatBtn) {
+            toggleSpaceChatBtn.classList.remove('active');
+          }
+        }
+
+        // Toggle the hide-list class on space-view
+        spaceView.classList.toggle('hide-list');
+
+        // Toggle active state on button
+        // Active when list is VISIBLE (no hide-list class)
+        if (spaceView.classList.contains('hide-list')) {
+          this.classList.remove('active');
+        } else {
+          this.classList.add('active');
+        }
+      });
+    }
+
+    // Space View - Toggle Chat Panel
+    const toggleSpaceChatBtn = document.getElementById('toggleSpaceChat');
+    const spaceChatPanel = document.querySelector('.space-chat-panel');
+
+    if (toggleSpaceChatBtn && spaceChatPanel && spaceView) {
+      toggleSpaceChatBtn.addEventListener('click', function() {
+        // If space list is visible, hide it first
+        if (!spaceView.classList.contains('hide-list')) {
+          spaceView.classList.add('hide-list');
+          const toggleSpaceListBtn = document.getElementById('toggleSpaceList');
+          if (toggleSpaceListBtn) {
+            toggleSpaceListBtn.classList.remove('active');
+          }
+        }
+
+        // Toggle show-chat class on space-view
+        spaceView.classList.toggle('show-chat');
+
+        // Toggle active state on button
+        // Active when chat is VISIBLE (has show-chat class)
+        if (spaceView.classList.contains('show-chat')) {
+          this.classList.add('active');
+        } else {
+          this.classList.remove('active');
+        }
+
+        // Copy chat messages from main chat to space chat panel when opening
+        if (spaceView.classList.contains('show-chat')) {
+          const mainChatMessages = document.getElementById('chatMessages');
+          const spaceChatMessages = document.getElementById('spaceChatMessages');
+
+          if (mainChatMessages && spaceChatMessages) {
+            // Clone all messages from main chat
+            spaceChatMessages.innerHTML = mainChatMessages.innerHTML;
           }
         }
       });
