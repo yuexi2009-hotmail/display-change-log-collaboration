@@ -1121,6 +1121,8 @@
       font-weight: bold;
       color: #131E29;
       font-family: '72', sans-serif;
+      margin: 0;
+      padding: 0;
     }
 
     .space-left-actions {
@@ -1130,43 +1132,41 @@
     }
 
     .space-icon-btn {
+      width: 48px;
+      height: 48px;
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 48px;
-      height: 48px;
+      border-radius: 48px;
       border: none;
       background: transparent;
-      border-radius: 48px;
       cursor: pointer;
-      padding: 8px;
-      transition: background 0.2s ease;
+      transition: all 0.2s ease;
     }
 
     .space-icon-btn:hover {
-      background: rgba(0, 0, 0, 0.05);
+      background: #f5f5f5;
     }
 
     .space-new-btn {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      justify-content: center;
-      min-height: 26px;
-      padding: 10px;
-      background: #0070F2;
-      border: 1px solid #0070F2;
-      border-radius: 8px;
+      background: #5D36FF;
+      border: 1px solid #5D36FF;
       color: white;
-      font-size: 14px;
-      font-weight: bold;
+      height: 36px;
+      padding: 10px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
       font-family: '72', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
       cursor: pointer;
       transition: background 0.2s ease;
     }
 
     .space-new-btn:hover {
-      background: #0064D9;
+      background: #4F2FDB;
     }
 
     /* Space Cards List */
@@ -1480,7 +1480,7 @@
     }
 
     .skeleton-card-header {
-      padding: 16px;
+      padding: 12px 16px;
       display: flex;
       gap: 8px;
       align-items: center;
@@ -1533,7 +1533,7 @@
     }
 
     .skeleton-line.long {
-      width: 100%;
+      width: calc(100% - 32px);
       height: 14px;
     }
 
@@ -3303,12 +3303,12 @@
             <div class="space-left-actions">
               <button class="space-icon-btn" title="Search">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M1 6.5C1 3.46243 3.46243 1 6.5 1C9.53757 1 12 3.46243 12 6.5C12 7.74512 11.5841 8.89468 10.8802 9.81274L14.5336 13.4661C14.7889 13.7215 14.7889 14.1361 14.5336 14.3914C14.2782 14.6467 13.8637 14.6467 13.6083 14.3914L9.955 10.7381C9.03693 11.4421 7.88738 11.858 6.64226 11.858C3.60469 11.858 1.14226 9.39558 1.14226 6.35801C1.14226 3.32044 3.60469 0.858008 6.64226 0.858008C9.67983 0.858008 12.1423 3.32044 12.1423 6.35801C12.1423 7.60313 11.7263 8.75268 11.0223 9.67074C10.318 10.5888 9.1686 11.0048 7.92348 11.0048C4.88591 11.0048 2.42348 8.54235 2.42348 5.50478C2.42348 2.46721 4.88591 0.00478149 7.92348 0.00478149C10.961 0.00478149 13.4235 2.46721 13.4235 5.50478C13.4235 5.89628 13.7415 6.21428 14.133 6.21428C14.5245 6.21428 14.8425 5.89628 14.8425 5.50478C14.8425 1.65271 11.7756 -1.41421 7.92348 -1.41421C4.07141 -1.41421 1.00448 1.65271 1.00448 5.50478C1.00448 9.35685 4.07141 12.4238 7.92348 12.4238C9.55088 12.4238 10.9973 11.8378 12.0953 10.8555L15.3921 14.1523C15.8824 14.6426 16.6826 14.6426 17.1729 14.1523C17.6632 13.662 17.6632 12.8618 17.1729 12.3715L13.8761 9.07474C14.8584 7.97672 15.4444 6.53025 15.4444 4.90285C15.4444 0.82 12.0064 -2.61801 7.92348 -2.61801C3.84054 -2.61801 0.40253 0.82 0.40253 4.90285C0.40253 8.98571 3.84054 12.4237 7.92348 12.4237L7.92348 12.4238Z" fill="#0064D9"/>
+                  <path d="M7 1C10.3137 1 13 3.68629 13 7C13 8.38646 12.528 9.66175 11.7383 10.6777L14.7803 13.7197C15.0732 14.0126 15.0732 14.4874 14.7803 14.7803C14.4874 15.0732 14.0126 15.0732 13.7197 14.7803L10.6777 11.7383C9.66175 12.528 8.38646 13 7 13C3.68629 13 1 10.3137 1 7C1 3.68629 3.68629 1 7 1ZM7 2.5C4.51472 2.5 2.5 4.51472 2.5 7C2.5 9.48528 4.51472 11.5 7 11.5C9.48528 11.5 11.5 9.48528 11.5 7C11.5 4.51472 9.48528 2.5 7 2.5Z" fill="#5D36FF"/>
                 </svg>
               </button>
               <button class="space-icon-btn" title="Sort">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M2.5 3.5H13.5M2.5 6.5H11.5M2.5 9.5H9.5M2.5 12.5H7.5" stroke="#0064D9" stroke-width="1.5" stroke-linecap="round"/>
+                  <path d="M2.5 3.5H13.5M2.5 6.5H11.5M2.5 9.5H9.5M2.5 12.5H7.5" stroke="#5D36FF" stroke-width="1.5" stroke-linecap="round"/>
                 </svg>
               </button>
               <button class="space-new-btn">
@@ -4465,18 +4465,30 @@
             const welcomeView = document.getElementById('welcomeView');
             const contentArea = document.querySelector('.content-area');
             const topBar = document.querySelector('.top-bar');
+            const chatMessages = document.getElementById('chatMessages');
 
-            // Show chat view and content area
-            if (chatView) chatView.style.display = 'flex';
-            if (contentArea) contentArea.style.display = 'flex';
-            if (topBar) topBar.style.display = 'flex';
-            if (welcomeView) welcomeView.style.display = 'none';
+            // Check if there are any messages in the chat
+            const hasMessages = chatMessages && chatMessages.children.length > 0;
 
-            // Show bottom input area
+            // Get bottom input area
             const bottomInputArea = document.querySelector('.input-area-bottom');
-            if (bottomInputArea) {
-              bottomInputArea.style.display = 'flex';
+
+            // Show chat view only if there are messages, otherwise show welcome view
+            if (hasMessages) {
+              if (chatView) chatView.style.display = 'flex';
+              if (welcomeView) welcomeView.style.display = 'none';
+              if (topBar) topBar.style.display = 'flex';
+              // Show bottom input area when in chat view
+              if (bottomInputArea) bottomInputArea.style.display = 'flex';
+            } else {
+              if (chatView) chatView.style.display = 'none';
+              if (welcomeView) welcomeView.style.display = 'flex';
+              if (topBar) topBar.style.display = 'none';
+              // Hide bottom input area when in welcome view (welcome view has its own input)
+              if (bottomInputArea) bottomInputArea.style.display = 'none';
             }
+
+            if (contentArea) contentArea.style.display = 'flex';
 
             // Re-enable "View Space" button
             const viewSpaceBtn = document.querySelector('.space-view-button');
@@ -4487,7 +4499,53 @@
             }
           } else if (index === 2) {
             // Third button - Spaces
-            if (spaceView) spaceView.style.display = 'flex';
+            if (spaceView) {
+              spaceView.style.display = 'flex';
+
+              // Initialize Space View if first time
+              const spaceContent = document.getElementById('spaceContent');
+              const isFirstLoad = spaceContent && !spaceContent.classList.contains('loaded');
+
+              if (isFirstLoad) {
+                const spaceChatMessages = document.getElementById('spaceChatMessages');
+                if (spaceChatMessages) {
+                  spaceChatMessages.insertAdjacentHTML('beforeend', `
+                    <div class="message-group" id="spaceInitialLoading">
+                      <div class="loading-indicator">
+                        <div class="loading-dots"><span></span><span></span><span></span></div>
+                        <span class="loading-text">Gathering data & information</span>
+                      </div>
+                    </div>
+                  `);
+                }
+
+                setTimeout(() => {
+                  const spaceDataCards = document.getElementById('spaceDataCards');
+                  if (spaceContent && spaceDataCards) {
+                    spaceContent.classList.add('loaded');
+                    spaceDataCards.classList.add('loaded');
+                  }
+
+                  if (spaceChatMessages) {
+                    const loading = document.getElementById('spaceInitialLoading');
+                    if (loading) loading.remove();
+
+                    spaceChatMessages.insertAdjacentHTML('beforeend', `
+                      <div class="message-group">
+                        <div class="ai-message">
+                          <div class="ai-message-content">Hello! I'm here to help you with your Space tasks.</div>
+                          <div class="ai-message-actions">
+                            <button class="ai-action-btn" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                            <button class="ai-action-btn" title="Like"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+                            <button class="ai-action-btn" title="More"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+                          </div>
+                        </div>
+                      </div>
+                    `);
+                  }
+                }, 2500);
+              }
+            }
           } else if (index === 3) {
             // Fourth button - Jobs
             if (jobView) jobView.style.display = 'flex';
