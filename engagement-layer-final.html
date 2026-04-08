@@ -5914,6 +5914,101 @@ Would you like to add other factors to the analysis?
             // Clone all messages from main chat
             spaceChatMessages.innerHTML = mainChatMessages.innerHTML;
           }
+
+          // Setup Space chat input handlers (bind once when opening for the first time)
+          const spaceInput = document.querySelector('.space-chat-input-wrapper textarea');
+          const spaceSendBtn = document.querySelector('.space-send-btn');
+
+          if (spaceInput && spaceSendBtn && !spaceInput.dataset.bound) {
+            // Mark as bound to avoid duplicate bindings
+            spaceInput.dataset.bound = 'true';
+
+            // Auto-resize textarea
+            function autoResizeTextarea() {
+              spaceInput.style.height = 'auto';
+              const newHeight = Math.min(spaceInput.scrollHeight, 120); // Max 5 lines (120px)
+              spaceInput.style.height = newHeight + 'px';
+            }
+
+            spaceInput.addEventListener('input', autoResizeTextarea);
+
+            const handleSpaceSend = () => {
+              const text = spaceInput.value.trim();
+              if (text) {
+                // Add user message to space chat
+                const spaceChatMessages = document.getElementById('spaceChatMessages');
+                if (spaceChatMessages) {
+                  const userMessage = `
+                    <div class="message-group">
+                      <div class="user-message">${text}</div>
+                    </div>
+                  `;
+                  spaceChatMessages.insertAdjacentHTML('beforeend', userMessage);
+                  spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
+                }
+
+                // Show loading
+                setTimeout(() => {
+                  const loadingMsg = `
+                    <div class="message-group" id="defaultLoading">
+                      <div class="loading-indicator">
+                        <div class="loading-dots">
+                          <span></span>
+                          <span></span>
+                          <span></span>
+                        </div>
+                        <span class="loading-text">Processing your request...</span>
+                      </div>
+                    </div>
+                  `;
+                  spaceChatMessages.insertAdjacentHTML('beforeend', loadingMsg);
+                  spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
+
+                  // After 1.5 seconds, remove loading and show AI response
+                  setTimeout(() => {
+                    const loading = document.getElementById('defaultLoading');
+                    if (loading) {
+                      loading.remove();
+                    }
+
+                    // Show AI response
+                    const aiResponse = `
+                      <div class="message-group">
+                        <div class="ai-message">
+                          <div class="ai-message-content">I understand your request. I'm here to help you with data analysis, insights generation, and task management for this space. Could you provide more details about what you'd like me to do?</div>
+                          <div class="ai-message-actions">
+                            <button class="ai-action-btn" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                            <button class="ai-action-btn" title="Like"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+                            <button class="ai-action-btn" title="Dislike"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+                            <button class="ai-action-btn" title="Regenerate"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg></button>
+                            <button class="ai-action-btn" title="Read aloud"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+                            <button class="ai-action-btn" title="Share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></button>
+                            <button class="ai-action-btn" title="More"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+                          </div>
+                        </div>
+                      </div>
+                    `;
+                    spaceChatMessages.insertAdjacentHTML('beforeend', aiResponse);
+                    spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
+                  }, 1500);
+                }, 300);
+
+                spaceInput.value = '';
+                spaceInput.style.height = 'auto';
+              }
+            };
+
+            // Enter key handler
+            spaceInput.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                handleSpaceSend();
+              }
+            });
+
+            // Send button handler
+            spaceSendBtn.addEventListener('click', handleSpaceSend);
+          }
         }
       });
     }
