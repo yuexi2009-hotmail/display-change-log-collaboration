@@ -826,6 +826,12 @@
       visibility: visible;
     }
 
+    /* Show actions on message followed by create-space-card, only if card is last */
+    .message-group:has(+ .create-space-card:last-child) .ai-message-actions {
+      opacity: 1;
+      visibility: visible;
+    }
+
     .message-group:hover .ai-message-actions {
       opacity: 1;
       visibility: visible;
@@ -3195,7 +3201,7 @@
     }
 
     .push-action-btn-secondary:hover {
-      background: rgba(93, 54, 255, 0.08);
+      background: #E8F3FF;
     }
 
     .push-response-actions {
@@ -6301,22 +6307,23 @@ Would you like to add other factors to the analysis?
           </div>
 
           <div class="push-message-container">
-            <div class="push-message-text">The Weekly Margin Deviation Review – Europe job detected a variance that requires clarification.
+            <div class="push-message-text">Your Weekly Fixed Bin Assignment Analysis detected an anomaly that requires attention.
 
-A margin deviation above the configured tolerance was detected for Spain BU (Cost Center 4711).
-I could not confidently determine the primary driver.
+Multiple products in Warehouse 2100 are assigned to bins that exceed capacity constraints.
+The system could not automatically resolve this due to conflicting storage type requirements.
 
 Please review the details below.</div>
 
             <div class="push-result-card">
               <div class="push-card-header">
-                <div class="push-card-subtitle">Margin Deviation Detected</div>
-                <div class="push-card-title">Variance explanation required for Spain BU (Cost Center 4711)</div>
+                <div class="push-card-subtitle">Fixed Bin Capacity Exceeded</div>
+                <div class="push-card-title">Bin assignment conflicts detected in Warehouse 2100</div>
               </div>
 
               <div class="push-card-description">
-                The configured tolerance of 5% was exceeded in Cost Center 4711 (Spain BU).<br>
-                The assistant detected a €84,000 margin variance but could not confidently determine the primary driver.
+                The configured capacity limit was exceeded for 8 bins in Storage Section A-12.<br>
+                The assistant detected potential storage type mismatches but could not confidently determine the optimal reassignment strategy.<br><br>
+                Affected: 47 products | Estimated impact: 2,400 units at risk
               </div>
 
               <div class="push-card-actions">
