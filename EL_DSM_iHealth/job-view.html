@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jobs - SAP Engagement Layer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    @font-face {
+      font-family: '72';
+      src: url('https://ui5.sap.com/sdk/resources/sap/ui/core/themes/sap_horizon/fonts/72-Regular.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: '72';
+      src: url('https://ui5.sap.com/sdk/resources/sap/ui/core/themes/sap_horizon/fonts/72-Bold.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    @font-face {
+      font-family: '72';
+      src: url('https://ui5.sap.com/sdk/resources/sap/ui/core/themes/sap_horizon/fonts/72-Semibold.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+    }
+
+    body {
+      font-family: '72', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(119.36deg, #EDF7FF 0%, #EBEDFF 100%);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .main-container {
+      display: flex;
+      height: 100vh;
+    }
+
+    /* Left Sidebar Navigation */
+    .left-sidebar {
+      width: 140px;
+      background: white;
+      border-radius: 24px 0 0 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 30px;
+    }
+
+    .logo {
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 18px;
+      padding-bottom: 8px;
+      padding-left: 4px;
+    }
+
+    .logo img {
+      height: 30px;
+      width: 59px;
+    }
+
+    .nav-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: white;
+      padding: 10px;
+      border-radius: 32px;
+      box-shadow: 0px 4px 46px 0px rgba(29, 33, 50, 0.04);
+    }
+
+    .nav-item {
+      width: 60px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-item.active {
+      background: #EDF6FF;
+      border: 1px solid rgba(0, 100, 217, 0.2);
+    }
+
+    .nav-item:not(.active):hover {
+      background: #f5f5f5;
+    }
+
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .nav-item.active svg {
+      stroke: #0064D9;
+    }
+
+    .footer-section {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: white;
+      padding: 10px;
+      border-radius: 32px;
+      box-shadow: 0px 4px 46px 0px rgba(29, 33, 50, 0.04);
+    }
+
+    .footer-item {
+      width: 60px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .footer-item:hover {
+      background: #f5f5f5;
+    }
+
+    .user-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+    }
+
+    /* Main Content */
+    .content-wrapper {
+      flex: 1;
+      display: flex;
+      gap: 20px;
+      padding: 20px 20px 20px 0;
+    }
+
+    /* Left Pane - Job List */
+    .left-pane {
+      width: 587px;
+      background: white;
+      border-radius: 0;
+      box-shadow: 0px 4px 46px 0px rgba(29, 33, 50, 0.04);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .left-pane-header {
+      padding: 24px 20px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .left-pane-title {
+      font-family: '72', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: #131E29;
+    }
+
+    .left-pane-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 48px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: #f5f5f5;
+    }
+
+    .new-btn {
+      background: #5D36FF;
+      border: 1px solid #5D36FF;
+      color: white;
+      padding: 10px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: '72', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* Tab Bar */
+    .tab-bar {
+      display: flex;
+      gap: 12px;
+      padding: 0 20px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      position: relative;
+    }
+
+    .tab {
+      padding: 14px 3px;
+      font-family: '72', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #131E29;
+      cursor: pointer;
+      position: relative;
+      opacity: 0.3;
+      border: none;
+      background: transparent;
+    }
+
+    .tab.active {
+      opacity: 1;
+      color: #0064D9;
+    }
+
+    .tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #0064D9;
+      border-radius: 2px 2px 0 0;
+    }
+
+    .draft-btn {
+      margin-left: auto;
+      padding: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 8px;
+      font-family: '72', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #131E29;
+      cursor: pointer;
+    }
+
+    .draft-btn:hover {
+      background: #f5f5f5;
+    }
+
+    /* Job List */
+    .job-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .job-card {
+      background: rgba(255, 255, 255, 0.4);
+      border: 1px solid #BCDDFC;
+      border-radius: 24px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .job-card:hover {
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .job-card.selected {
+      background: white;
+      border-color: #6DB8FF;
+    }
+
+    .job-card-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .job-card-title {
+      flex: 1;
+      font-family: '72', sans-serif;
+      font-weight: 600;
+      font-size: 16px;
+      color: black;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .job-status-tag {
+      background: #E8F5FA;
+      color: #0064D9;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-family: '72', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .status-icon {
+      width: 12px;
+      height: 12px;
+    }
+
+    .job-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .job-card-meta {
+      font-family: '72', sans-serif;
+      font-size: 14px;
+      color: #556B82;
+    }
+
+    .job-card-meta strong {
+      font-weight: 700;
+    }
+
+    /* Right Pane - Job Details */
+    .right-pane {
+      flex: 1;
+      background: white;
+      border-radius: 32px 32px 0 0;
+      box-shadow: 0px 4px 46px 0px rgba(29, 33, 50, 0.04);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .right-pane-header {
+      padding: 24px 20px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .breadcrumb {
+      font-family: '72', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      color: #0064D9;
+      margin-bottom: 8px;
+    }
+
+    .job-title {
+      font-family: '72', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: #131E29;
+      margin-bottom: 8px;
+    }
+
+    .job-subtitle {
+      font-family: '72', sans-serif;
+      font-size: 14px;
+      color: #556B82;
+      margin-bottom: 8px;
+    }
+
+    /* Detail Tabs */
+    .detail-tabs {
+      display: flex;
+      gap: 32px;
+      padding: 0 20px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .detail-tab {
+      padding: 14px 3px;
+      font-family: '72', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #131E29;
+      cursor: pointer;
+      position: relative;
+      border: none;
+      background: transparent;
+    }
+
+    .detail-tab.active {
+      color: #0064D9;
+    }
+
+    .detail-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: #0064D9;
+      border-radius: 2px 2px 0 0;
+    }
+
+    /* Content Area */
+    .detail-content {
+      flex: 1;
+      overflow-y: auto;
+      background: #FBFBFB;
+      padding: 16px 20px 48px;
+    }
+
+    .empty-state {
+      background: white;
+      border: 1px solid #D9D9D9;
+      border-radius: 16px;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 416px;
+      text-align: center;
+    }
+
+    .empty-state-illustration {
+      width: 320px;
+      height: 240px;
+      margin-bottom: 16px;
+    }
+
+    .empty-state-title {
+      font-family: '72', sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      color: #1D2D3E;
+      line-height: 1.3;
+    }
+
+    .info-cards {
+      display: flex;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .info-card {
+      flex: 1;
+      background: white;
+      border: 1px solid #D8D8D8;
+      border-radius: 24px;
+      padding: 24px;
+    }
+
+    .info-card-header {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .info-card-icon {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 24px;
+    }
+
+    .info-card-title {
+      font-family: '72', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: black;
+      flex: 1;
+      padding: 12px 0 8px 0;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .info-list-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 2px 0;
+    }
+
+    .info-list-bullet {
+      width: 4px;
+      height: 4px;
+      background: #A1A1A1;
+      border-radius: 4px;
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .info-list-check {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .info-list-text {
+      flex: 1;
+      font-family: '72', sans-serif;
+      font-size: 14px;
+      color: #131E29;
+      line-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="main-container">
+    <!-- Left Sidebar -->
+    <div class="left-sidebar">
+      <div>
+        <div class="logo">
+          <img src="engagement-layer-assets/sap-logo.png" alt="SAP">
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-item">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 7L3 17C3 17.5523 3.44772 18 4 18L7 18C7.55228 18 8 17.5523 8 17L8 13C8 12.4477 8.44772 12 9 12L11 12C11.5523 12 12 12.4477 12 13L12 17C12 17.5523 12.4477 18 13 18L16 18C16.5523 18 17 17.5523 17 17L17 7" stroke-linecap="round"/>
+            <path d="M1 9L10 2L19 9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="nav-item">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="10" cy="10" r="7" stroke-linecap="round"/>
+            <circle cx="10" cy="10" r="3" stroke-linecap="round"/>
+            <path d="M10 3L10 7M10 13L10 17M17 10L13 10M7 10L3 10" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="nav-item">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M3 6C3 4.89543 3.89543 4 5 4H15C16.1046 4 17 4.89543 17 6V7H3V6Z"/>
+            <path d="M3 9H17V14C17 15.1046 16.1046 16 15 16H5C3.89543 16 3 15.1046 3 14V9Z"/>
+            <path d="M3 11H17"/>
+          </svg>
+        </div>
+
+        <div class="nav-item active">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="6" cy="6" r="2.5"/>
+            <circle cx="14" cy="6" r="2.5"/>
+            <circle cx="10" cy="14" r="2.5"/>
+            <path d="M7.5 7.5L8.5 12.5M12.5 7.5L11.5 12.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <div class="footer-item">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M15 17V16C15 13.7909 13.2091 12 11 12H6C3.79086 12 2 13.7909 2 16V17" stroke-linecap="round"/>
+            <circle cx="8.5" cy="6.5" r="3.5" stroke-linecap="round"/>
+            <path d="M16 7L18 9L16 11" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="footer-item">
+          <img src="engagement-layer-assets/maria.png" alt="User" class="user-avatar">
+        </div>
+
+        <button class="footer-item">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="10" cy="5" r="1" fill="currentColor"/>
+            <circle cx="10" cy="10" r="1" fill="currentColor"/>
+            <circle cx="10" cy="15" r="1" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Content Wrapper -->
+    <div class="content-wrapper">
+      <!-- Left Pane - Job List -->
+      <div class="left-pane">
+        <div class="left-pane-header">
+          <div style="flex: 1;">
+            <p class="left-pane-title">Jobs</p>
+          </div>
+          <div class="left-pane-actions">
+            <button class="icon-btn">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="7" cy="7" r="5" stroke-linecap="round"/>
+                <path d="M11 11L14 14" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <button class="icon-btn">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M3 6L8 3L13 6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3 10L8 7L13 10" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3 14L8 11L13 14" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button class="new-btn">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M8 3V13M3 8H13" stroke-linecap="round"/>
+              </svg>
+              New
+            </button>
+          </div>
+        </div>
+
+        <div class="tab-bar">
+          <button class="tab">Needs Attention</button>
+          <button class="tab active">Active</button>
+          <button class="tab">Completed</button>
+          <button class="draft-btn">Draft</button>
+        </div>
+
+        <div class="job-list">
+          <div class="job-card">
+            <div class="job-card-header">
+              <div class="job-card-title">Monitor Failed or Blocked Payments</div>
+              <div class="job-status-tag">
+                <svg class="status-icon" viewBox="0 0 12 12" fill="none">
+                  <circle cx="6" cy="6" r="5" stroke="#0064D9" stroke-width="1.5"/>
+                  <circle cx="6" cy="6" r="2" fill="#0064D9"/>
+                </svg>
+                Monitoring
+              </div>
+            </div>
+            <div class="job-card-footer">
+              <div class="job-card-meta">
+                <strong>Last Update:</strong> 0 new blocked payments detected
+              </div>
+            </div>
+          </div>
+
+          <div class="job-card">
+            <div class="job-card-header">
+              <div class="job-card-title">Cash Flow Forecast Drift Monitoring</div>
+              <div class="job-status-tag" style="background: #FFF8E1; color: #D97D00;">
+                <svg class="status-icon" viewBox="0 0 12 12" fill="none">
+                  <circle cx="6" cy="6" r="5" stroke="#D97D00" stroke-width="1.5"/>
+                  <path d="M6 3V7M6 9V9.5" stroke="#D97D00" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                Analyzing
+              </div>
+            </div>
+            <div class="job-card-footer">
+              <div class="job-card-meta">
+                <strong>Last Update:</strong> Forecast variance stable (±1.8%)
+              </div>
+            </div>
+          </div>
+
+          <div class="job-card">
+            <div class="job-card-header">
+              <div class="job-card-title">Month-End Close Readiness Guard</div>
+              <div class="job-status-tag" style="background: #E8F8E8; color: #107E3E;">
+                <svg class="status-icon" viewBox="0 0 12 12" fill="none">
+                  <circle cx="6" cy="6" r="5" stroke="#107E3E" stroke-width="1.5"/>
+                  <path d="M4 6L5.5 7.5L8.5 4.5" stroke="#107E3E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Verifying Compliance
+              </div>
+            </div>
+            <div class="job-card-footer">
+              <div class="job-card-meta">
+                <strong>Last Update:</strong> Accrual completeness check passed
+              </div>
+            </div>
+          </div>
+
+          <div class="job-card selected">
+            <div class="job-card-header">
+              <div class="job-card-title">Weekly Margin Deviation Review – Europe</div>
+              <div class="job-status-tag">
+                <svg class="status-icon" viewBox="0 0 12 12" fill="none">
+                  <circle cx="6" cy="6" r="5" stroke="#0064D9" stroke-width="1.5"/>
+                  <path d="M6 3V6L8 8" stroke="#0064D9" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                Waiting for Schedule
+              </div>
+            </div>
+            <div class="job-card-footer">
+              <div class="job-card-meta">
+                <strong>Last Update:</strong> Invoice 4711 released
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Pane - Job Details -->
+      <div class="right-pane">
+        <div class="right-pane-header">
+          <div class="breadcrumb">Jobs</div>
+          <h1 class="job-title">Weekly Margin Deviation Review – Europe</h1>
+          <p class="job-subtitle">Finance Operations · One-Off Analytical</p>
+          <div style="margin-top: 8px;">
+            <span class="job-status-tag">
+              <svg class="status-icon" viewBox="0 0 12 12" fill="none">
+                <circle cx="6" cy="6" r="5" stroke="#0064D9" stroke-width="1.5"/>
+                <path d="M6 3V6L8 8" stroke="#0064D9" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              Waiting for Schedule
+            </span>
+          </div>
+        </div>
+
+        <div class="detail-tabs">
+          <button class="detail-tab active">Live Status</button>
+          <button class="detail-tab">Run History</button>
+          <button class="detail-tab">Job Definition</button>
+        </div>
+
+        <div class="detail-content">
+          <div class="empty-state">
+            <img src="https://www.figma.com/api/mcp/asset/6656c36e-b4e2-4819-9951-313a5f7adf90" alt="Waiting" class="empty-state-illustration">
+            <h2 class="empty-state-title">Waiting to execute first Run<br>on Feb 17 at 8 am</h2>
+          </div>
+
+          <div class="info-cards">
+            <div class="info-card">
+              <div class="info-card-header">
+                <div class="info-card-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="12" r="9"/>
+                    <circle cx="12" cy="12" r="4"/>
+                    <path d="M12 3v4m0 10v4m9-9h-4m-10 0H3"/>
+                  </svg>
+                </div>
+                <h3 class="info-card-title">Monitoring Scope</h3>
+              </div>
+              <div class="info-list">
+                <div class="info-list-item">
+                  <div class="info-list-bullet"></div>
+                  <p class="info-list-text">Revenue and cost postings across European business units</p>
+                </div>
+                <div class="info-list-item">
+                  <div class="info-list-bullet"></div>
+                  <p class="info-list-text">Gross margin variance vs. expected baseline</p>
+                </div>
+                <div class="info-list-item">
+                  <div class="info-list-bullet"></div>
+                  <p class="info-list-text">Deviations exceeding 5% tolerance threshold</p>
+                </div>
+                <div class="info-list-item">
+                  <div class="info-list-bullet"></div>
+                  <p class="info-list-text">Price, discount, logistics, and cost allocation drivers</p>
+                </div>
+                <div class="info-list-item">
+                  <div class="info-list-bullet"></div>
+                  <p class="info-list-text">Cross-entity comparison for anomaly detection</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <div class="info-card-header">
+                <div class="info-card-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5D36FF" stroke-width="1.5">
+                    <path d="M12 2L15 8L22 9L17 14L18 21L12 18L6 21L7 14L2 9L9 8L12 2Z" fill="#5D36FF" opacity="0.1"/>
+                  </svg>
+                </div>
+                <h3 class="info-card-title">Automatic Actions Allowed</h3>
+              </div>
+              <div class="info-list">
+                <div class="info-list-item">
+                  <svg class="info-list-check" viewBox="0 0 16 16" fill="none">
+                    <circle cx="8" cy="8" r="7" stroke="#107E3E" stroke-width="1.5"/>
+                    <path d="M5 8L7 10L11 6" stroke="#107E3E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <p class="info-list-text">Validate margin variance signals against financial controls</p>
+                </div>
+                <div class="info-list-item">
+                  <svg class="info-list-check" viewBox="0 0 16 16" fill="none">
+                    <circle cx="8" cy="8" r="7" stroke="#107E3E" stroke-width="1.5"/>
+                    <path d="M5 8L7 10L11 6" stroke="#107E3E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <p class="info-list-text">Identify likely root drivers (pricing, discounting, logistics, FX)</p>
+                </div>
+                <div class="info-list-item">
+                  <svg class="info-list-check" viewBox="0 0 16 16" fill="none">
+                    <circle cx="8" cy="8" r="7" stroke="#107E3E" stroke-width="1.5"/>
+                    <path d="M5 8L7 10L11 6" stroke="#107E3E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <p class="info-list-text">Generate variance explanation summaries</p>
+                </div>
+                <div class="info-list-item">
+                  <svg class="info-list-check" viewBox="0 0 16 16" fill="none">
+                    <circle cx="8" cy="8" r="7" stroke="#107E3E" stroke-width="1.5"/>
+                    <path d="M5 8L7 10L11 6" stroke="#107E3E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <p class="info-list-text">Prepare journal adjustment proposals within approval limits</p>
+                </div>
+                <div class="info-list-item">
+                  <svg class="info-list-check" viewBox="0 0 16 16" fill="none">
+                    <circle cx="8" cy="8" r="7" stroke="#107E3E" stroke-width="1.5"/>
+                    <path d="M5 8L7 10L11 6" stroke="#107E3E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <p class="info-list-text">Notify responsible finance owners when deviations exceed policy thresholds</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
