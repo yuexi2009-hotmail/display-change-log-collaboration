@@ -1,0 +1,13 @@
+Month,Sales_Units,Forecast_Units,Demand_Trend,Capacity_Utilization
+Jan 2026,145,150,Stable,23%
+Feb 2026,158,165,Increasing,26%
+Mar 2026,172,180,Increasing,28%
+Apr 2026,165,170,Stable,27%
+May 2026,180,190,Increasing,30%
+Jun 2026,195,205,Increasing,32%
+Jul 2026,210,220,Strong Growth,35%
+Aug 2026,225,235,Strong Growth,37%
+Sep 2026,218,225,Stable,36%
+Oct 2026,232,245,Increasing,38%
+Nov 2026,245,260,Strong Growth,41%
+Dec 2026,260,275,Strong Growth,43%
