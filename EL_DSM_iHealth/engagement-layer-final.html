@@ -4888,6 +4888,9 @@
     }
 
     function switchToSpaceView() {
+      // Track conversation state for Space View
+      let spaceConversationState = 'initial'; // States: 'initial', 'awaiting_analysis', 'awaiting_bin_selection'
+
       // Hide welcome page and chat view
       welcomeView.style.display = 'none';
       chatView.style.display = 'none';
@@ -5182,6 +5185,9 @@
                 spaceChatMessages.insertAdjacentHTML('beforeend', aiResponse);
                 spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
               }
+
+              // Initialize state for analysis flow
+              window.spaceConversationState = 'awaiting_analysis';
             }, 800);
           }, 1500); // 1.5 seconds for upload
         }
@@ -5213,6 +5219,270 @@
             // Clear input
             spaceInput.value = '';
             spaceInput.style.height = 'auto';
+
+            // NEW: Handle user responding "Yes" to start analysis
+            if (text.toLowerCase() === 'yes' && window.spaceConversationState === 'awaiting_analysis') {
+              window.spaceConversationState = 'analyzing';
+
+              // Show analysis loading
+              setTimeout(() => {
+                const loadingMsg = `
+                  <div class="message-group" id="analysisLoading">
+                    <div class="loading-indicator">
+                      <div class="loading-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                      </div>
+                      <span class="loading-text">Analyzing product data and capacity requirements...</span>
+                    </div>
+                  </div>
+                `;
+                spaceChatMessages.insertAdjacentHTML('beforeend', loadingMsg);
+                spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
+              }, 300);
+
+              // Add Analysis Result card after 2 seconds
+              setTimeout(() => {
+                const spaceCardsRow = document.querySelector('.space-cards-row');
+                if (spaceCardsRow) {
+                  const analysisCard = `
+                    <div class="data-card" style="animation: fadeIn 0.5s ease-out;">
+                      <div class="data-card-header">
+                        <div class="data-card-avatar" style="background: #efe9ff;">
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke="#5d36ff" stroke-width="2" fill="none"/>
+                            <line x1="16" y1="2" x2="16" y2="6" stroke="#5d36ff" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="8" y1="2" x2="8" y2="6" stroke="#5d36ff" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="3" y1="10" x2="21" y2="10" stroke="#5d36ff" stroke-width="2" stroke-linecap="round"/>
+                          </svg>
+                        </div>
+                        <div class="data-card-title-area">
+                          <div class="data-card-title">Analysis Result</div>
+                        </div>
+                      </div>
+                      <div class="data-card-content" style="padding: 16px; display: flex; flex-direction: column; gap: 16px;">
+                        <!-- Metrics Section -->
+                        <div style="display: flex; flex-direction: column; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e8ecf1;">
+                          <div style="font-size: 12px; font-weight: 700; color: #1d2d3e; line-height: 18px;">Metrics</div>
+                          <div style="display: flex; flex-direction: column; gap: 12px;">
+                            <div>
+                              <div style="font-size: 14px; color: #556b82; line-height: 20px;">Forecast</div>
+                              <div style="font-size: 14px; color: #1d2d3e; line-height: 20px; font-weight: 400;">1,200 EA</div>
+                            </div>
+                            <div>
+                              <div style="font-size: 14px; color: #556b82; line-height: 20px;">Current Capacity</div>
+                              <div style="font-size: 14px; color: #1d2d3e; line-height: 20px; font-weight: 400;">Only 70 PC across 3 bins</div>
+                            </div>
+                            <div>
+                              <div style="font-size: 14px; color: #556b82; line-height: 20px;">Current Reserved</div>
+                              <div style="font-size: 14px; color: #1d2d3e; line-height: 20px; font-weight: 400;">1,347 PC on 100 open ODOs</div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Issues Section -->
+                        <div style="display: flex; flex-direction: column; gap: 8px; padding: 8px 0;">
+                          <div style="font-size: 12px; font-weight: 700; color: #1d2d3e; line-height: 18px;">Issues</div>
+                          <div style="font-size: 12px; color: #e76500; line-height: 18px;">
+                            <span style="font-weight: 700;">Demand gap identified:</span> <span style="font-weight: 400;">~1,130 EA shortfall ( assuming PC = EA)</span>
+                          </div>
+                        </div>
+
+                        <!-- Resolution Proposal Section -->
+                        <div style="display: flex; flex-direction: column; gap: 12px;">
+                          <div style="background: rgba(116,88,255,0.06); padding: 8px 16px; border-radius: 16px; display: flex; flex-direction: column; gap: 8px;">
+                            <div style="font-size: 14px; font-weight: 600; color: #5d36ff;">Resolution Proposal</div>
+                            <div style="font-size: 12px; color: #223548;">
+                              <div style="font-weight: 700; line-height: 18px; margin-bottom: 4px;">Add 15-17 additional bins</div>
+                              <ul style="margin: 0; padding-left: 20px; list-style-type: disc;">
+                                <li style="line-height: 18px; font-weight: 400;">Current bins have no stock and no activity</li>
+                                <li style="line-height: 18px; font-weight: 400;">High demand with significant reservations indicates active product</li>
+                              </ul>
+                            </div>
+                          </div>
+                          <div style="display: flex; justify-content: flex-end; gap: 11px;">
+                            <button style="background: #5d36ff; border: 1px solid #5d36ff; border-radius: 8px; padding: 5px 8px; min-height: 26px; color: white; font-size: 14px; font-weight: 700; cursor: pointer; font-family: '72', sans-serif;">Find bins</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                  spaceCardsRow.insertAdjacentHTML('beforeend', analysisCard);
+                }
+
+                // Remove loading
+                const loading = document.getElementById('analysisLoading');
+                if (loading) loading.remove();
+
+                // Show AI message
+                const aiMessage = `
+                  <div class="message-group">
+                    <div class="ai-message">
+                      <div class="ai-message-content">I have completed the analysis and recommend adding two additional bins based on the sales forecast data provided. Would you like to proceed with identifying available bins?</div>
+                      <div class="ai-message-actions">
+                        <button class="ai-action-btn" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                        <button class="ai-action-btn" title="Like"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+                        <button class="ai-action-btn" title="Dislike"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+                        <button class="ai-action-btn" title="Regenerate"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg></button>
+                        <button class="ai-action-btn" title="Read aloud"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+                        <button class="ai-action-btn" title="Share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></button>
+                        <button class="ai-action-btn" title="More"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+                      </div>
+                    </div>
+                  </div>
+                `;
+                spaceChatMessages.insertAdjacentHTML('beforeend', aiMessage);
+                spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
+
+                // Update state for next Yes
+                window.spaceConversationState = 'awaiting_bin_selection';
+              }, 2000);
+
+              return; // Exit early
+            }
+
+            // NEW: Handle user responding "Yes" to find bins
+            if (text.toLowerCase() === 'yes' && window.spaceConversationState === 'awaiting_bin_selection') {
+              window.spaceConversationState = 'finding_bins';
+
+              // Show recommendation loading
+              setTimeout(() => {
+                const loadingMsg = `
+                  <div class="message-group" id="recommendationLoading">
+                    <div class="loading-indicator">
+                      <div class="loading-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                      </div>
+                      <span class="loading-text">Searching for available bins...</span>
+                    </div>
+                  </div>
+                `;
+                spaceChatMessages.insertAdjacentHTML('beforeend', loadingMsg);
+                spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
+              }, 300);
+
+              // Add Recommendation card after 2 seconds
+              setTimeout(() => {
+                const spaceCardsRow = document.querySelector('.space-cards-row');
+                if (spaceCardsRow) {
+                  const recommendationCard = `
+                    <div class="data-card" id="recommendationCard" style="animation: fadeIn 0.5s ease-out;">
+                      <div class="data-card-header">
+                        <div class="data-card-avatar" style="background: #e2d8ff; border: 1px solid #e2d8ff;">
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="2" width="20" height="20" rx="2" stroke="#5d36ff" stroke-width="2" fill="none"/>
+                            <path d="M8 6h8M8 10h8M8 14h4" stroke="#5d36ff" stroke-width="1.5" stroke-linecap="round"/>
+                          </svg>
+                        </div>
+                        <div class="data-card-title-area">
+                          <div class="data-card-title">New Fixed Bin Assignment Recommendation</div>
+                          <div class="data-card-subtitle">Product TG 21</div>
+                        </div>
+                        <button style="background: #5d36ff; border: 1px solid #5d36ff; border-radius: 8px; padding: 5px 8px; min-height: 26px; color: white; font-size: 14px; font-weight: 700; cursor: pointer; font-family: '72', sans-serif; margin-left: auto;">Add bins</button>
+                      </div>
+                      <div class="data-card-content" style="padding: 0; overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse; font-family: '72', sans-serif;">
+                          <thead>
+                            <tr style="border-bottom: 1px solid #e5e5e5; background: white;">
+                              <th style="padding: 11px 8px; text-align: left; font-size: 12px; font-weight: 700; color: #556b82; white-space: nowrap;">Option</th>
+                              <th style="padding: 11px 8px; text-align: left; font-size: 12px; font-weight: 700; color: #556b82; white-space: nowrap;">Storage bin</th>
+                              <th style="padding: 11px 8px; text-align: left; font-size: 12px; font-weight: 700; color: #556b82; white-space: nowrap;">Storage type</th>
+                              <th style="padding: 11px 8px; text-align: left; font-size: 12px; font-weight: 700; color: #556b82; white-space: nowrap;">Section</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr style="border-bottom: 1px solid #e5e5e5;">
+                              <td style="padding: 12px 8px; vertical-align: middle;">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                  <input type="checkbox" style="width: 16px; height: 16px; cursor: pointer; margin: 0;">
+                                  <span style="font-size: 14px; color: #131e29;">1</span>
+                                </div>
+                              </td>
+                              <td style="padding: 12px 8px; font-size: 14px; color: #131e29; white-space: nowrap;">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                  SF01-01-03
+                                  <span style="background: #e2d8ff; color: #5d36ff; padding: 0px 7px; border-radius: 12px; font-size: 12px; font-weight: 700; line-height: 16px; display: inline-flex; align-items: center;">
+                                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="margin-right: 2px;">
+                                      <path d="M10 3L4.5 8.5L2 6" stroke="#5d36ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    Recommended
+                                  </span>
+                                </div>
+                              </td>
+                              <td style="padding: 12px 8px; font-size: 14px; color: #131e29; white-space: nowrap;">0011</td>
+                              <td style="padding: 12px 8px; font-size: 14px; color: #131e29; white-space: nowrap;">002</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #e5e5e5;">
+                              <td style="padding: 12px 8px; vertical-align: middle;">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                  <input type="checkbox" style="width: 16px; height: 16px; cursor: pointer; margin: 0;">
+                                  <span style="font-size: 14px; color: #131e29;">2</span>
+                                </div>
+                              </td>
+                              <td style="padding: 12px 8px; font-size: 14px; color: #131e29; white-space: nowrap;">SF01-01-12</td>
+                              <td style="padding: 12px 8px; font-size: 14px; color: #131e29; white-space: nowrap;">0012</td>
+                              <td style="padding: 12px 8px; font-size: 14px; color: #131e29; white-space: nowrap;">001</td>
+                            </tr>
+                            <tr>
+                              <td style="padding: 12px 8px; vertical-align: middle;">
+                                <div style="display: flex; align-items: center; gap: 8px;">
+                                  <input type="checkbox" style="width: 16px; height: 16px; cursor: pointer; margin: 0;">
+                                  <span style="font-size: 14px; color: #131e29;">3</span>
+                                </div>
+                              </td>
+                              <td style="padding: 12px 8px; font-size: 14px; color: #131e29; white-space: nowrap;">SF01-01-34</td>
+                              <td style="padding: 12px 8px; font-size: 14px; color: #131e29; white-space: nowrap;">0012</td>
+                              <td style="padding: 12px 8px; font-size: 14px; color: #131e29; white-space: nowrap;">001</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  `;
+                  spaceCardsRow.insertAdjacentHTML('beforeend', recommendationCard);
+
+                  // Scroll to the new card
+                  setTimeout(() => {
+                    const newCard = document.getElementById('recommendationCard');
+                    if (newCard) {
+                      newCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+                  }, 100);
+                }
+
+                // Remove loading
+                const loading = document.getElementById('recommendationLoading');
+                if (loading) loading.remove();
+
+                // Show AI message
+                const aiMessage = `
+                  <div class="message-group">
+                    <div class="ai-message">
+                      <div class="ai-message-content">Please select two bin to continue</div>
+                      <div class="ai-message-actions">
+                        <button class="ai-action-btn" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                        <button class="ai-action-btn" title="Like"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+                        <button class="ai-action-btn" title="Dislike"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+                        <button class="ai-action-btn" title="Regenerate"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/></svg></button>
+                        <button class="ai-action-btn" title="Read aloud"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+                        <button class="ai-action-btn" title="Share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></button>
+                        <button class="ai-action-btn" title="More"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+                      </div>
+                    </div>
+                  </div>
+                `;
+                spaceChatMessages.insertAdjacentHTML('beforeend', aiMessage);
+                spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
+
+                // Update state
+                window.spaceConversationState = 'bins_displayed';
+              }, 2000);
+
+              return; // Exit early
+            }
 
             // Check if user is asking for sales data / trend (Space-specific functionality)
             if (text.toLowerCase().includes('sales data') || (text.toLowerCase().includes('sales') && text.toLowerCase().includes('trend'))) {
