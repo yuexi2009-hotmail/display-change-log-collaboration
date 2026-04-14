@@ -5427,33 +5427,72 @@
                 spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
               }, 300);
 
-              // Add Recommendation card after 2 seconds
+              // Show skeleton loading card first
               setTimeout(() => {
                 const spaceCardsRow = document.querySelector('.space-cards-row');
                 if (spaceCardsRow) {
+                  const skeletonCard = `
+                    <div class="skeleton-card" id="recommendationSkeletonCard">
+                      <div class="skeleton-card-header">
+                        <div class="skeleton-avatar"></div>
+                        <div class="skeleton-header-text">
+                          <div class="skeleton-line medium"></div>
+                        </div>
+                      </div>
+                      <div class="skeleton-card-body">
+                        <div class="skeleton-data-field">
+                          <div class="skeleton-line short"></div>
+                          <div class="skeleton-line value"></div>
+                        </div>
+                        <div class="skeleton-data-field">
+                          <div class="skeleton-line short"></div>
+                          <div class="skeleton-line value"></div>
+                        </div>
+                        <div class="skeleton-data-field">
+                          <div class="skeleton-line short"></div>
+                          <div class="skeleton-line value"></div>
+                        </div>
+                        <div class="skeleton-data-field">
+                          <div class="skeleton-line medium"></div>
+                          <div class="skeleton-line long"></div>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                  spaceCardsRow.insertAdjacentHTML('beforeend', skeletonCard);
+                }
+              }, 300);
+
+              // Add actual Recommendation card after skeleton
+              setTimeout(() => {
+                // Remove skeleton
+                const skeleton = document.getElementById('recommendationSkeletonCard');
+                if (skeleton) skeleton.remove();
+
+                const spaceCardsRow = document.querySelector('.space-cards-row');
+                if (spaceCardsRow) {
                   const recommendationCard = `
-                    <div class="data-card" id="recommendationCard" style="animation: fadeIn 0.5s ease-out;">
+                    <div class="data-card" id="recommendationCard" style="animation: fadeIn 0.5s ease-out; display: flex; flex-direction: column;">
                       <div class="data-card-header">
-                        <div class="data-card-avatar" style="background: #e2d8ff; border: 1px solid #e2d8ff;">
+                        <div class="data-card-avatar" style="background: #C2FCEE; border: 1px solid #C2FCEE;">
                           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="2" y="2" width="20" height="20" rx="2" stroke="#5d36ff" stroke-width="2" fill="none"/>
-                            <path d="M8 6h8M8 10h8M8 14h4" stroke="#5d36ff" stroke-width="1.5" stroke-linecap="round"/>
+                            <rect x="2" y="2" width="20" height="20" rx="2" stroke="#046C7A" stroke-width="2" fill="none"/>
+                            <path d="M8 6h8M8 10h8M8 14h4" stroke="#046C7A" stroke-width="1.5" stroke-linecap="round"/>
                           </svg>
                         </div>
                         <div class="data-card-title-area">
-                          <div class="data-card-title">New Fixed Bin Assignment Recommendation</div>
-                          <div class="data-card-subtitle">Product TG 21</div>
+                          <div class="data-card-title">Suggested New Fixed Bins</div>
                         </div>
-                        <button style="background: #5d36ff; border: 1px solid #5d36ff; border-radius: 8px; padding: 5px 8px; min-height: 26px; color: white; font-size: 14px; font-weight: 700; cursor: pointer; font-family: '72', sans-serif; margin-left: auto;">Add bins</button>
                       </div>
-                      <div class="data-card-content" style="padding: 0; overflow-x: auto;">
-                        <table style="width: 100%; border-collapse: collapse; font-family: '72', sans-serif;">
+                      <div class="data-card-content" style="padding: 0; overflow-x: auto; flex: 1; display: flex; flex-direction: column;">
+                        <div style="padding: 0 16px 0 16px; flex: 1;">
+                          <table style="width: auto; border-collapse: collapse; font-family: '72', sans-serif;">
                           <thead>
                             <tr style="border-bottom: 1px solid #e5e5e5; background: white;">
-                              <th style="padding: 11px 8px; text-align: left; font-size: 12px; font-weight: 700; color: #556b82; white-space: nowrap;">Option</th>
-                              <th style="padding: 11px 8px; text-align: left; font-size: 12px; font-weight: 700; color: #556b82; white-space: nowrap;">Storage bin</th>
-                              <th style="padding: 11px 8px; text-align: left; font-size: 12px; font-weight: 700; color: #556b82; white-space: nowrap;">Storage type</th>
-                              <th style="padding: 11px 8px; text-align: left; font-size: 12px; font-weight: 700; color: #556b82; white-space: nowrap;">Section</th>
+                              <th style="padding: 11px 8px 11px 8px; text-align: left; font-size: 12px; font-weight: 700; color: #556b82; white-space: nowrap; width: 1%;">Option</th>
+                              <th style="padding: 11px 8px; text-align: left; font-size: 12px; font-weight: 700; color: #556b82; white-space: nowrap; width: 1%;">Storage bin</th>
+                              <th style="padding: 11px 8px; text-align: left; font-size: 12px; font-weight: 700; color: #556b82; white-space: nowrap; width: 1%;">Storage type</th>
+                              <th style="padding: 11px 8px 11px 16px; text-align: left; font-size: 12px; font-weight: 700; color: #556b82; white-space: nowrap; width: 1%;">Section</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -5464,19 +5503,19 @@
                                   <span style="font-size: 14px; color: #131e29;">1</span>
                                 </div>
                               </td>
-                              <td style="padding: 12px 8px; font-size: 14px; color: #131e29; white-space: nowrap;">
-                                <div style="display: flex; align-items: center; gap: 8px;">
-                                  SF01-01-03
-                                  <span style="background: #e2d8ff; color: #5d36ff; padding: 0px 7px; border-radius: 12px; font-size: 12px; font-weight: 700; line-height: 16px; display: inline-flex; align-items: center;">
-                                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style="margin-right: 2px;">
-                                      <path d="M10 3L4.5 8.5L2 6" stroke="#5d36ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                              <td style="padding: 12px 8px; font-size: 14px; color: #131e29;">
+                                <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
+                                  <span>SF01-01-03</span>
+                                  <span style="background: #E8F3FF; color: #0064D9; padding: 0px 7px; border-radius: 8px; font-size: 12px; font-weight: 700; line-height: 16px; display: inline-flex; align-items: center; border: 1px solid #B5D7FF;">
+                                    <svg width="12" height="12" viewBox="0 0 16 16" fill="none" style="margin-right: 4px;">
+                                      <path d="M3.33301 8.66667L6.66634 12L13.333 4" stroke="#0064D9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                     </svg>
                                     Recommended
                                   </span>
                                 </div>
                               </td>
                               <td style="padding: 12px 8px; font-size: 14px; color: #131e29; white-space: nowrap;">0011</td>
-                              <td style="padding: 12px 8px; font-size: 14px; color: #131e29; white-space: nowrap;">002</td>
+                              <td style="padding: 12px 8px 12px 16px; font-size: 14px; color: #131e29; white-space: nowrap;">002</td>
                             </tr>
                             <tr style="border-bottom: 1px solid #e5e5e5;">
                               <td style="padding: 12px 8px; vertical-align: middle;">
@@ -5487,7 +5526,7 @@
                               </td>
                               <td style="padding: 12px 8px; font-size: 14px; color: #131e29; white-space: nowrap;">SF01-01-12</td>
                               <td style="padding: 12px 8px; font-size: 14px; color: #131e29; white-space: nowrap;">0012</td>
-                              <td style="padding: 12px 8px; font-size: 14px; color: #131e29; white-space: nowrap;">001</td>
+                              <td style="padding: 12px 8px 12px 16px; font-size: 14px; color: #131e29; white-space: nowrap;">001</td>
                             </tr>
                             <tr>
                               <td style="padding: 12px 8px; vertical-align: middle;">
@@ -5498,10 +5537,15 @@
                               </td>
                               <td style="padding: 12px 8px; font-size: 14px; color: #131e29; white-space: nowrap;">SF01-01-34</td>
                               <td style="padding: 12px 8px; font-size: 14px; color: #131e29; white-space: nowrap;">0012</td>
-                              <td style="padding: 12px 8px; font-size: 14px; color: #131e29; white-space: nowrap;">001</td>
+                              <td style="padding: 12px 8px 12px 16px; font-size: 14px; color: #131e29; white-space: nowrap;">001</td>
                             </tr>
                           </tbody>
                         </table>
+                        </div>
+                        <div style="padding: 16px 16px 16px 16px; display: flex; justify-content: flex-end; gap: 8px; margin-top: auto;">
+                          <button style="background: white; border: 1px solid #5d36ff; border-radius: 8px; padding: 5px 8px; min-height: 26px; color: #5d36ff; font-size: 14px; font-weight: 700; cursor: pointer; font-family: '72', sans-serif;">Cancel</button>
+                          <button style="background: #5d36ff; border: 1px solid #5d36ff; border-radius: 8px; padding: 5px 8px; min-height: 26px; color: white; font-size: 14px; font-weight: 700; cursor: pointer; font-family: '72', sans-serif;">Confirm</button>
+                        </div>
                       </div>
                     </div>
                   `;
@@ -5524,7 +5568,7 @@
                 const aiMessage = `
                   <div class="message-group">
                     <div class="ai-message">
-                      <div class="ai-message-content">Please select two bin to continue</div>
+                      <div class="ai-message-content">I found 3 available bins that meet your requirements. The first option (SF01-01-03) is recommended based on its proximity to similar products and optimal storage conditions.</div>
                       <div class="ai-message-actions">
                         <button class="ai-action-btn" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
                         <button class="ai-action-btn" title="Like"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
@@ -5629,7 +5673,7 @@
                     });
                   }
                 }, 100);
-              }, 2000);
+              }, 2300);
 
               return; // Exit early
             }
