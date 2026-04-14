@@ -4048,7 +4048,7 @@
                       <div class="data-card-subtitle">TG21</div>
                     </div>
                   </div>
-                  <div class="data-card-content" id="uploadArea" style="display: flex; flex-direction: column; align-items: center; padding: 20px;">
+                  <div class="data-card-content" id="uploadArea" style="display: flex; flex-direction: column; align-items: center; padding: 0 16px 20px 16px;">
                     <!-- Upload illustration - SVG -->
                     <div class="upload-illustration" style="width: 100%; max-width: 321px; height: 160px; border-radius: 24px; display: flex; align-items: center; justify-content: center; position: relative;">
                       <svg width="321" height="160" viewBox="0 0 321 160" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -5257,12 +5257,52 @@
                 spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
               }, 300);
 
-              // Add Analysis Result card after 2 seconds
+              // Add Analysis Result skeleton loading card first
               setTimeout(() => {
                 const spaceCardsRow = document.querySelector('.space-cards-row');
                 if (spaceCardsRow) {
+                  const skeletonCard = `
+                    <div class="skeleton-card" id="analysisSkeletonCard">
+                      <div class="skeleton-card-header">
+                        <div class="skeleton-avatar"></div>
+                        <div class="skeleton-header-text">
+                          <div class="skeleton-line medium"></div>
+                        </div>
+                      </div>
+                      <div class="skeleton-card-body">
+                        <div class="skeleton-data-field">
+                          <div class="skeleton-line short"></div>
+                          <div class="skeleton-line value"></div>
+                        </div>
+                        <div class="skeleton-data-field">
+                          <div class="skeleton-line short"></div>
+                          <div class="skeleton-line value"></div>
+                        </div>
+                        <div class="skeleton-data-field">
+                          <div class="skeleton-line short"></div>
+                          <div class="skeleton-line value"></div>
+                        </div>
+                        <div class="skeleton-data-field">
+                          <div class="skeleton-line medium"></div>
+                          <div class="skeleton-line long"></div>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                  spaceCardsRow.insertAdjacentHTML('beforeend', skeletonCard);
+                }
+              }, 300);
+
+              // After 2 seconds, remove skeleton and show Analysis Result card with AI message
+              setTimeout(() => {
+                // Remove skeleton
+                const skeleton = document.getElementById('analysisSkeletonCard');
+                if (skeleton) skeleton.remove();
+
+                const spaceCardsRow = document.querySelector('.space-cards-row');
+                if (spaceCardsRow) {
                   const analysisCard = `
-                    <div class="data-card" style="animation: fadeIn 0.5s ease-out;">
+                    <div class="data-card" id="analysisResultCard" style="animation: fadeIn 0.5s ease-out;">
                       <div class="data-card-header">
                         <div class="data-card-avatar" style="background: #efe9ff;">
                           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -5276,9 +5316,9 @@
                           <div class="data-card-title">Analysis Result</div>
                         </div>
                       </div>
-                      <div class="data-card-content" style="padding: 16px; display: flex; flex-direction: column; gap: 16px;">
+                      <div class="data-card-content" style="padding: 0 16px 16px 16px; display: flex; flex-direction: column; gap: 16px;">
                         <!-- Metrics Section -->
-                        <div style="display: flex; flex-direction: column; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e8ecf1;">
+                        <div style="display: flex; flex-direction: column; gap: 12px; padding: 8px 0;">
                           <div style="font-size: 12px; font-weight: 700; color: #1d2d3e; line-height: 18px;">Metrics</div>
                           <div style="display: flex; flex-direction: column; gap: 12px;">
                             <div>
@@ -5324,13 +5364,21 @@
                     </div>
                   `;
                   spaceCardsRow.insertAdjacentHTML('beforeend', analysisCard);
+
+                  // Auto scroll to the new card
+                  setTimeout(() => {
+                    const analysisResultCard = document.getElementById('analysisResultCard');
+                    if (analysisResultCard) {
+                      analysisResultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }
+                  }, 100);
                 }
 
                 // Remove loading
                 const loading = document.getElementById('analysisLoading');
                 if (loading) loading.remove();
 
-                // Show AI message
+                // Show AI message in chat
                 const aiMessage = `
                   <div class="message-group">
                     <div class="ai-message">
