@@ -1454,16 +1454,10 @@
 
     .skeleton-cards-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 16px;
       margin-bottom: 20px;
       width: 100%;
-    }
-
-    @media (max-width: 1200px) {
-      .skeleton-cards-row {
-        grid-template-columns: repeat(2, 1fr);
-      }
     }
 
     @media (max-width: 768px) {
@@ -1859,16 +1853,10 @@
     /* Space View - Cards Row */
     .space-cards-row {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 16px;
       width: 100%;
       grid-auto-flow: dense;
-    }
-
-    @media (max-width: 1200px) {
-      .space-cards-row {
-        grid-template-columns: repeat(2, 1fr);
-      }
     }
 
     @media (max-width: 768px) {
@@ -3271,37 +3259,66 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 255, 255, 0.95);
+      background: transparent;
       border-radius: 8px;
-      gap: 12px;
+      gap: 16px;
     }
 
-    .upload-progress-bar {
-      width: 80%;
-      height: 4px;
-      background: #E8ECF1;
-      border-radius: 2px;
-      overflow: hidden;
+    .upload-loading-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
     }
 
-    .upload-progress-fill {
-      height: 100%;
+    .upload-loading-dot {
+      width: 8px;
+      height: 8px;
       background: #0070F2;
-      transition: width 0.3s ease;
-      border-radius: 2px;
+      border-radius: 50%;
+      animation: loadingDotBounce 1.4s infinite ease-in-out both;
+    }
+
+    .upload-loading-dot:nth-child(1) {
+      animation-delay: -0.32s;
+    }
+
+    .upload-loading-dot:nth-child(2) {
+      animation-delay: -0.16s;
+    }
+
+    @keyframes loadingDotBounce {
+      0%, 80%, 100% {
+        transform: scale(0);
+      }
+      40% {
+        transform: scale(1);
+      }
     }
 
     .upload-progress-text {
+      font-size: 16px;
+      color: #1a2733;
+      font-weight: 600;
+      font-family: '72', sans-serif;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .upload-progress-subtext {
       font-size: 14px;
-      color: #556B82;
-      font-weight: 500;
+      color: #354a5f;
+      font-family: '72', sans-serif;
+      text-align: center;
+      line-height: 20px;
     }
 
     .file-uploaded-display {
       display: flex;
       align-items: center;
       gap: 16px;
-      padding: 16px;
+      padding: 0 0 16px 0;
       background: white;
       border-radius: 8px;
       width: 100%;
@@ -3335,7 +3352,7 @@
     /* User message with file attachment */
     .user-message-file {
       background: #7458ff;
-      padding: 14px;
+      padding: 4px;
       border-radius: 16px 16px 2px 16px;
       max-width: 70%;
       margin-left: auto;
@@ -3347,7 +3364,7 @@
       align-items: center;
       gap: 16px;
       padding: 8px 16px;
-      border-radius: 8px;
+      border-radius: 12px 12px 2px 12px;
     }
 
     .user-message-file-icon {
@@ -3931,40 +3948,6 @@
                   </div>
                 </div>
               </div>
-
-              <!-- Skeleton Card 3 & 4: Stacked -->
-              <div class="skeleton-stacked-cards">
-                <div class="skeleton-card small">
-                  <div class="skeleton-card-header">
-                    <div class="skeleton-avatar"></div>
-                    <div class="skeleton-header-text">
-                      <div class="skeleton-line medium"></div>
-                      <div class="skeleton-line short"></div>
-                    </div>
-                  </div>
-                  <div class="skeleton-card-body">
-                    <div class="skeleton-kpi-block">
-                      <div class="skeleton-kpi-number"></div>
-                      <div class="skeleton-kpi-label"></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="skeleton-card small">
-                  <div class="skeleton-card-header">
-                    <div class="skeleton-avatar"></div>
-                    <div class="skeleton-header-text">
-                      <div class="skeleton-line medium"></div>
-                      <div class="skeleton-line short"></div>
-                    </div>
-                  </div>
-                  <div class="skeleton-card-body">
-                    <div class="skeleton-kpi-block">
-                      <div class="skeleton-kpi-number"></div>
-                      <div class="skeleton-kpi-label"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
             </div>
 
             <!-- Section 2: Recommendation Skeleton (hidden by default) -->
@@ -4066,26 +4049,38 @@
                     </div>
                   </div>
                   <div class="data-card-content" id="uploadArea" style="display: flex; flex-direction: column; align-items: center; padding: 20px;">
-                    <!-- Upload illustration -->
-                    <div class="upload-illustration" style="width: 100%; max-width: 280px; height: 140px; background: linear-gradient(135deg, #89d1ff 0%, #a8dcff 100%); border-radius: 24px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; position: relative; overflow: hidden;">
-                      <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="15" y="25" width="50" height="40" rx="4" fill="#0070F2" opacity="0.3"/>
-                        <rect x="20" y="20" width="50" height="40" rx="4" fill="#0070F2" opacity="0.5"/>
-                        <rect x="25" y="15" width="50" height="40" rx="4" fill="#0070F2"/>
-                        <path d="M50 35L50 25M50 25L45 30M50 25L55 30" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M35 45L65 45" stroke="white" stroke-width="2" stroke-linecap="round"/>
-                        <path d="M35 50L60 50" stroke="white" stroke-width="2" stroke-linecap="round"/>
-                      </svg>
+                    <!-- Upload illustration - SVG -->
+                    <div class="upload-illustration" style="width: 100%; max-width: 321px; height: 160px; border-radius: 24px; display: flex; align-items: center; justify-content: center; position: relative;">
+                      <svg width="321" height="160" viewBox="0 0 321 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="0.00488281" width="320" height="138" rx="24" fill="#89D1FF"/>
+<path d="M145.003 10.3939C143.758 11.3077 142.402 12.0609 141.057 12.8041C134.338 16.5298 127.62 20.2555 120.901 23.9812C119.305 24.865 117.427 25.809 116.262 27.2651C114.856 29.0326 114.454 31.5231 113.44 33.5215C112.426 35.54 107.013 46.9884 106.671 48.6855C106.541 49.3584 105.818 54.3796 105.145 54.8114L83.0517 56.9504L83.2124 66.5007C83.2124 66.5007 79.7076 66.7518 76.8254 66.8221C73.3006 66.9125 71.3523 68.941 71.041 71.9236L74.5559 118.289C74.6964 120.117 75.058 121.322 76.4237 122.477L79.8683 125.691C80.6817 126.414 81.7462 126.886 82.9111 126.956L147.895 130.501C150.506 130.641 152.274 129.065 153.067 126.163L162.256 82.7794C162.537 79.9676 160.529 77.5474 157.757 77.3967L152.113 77.0854C152.364 74.3438 150.557 72.0642 147.875 71.9035L145.726 71.773L142.272 49.3885L129.026 50.9651C130.1 49.037 131.305 45.6728 131.597 45.0301C132.541 42.9915 141.76 39.8181 146.931 35.3894C152.103 30.9707 154.021 29.5949 154.021 29.5949L157.034 27.9781C157.476 28.7614 157.857 29.2635 158.139 29.3941C159.514 30.0268 162.206 28.0785 163.903 26.6726C164.194 27.0442 164.496 27.3956 164.797 27.6869C164.797 27.6869 167.036 30.318 168.533 30.318C168.533 30.318 168.533 30.318 168.543 30.318H168.553H168.573C168.573 30.318 168.603 30.2879 168.623 30.2778L202.717 0H161.061C154.604 4.18768 145.033 10.3738 144.993 10.4039L145.013 10.3838L145.003 10.3939Z" fill="#1B90FF"/>
+<path d="M146.988 78.6622L147.059 73.4803C147.41 70.9999 145.783 68.8608 143.423 68.7102L115.435 66.9829C113.055 66.8323 110.886 68.7504 110.605 71.2409L110.695 75.5491L103.113 75.0871C99.6987 74.8762 96.6258 77.5977 96.2441 81.1427L100.412 136.125C100.582 138.294 101.004 139.73 102.631 141.096L106.708 144.902L186.786 150.385C189.97 150.556 193.736 144.37 194.338 141.166L192.32 87.8309C192.942 84.3362 190.733 81.3134 187.369 81.1126L146.988 78.6522V78.6622Z" fill="#00144A"/>
+<path d="M183.382 85.0185L106.497 80.8911C105.794 80.8911 105.463 81.2024 105.463 81.9857L105.885 135C105.885 136.195 106.859 137.209 108.034 137.279L183.834 141.407C185.009 141.467 185.953 140.553 185.943 139.368L185.521 87.2982C185.521 86.1031 184.547 85.0888 183.372 85.0185H183.382Z" fill="#56BDFF"/>
+<path d="M125.548 96.9993L187.027 90.0801L180.53 48.0024L120.486 56.7694L125.548 96.9993Z" fill="#FFF8D6"/>
+<path d="M158.808 75.6592C158.808 75.6592 162.916 77.4668 161.972 82.1667L186.003 83.422L187.027 88.9453H156.057L158.808 75.6592Z" fill="#FFDF72"/>
+<path d="M148.384 39.075L145.542 51.0656C145.381 51.7585 145.311 52.4916 145.351 53.2046L150.894 52.4113L151.808 49.2981C151.808 49.2981 154.439 42.881 154.198 38.854C154.078 36.7753 152.652 36.4037 151.306 36.5242C149.89 36.6548 148.715 37.6891 148.384 39.075Z" fill="#450B00"/>
+<path d="M154.521 35.5498L151.549 48.0626C151.418 48.6049 151.348 49.1573 151.338 49.7096L151.268 52.3407L156.58 51.5775L157.875 46.0441C157.875 46.0441 160.507 39.627 160.266 35.6C160.125 33.23 158.287 33.0794 156.801 33.3505C155.676 33.5614 154.782 34.415 154.511 35.5297V35.5498H154.521Z" fill="#450B00"/>
+<path d="M208.126 21.3903C208.126 21.3903 210.898 24.644 212.725 24.6139C213.85 24.6139 208.628 10.6751 204.46 0H198.174C200.574 7.84311 204.149 17.4838 208.126 21.3903Z" fill="#00144A"/>
+<path d="M183.864 0.19074C182.338 1.30545 180.681 2.22935 179.024 3.1432C170.789 7.71249 162.554 12.2818 154.32 16.8511C152.361 17.9356 150.062 19.0905 148.636 20.8781C146.908 23.0472 146.416 26.1001 145.181 28.5505C143.936 31.0209 137.298 45.0602 136.886 47.1389C136.715 47.9925 135.771 54.5703 134.928 54.7009L144.93 53.2648L146.959 45.6828L163.368 38.8941C161.962 41.003 161.068 41.937 157.302 46.8879C153.536 51.8388 152.884 57.2516 157.503 59.9129C162.123 62.5841 170.458 46.205 171.623 43.7145C172.778 41.2139 179.938 38.2514 186.274 32.8285C192.621 27.4056 195.122 22.9568 195.122 22.9568L220.107 9.51008L219.033 0.0200195H184.095C184.015 0.0802739 183.925 0.150571 183.844 0.210825L183.864 0.19074Z" fill="#FFAB92"/>
+<path d="M204.542 12.9947C202.192 12.9344 199.812 13.2357 197.612 14.0692C196.508 14.481 195.463 15.0333 194.499 15.7061C194.007 16.0476 193.495 16.4091 193.113 16.8811C192.43 17.7247 191.938 18.7289 191.446 19.693C190.763 21.0387 190.131 22.4145 189.468 23.7702C188.132 26.5419 186.787 29.4441 184.848 31.8543C183.633 33.3607 177.538 36.8855 176.152 38.181C174.896 39.356 173.571 40.4606 172.316 41.6356C171.02 42.8608 169.775 44.1763 168.982 45.7931C168.269 47.2493 167.756 49.1373 166.37 50.1013C165.898 50.4327 165.396 50.6135 164.874 50.734C164.061 50.9248 163.83 51.9692 164.493 52.4512C164.713 52.6119 164.884 52.7626 164.934 52.8931C165.125 53.3551 160.777 58.9889 159.943 59.8625C164.663 58.7277 170.418 46.707 171.442 44.4977C172.597 41.9971 179.757 39.0346 186.094 33.6117C192.43 28.1888 194.931 23.7401 194.931 23.7401L212.465 14.3002C209.884 13.5269 207.223 13.0349 204.542 12.9746V12.9947Z" fill="#C35500"/>
+<path d="M158.195 45.7534C158.416 45.5324 159.139 45.1609 159.38 44.97C160.585 44.0261 161.278 43.0319 162.132 41.9774C163.005 40.8928 163.879 39.7078 164.401 38.4023C164.944 37.0366 165.165 35.4097 164.612 34.0138C164.341 33.3309 163.879 32.7485 163.277 32.3267C162.875 32.0555 162.323 31.4731 161.881 31.2823C160.766 30.7902 159.671 30.2077 158.476 29.9466C157.633 29.7558 156.799 29.6052 155.926 29.5851C155.122 29.565 154.64 30.027 154.73 30.7801C154.821 31.5233 155.182 32.397 155.353 33.2305C155.554 34.2247 155.524 35.0381 154.73 35.6607C154.289 36.0122 153.535 36.1629 153.013 36.3938C150.352 37.5086 149.187 40.2702 147.169 42.349C146.124 43.4235 145.1 44.6688 144.025 45.7232C143.664 46.0747 143.312 46.4664 143.111 46.9283C142.87 47.5007 142.87 48.1535 142.8 48.7661C142.519 51.1963 141.002 52.2006 139.707 54.0182L144.939 53.2651L147.158 46.5768L163.397 38.9044C162.212 40.6719 160.635 42.6101 158.195 45.7734V45.7534Z" fill="#FF7F4C"/>
+<path d="M156.771 52.2503C157.102 51.929 157.614 51.8988 157.996 52.1599C158.829 52.7324 160.697 53.7165 161.852 54.309C162.424 54.6002 162.675 55.2731 162.434 55.8555C161.651 57.7837 159.854 60.927 157.403 60.0332C154.601 59.0089 152.985 55.8555 156.761 52.2503H156.771Z" fill="#FF7F4C"/>
+<path d="M199.963 23.4992C202.524 24.6742 208.881 18.5081 208.881 18.5081L220.098 11.9906L218.752 0H189.891C192.622 7.75273 198.075 22.6255 199.973 23.4892H199.963V23.4992Z" fill="white"/>
+<path d="M200.274 0C204.913 10.1026 211.21 23.3988 212.736 24.6139L250.656 0H200.264H200.274Z" fill="#0070F2"/>
+<path d="M245.565 0C243.506 1.4461 241.407 2.82191 239.238 4.0973C236.878 5.48315 234.458 6.77862 231.907 7.78285C229.256 8.82726 226.494 9.63065 223.662 9.98214C220.831 10.3437 217.938 10.2432 215.126 9.72104C212.495 9.22896 209.914 8.41553 207.524 7.2004C205.395 6.11582 203.427 4.72997 201.68 3.09306C206.098 12.6333 211.34 23.5293 212.716 24.6239L250.656 0H245.565Z" fill="#00144A"/>
+<path d="M160.194 85.5009L161.077 79.7265C161.218 77.3565 159.481 75.328 157.181 75.2075L130.097 73.7312C127.797 73.6107 125.879 75.4384 125.809 77.8084L124.684 83.5728L117.383 83.1711C114.099 82.9903 111.388 85.5812 111.327 88.9354L104.78 140.624C104.74 143.656 107.22 146.237 110.323 146.408L187.389 150.606C190.482 150.776 192.58 148.899 193.524 145.464L204.42 94.0169C204.762 90.6828 202.372 87.8107 199.088 87.6299L160.204 85.5109L160.194 85.5009Z" fill="#046C7C"/>
+<path d="M166.006 133.611L140.047 132.195C139.123 132.145 138.49 131.361 138.631 130.458C138.771 129.554 139.645 128.851 140.569 128.901L166.529 130.317C167.453 130.367 168.085 131.151 167.945 132.054C167.804 132.958 166.93 133.661 166.006 133.611ZM154.347 124.673C153.423 124.623 152.791 123.84 152.931 122.936L155.713 105.502L150.31 109.841C149.557 110.443 148.493 110.383 147.94 109.71C147.398 109.037 147.559 107.983 148.312 107.38L157.008 100.401C157.37 100.11 157.862 99.9489 158.284 99.969C158.766 99.9991 159.137 100.2 159.399 100.531L165.755 108.354C166.298 109.027 166.137 110.082 165.384 110.684C164.631 111.287 163.566 111.226 163.014 110.554L159.077 105.713L156.295 123.147C156.155 124.051 155.281 124.754 154.357 124.703L154.337 124.683L154.347 124.673Z" fill="#FFF8D6"/>
+</svg>
                     </div>
                     <!-- Upload message -->
-                    <div style="text-align: center; margin-bottom: 12px;">
+                    <div style="text-align: center; margin-bottom: 12px; margin-top: 16px;">
                       <div style="font-size: 16px; font-weight: 600; color: #1a2733; margin-bottom: 4px;">Drop your file here</div>
                       <div style="font-size: 14px; color: #354a5f; line-height: 1.4;">or you can select your files using the button below</div>
                     </div>
                     <!-- Hidden file input -->
                     <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" style="display: none;">
-                    <!-- Select file button -->
-                    <button id="selectFileBtn" style="background: transparent; border: none; color: #0057d2; font-size: 16px; font-weight: 600; padding: 10px 12px; cursor: pointer; border-radius: 8px; transition: background 0.2s;" onmouseover="this.style.background='rgba(0,87,210,0.08)'" onmouseout="this.style.background='transparent'">
+                    <!-- Select file button - Updated height and border color -->
+                    <button id="selectFileBtn" style="display: flex; height: 36px; padding: 10px; justify-content: center; align-items: center; gap: 6px; border-radius: 8px; border: 1px solid #BCC3CA; background: transparent; color: #0070F2; font-size: 14px; font-weight: 600; font-family: '72', sans-serif; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='rgba(0,112,242,0.05)'" onmouseout="this.style.background='transparent'">
                       Select file
                     </button>
                   </div>
@@ -5021,11 +5016,11 @@
             loading.remove();
           }
 
-          // Show AI message
+          // Show AI message with 32px top margin
           const aiMessage = `
-            <div class="message-group">
+            <div class="message-group" style="margin-top: 32px;">
               <div class="ai-message">
-                <div class="ai-message-content">Please review the current product data.<br><br>1: Would you like me to continue the analysis?<br>2: <span style="font-style: italic; color: #556B82;">Would you like to upload custom data for the analysis (e.g., demand forecast, sales data)?</span></div>
+                <div class="ai-message-content">Please review the current product data.<br><br>1: Would you like me to continue the analysis?<br>2: Would you like to upload custom data for the analysis (e.g., demand forecast, sales data)?</div>
                 <div class="ai-message-actions">
                   <button class="ai-action-btn" title="Copy"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
                   <button class="ai-action-btn" title="Like"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
@@ -5097,46 +5092,50 @@
           // Step 1: Show uploading state
           customizeCard.classList.add('uploading');
           uploadArea.innerHTML = `
-            <div class="upload-illustration" style="width: 100%; max-width: 280px; height: 140px; background: linear-gradient(135deg, #89d1ff 0%, #a8dcff 100%); border-radius: 24px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; position: relative; overflow: hidden; opacity: 0.5;">
-              <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="15" y="25" width="50" height="40" rx="4" fill="#0070F2" opacity="0.3"/>
-                <rect x="20" y="20" width="50" height="40" rx="4" fill="#0070F2" opacity="0.5"/>
-                <rect x="25" y="15" width="50" height="40" rx="4" fill="#0070F2"/>
-                <path d="M50 35L50 25M50 25L45 30M50 25L55 30" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M35 45L65 45" stroke="white" stroke-width="2" stroke-linecap="round"/>
-                <path d="M35 50L60 50" stroke="white" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div class="upload-progress-overlay">
-              <div class="upload-progress-bar">
-                <div class="upload-progress-fill" style="width: 0%"></div>
+            <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 24px;">
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;">
+                <div class="upload-loading-dots">
+                  <div class="upload-loading-dot"></div>
+                  <div class="upload-loading-dot"></div>
+                  <div class="upload-loading-dot"></div>
+                </div>
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                  <div class="upload-progress-text">Uploading your file ...</div>
+                  <div class="upload-progress-subtext">This may take a few second</div>
+                </div>
               </div>
-              <div class="upload-progress-text">Uploading...</div>
+              <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" style="display: none;">
+              <button id="selectFileBtn" disabled style="display: flex; height: 36px; padding: 10px; justify-content: center; align-items: center; gap: 6px; border-radius: 8px; border: 1px solid #E8ECF1; background: transparent; color: #BCC3CA; font-size: 14px; font-weight: 600; font-family: '72', sans-serif; cursor: not-allowed; transition: all 0.2s;">
+                Select file
+              </button>
             </div>
           `;
-
-          // Animate progress
-          const progressFill = uploadArea.querySelector('.upload-progress-fill');
-          let progress = 0;
-          const progressInterval = setInterval(() => {
-            progress += 10;
-            if (progressFill) {
-              progressFill.style.width = progress + '%';
-            }
-            if (progress >= 100) {
-              clearInterval(progressInterval);
-            }
-          }, 150);
 
           // Step 2: After upload complete, show file info in card
           setTimeout(() => {
             customizeCard.classList.remove('uploading');
             uploadArea.innerHTML = `
               <div class="file-uploaded-display">
-                <svg class="file-icon" width="34" height="34" viewBox="0 0 34 34" fill="none">
-                  <rect width="34" height="34" rx="4" fill="#1D6F42"/>
-                  <text x="17" y="22" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">X</text>
-                </svg>
+                <svg class="file-icon" width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M20.8057 16.3092L9.04492 14.2373V29.5469C9.04478 29.7133 9.07749 29.8781 9.14117 30.0318C9.20484 30.1855 9.29824 30.3252 9.416 30.4427C9.53376 30.5603 9.67357 30.6535 9.8274 30.7169C9.98124 30.7803 10.1461 30.8127 10.3125 30.8123H30.6062C30.7728 30.813 30.9379 30.7808 31.092 30.7175C31.2461 30.6542 31.3861 30.5611 31.5041 30.4435C31.6221 30.3259 31.7157 30.1862 31.7795 30.0323C31.8433 29.8784 31.8761 29.7134 31.8759 29.5469V23.9061L20.8057 16.3092Z" fill="#185C37"/>
+<path d="M20.8057 3.1875H10.3125C10.1461 3.18708 9.98124 3.21951 9.8274 3.28293C9.67357 3.34635 9.53376 3.43951 9.416 3.55708C9.29824 3.67464 9.20484 3.81429 9.14117 3.96802C9.07749 4.12175 9.04478 4.28654 9.04492 4.45294V10.0938L20.8057 17L27.033 19.0719L31.8759 17V10.0938L20.8057 3.1875Z" fill="#21A366"/>
+<path d="M9.04492 10.0938H20.8057V17H9.04492V10.0938Z" fill="#107C41"/>
+<path opacity="0.1" d="M17.462 8.7124H9.04492V25.978H17.462C17.7974 25.9764 18.1187 25.8426 18.3561 25.6057C18.5936 25.3689 18.7282 25.048 18.7307 24.7126V9.97784C18.7282 9.64245 18.5936 9.32156 18.3561 9.08469C18.1187 8.84783 17.7974 8.71407 17.462 8.7124Z" fill="black"/>
+<path opacity="0.2" d="M16.7704 9.40332H9.04492V26.6689H16.7704C17.1058 26.6673 17.427 26.5335 17.6644 26.2967C17.9019 26.0598 18.0365 25.7389 18.039 25.4035V10.6688C18.0365 10.3334 17.9019 10.0125 17.6644 9.77561C17.427 9.53875 17.1058 9.40499 16.7704 9.40332Z" fill="black"/>
+<path opacity="0.2" d="M16.7704 9.40332H9.04492V25.2877H16.7704C17.1058 25.286 17.427 25.1523 17.6644 24.9154C17.9019 24.6785 18.0365 24.3576 18.039 24.0223V10.6688C18.0365 10.3334 17.9019 10.0125 17.6644 9.77561C17.427 9.53875 17.1058 9.40499 16.7704 9.40332Z" fill="black"/>
+<path opacity="0.2" d="M16.0787 9.40332H9.04492V25.2877H16.0787C16.4141 25.286 16.7353 25.1523 16.9728 24.9154C17.2102 24.6785 17.3448 24.3576 17.3473 24.0223V10.6688C17.3448 10.3334 17.2102 10.0125 16.9728 9.77561C16.7353 9.53875 16.4141 9.40499 16.0787 9.40332Z" fill="black"/>
+<path d="M3.39363 9.40333H16.0777C16.4137 9.40305 16.7361 9.53617 16.974 9.77346C17.2119 10.0107 17.3458 10.3328 17.3464 10.6688V23.3316C17.3458 23.6676 17.2119 23.9897 16.974 24.2269C16.7361 24.4642 16.4137 24.5974 16.0777 24.5971H3.39363C3.22714 24.5976 3.06218 24.5653 2.90822 24.502C2.75426 24.4386 2.61432 24.3455 2.49645 24.2279C2.37858 24.1103 2.28509 23.9706 2.22134 23.8168C2.1576 23.663 2.12486 23.4981 2.125 23.3316V10.6688C2.12486 10.5023 2.1576 10.3374 2.22134 10.1836C2.28509 10.0298 2.37858 9.8901 2.49645 9.77252C2.61432 9.65495 2.75426 9.56181 2.90822 9.49845C3.06218 9.43509 3.22714 9.40277 3.39363 9.40333Z" fill="url(#paint0_linear_230_20206)"/>
+<path d="M6.05664 21.1149L8.72458 16.9881L6.28083 12.8848H8.24327L9.5767 15.5123C9.69995 15.761 9.7892 15.9458 9.82958 16.0691H9.84764C9.93477 15.87 10.0268 15.6767 10.1239 15.489L11.5498 12.889H13.356L10.8496 16.969L13.4198 21.1181H11.4977L9.95708 18.2376C9.88575 18.1137 9.82497 17.984 9.77539 17.8498H9.74989C9.70486 17.9806 9.64497 18.1057 9.57139 18.2228L7.98508 21.1149H6.05664Z" fill="white"/>
+<path d="M30.6063 3.18751H20.8047V10.0938H31.8749V4.45294C31.875 4.28646 31.8423 4.12158 31.7785 3.96778C31.7148 3.81398 31.6213 3.67428 31.5034 3.5567C31.3856 3.43913 31.2456 3.34599 31.0917 3.28263C30.9377 3.21927 30.7727 3.18695 30.6063 3.18751Z" fill="#33C481"/>
+<path d="M20.8047 17H31.8749V23.9062H20.8047V17Z" fill="#107C41"/>
+<defs>
+<linearGradient id="paint0_linear_230_20206" x1="4.77488" y1="8.40883" x2="14.6965" y2="25.5916" gradientUnits="userSpaceOnUse">
+<stop stop-color="#18884F"/>
+<stop offset="0.5" stop-color="#117E43"/>
+<stop offset="1" stop-color="#0B6631"/>
+</linearGradient>
+</defs>
+</svg>
                 <div class="file-info">
                   <div class="file-title">Product TG 21 sales data</div>
                   <div class="file-meta">Uploaded 1 minute ago</div>
@@ -5149,10 +5148,26 @@
               <div class="message-group">
                 <div class="user-message-file">
                   <div class="user-message-file-content">
-                    <svg class="user-message-file-icon" width="34" height="34" viewBox="0 0 34 34" fill="none">
-                      <rect width="34" height="34" rx="4" fill="#1D6F42"/>
-                      <text x="17" y="22" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Arial">X</text>
-                    </svg>
+                    <svg class="user-message-file-icon" width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M20.8057 16.3092L9.04492 14.2373V29.5469C9.04478 29.7133 9.07749 29.8781 9.14117 30.0318C9.20484 30.1855 9.29824 30.3252 9.416 30.4427C9.53376 30.5603 9.67357 30.6535 9.8274 30.7169C9.98124 30.7803 10.1461 30.8127 10.3125 30.8123H30.6062C30.7728 30.813 30.9379 30.7808 31.092 30.7175C31.2461 30.6542 31.3861 30.5611 31.5041 30.4435C31.6221 30.3259 31.7157 30.1862 31.7795 30.0323C31.8433 29.8784 31.8761 29.7134 31.8759 29.5469V23.9061L20.8057 16.3092Z" fill="#185C37"/>
+<path d="M20.8057 3.1875H10.3125C10.1461 3.18708 9.98124 3.21951 9.8274 3.28293C9.67357 3.34635 9.53376 3.43951 9.416 3.55708C9.29824 3.67464 9.20484 3.81429 9.14117 3.96802C9.07749 4.12175 9.04478 4.28654 9.04492 4.45294V10.0938L20.8057 17L27.033 19.0719L31.8759 17V10.0938L20.8057 3.1875Z" fill="#21A366"/>
+<path d="M9.04492 10.0938H20.8057V17H9.04492V10.0938Z" fill="#107C41"/>
+<path opacity="0.1" d="M17.462 8.7124H9.04492V25.978H17.462C17.7974 25.9764 18.1187 25.8426 18.3561 25.6057C18.5936 25.3689 18.7282 25.048 18.7307 24.7126V9.97784C18.7282 9.64245 18.5936 9.32156 18.3561 9.08469C18.1187 8.84783 17.7974 8.71407 17.462 8.7124Z" fill="black"/>
+<path opacity="0.2" d="M16.7704 9.40332H9.04492V26.6689H16.7704C17.1058 26.6673 17.427 26.5335 17.6644 26.2967C17.9019 26.0598 18.0365 25.7389 18.039 25.4035V10.6688C18.0365 10.3334 17.9019 10.0125 17.6644 9.77561C17.427 9.53875 17.1058 9.40499 16.7704 9.40332Z" fill="black"/>
+<path opacity="0.2" d="M16.7704 9.40332H9.04492V25.2877H16.7704C17.1058 25.286 17.427 25.1523 17.6644 24.9154C17.9019 24.6785 18.0365 24.3576 18.039 24.0223V10.6688C18.0365 10.3334 17.9019 10.0125 17.6644 9.77561C17.427 9.53875 17.1058 9.40499 16.7704 9.40332Z" fill="black"/>
+<path opacity="0.2" d="M16.0787 9.40332H9.04492V25.2877H16.0787C16.4141 25.286 16.7353 25.1523 16.9728 24.9154C17.2102 24.6785 17.3448 24.3576 17.3473 24.0223V10.6688C17.3448 10.3334 17.2102 10.0125 16.9728 9.77561C16.7353 9.53875 16.4141 9.40499 16.0787 9.40332Z" fill="black"/>
+<path d="M3.39363 9.40333H16.0777C16.4137 9.40305 16.7361 9.53617 16.974 9.77346C17.2119 10.0107 17.3458 10.3328 17.3464 10.6688V23.3316C17.3458 23.6676 17.2119 23.9897 16.974 24.2269C16.7361 24.4642 16.4137 24.5974 16.0777 24.5971H3.39363C3.22714 24.5976 3.06218 24.5653 2.90822 24.502C2.75426 24.4386 2.61432 24.3455 2.49645 24.2279C2.37858 24.1103 2.28509 23.9706 2.22134 23.8168C2.1576 23.663 2.12486 23.4981 2.125 23.3316V10.6688C2.12486 10.5023 2.1576 10.3374 2.22134 10.1836C2.28509 10.0298 2.37858 9.8901 2.49645 9.77252C2.61432 9.65495 2.75426 9.56181 2.90822 9.49845C3.06218 9.43509 3.22714 9.40277 3.39363 9.40333Z" fill="url(#paint0_linear_230_20206_chat)"/>
+<path d="M6.05664 21.1149L8.72458 16.9881L6.28083 12.8848H8.24327L9.5767 15.5123C9.69995 15.761 9.7892 15.9458 9.82958 16.0691H9.84764C9.93477 15.87 10.0268 15.6767 10.1239 15.489L11.5498 12.889H13.356L10.8496 16.969L13.4198 21.1181H11.4977L9.95708 18.2376C9.88575 18.1137 9.82497 17.984 9.77539 17.8498H9.74989C9.70486 17.9806 9.64497 18.1057 9.57139 18.2228L7.98508 21.1149H6.05664Z" fill="white"/>
+<path d="M30.6063 3.18751H20.8047V10.0938H31.8749V4.45294C31.875 4.28646 31.8423 4.12158 31.7785 3.96778C31.7148 3.81398 31.6213 3.67428 31.5034 3.5567C31.3856 3.43913 31.2456 3.34599 31.0917 3.28263C30.9377 3.21927 30.7727 3.18695 30.6063 3.18751Z" fill="#33C481"/>
+<path d="M20.8047 17H31.8749V23.9062H20.8047V17Z" fill="#107C41"/>
+<defs>
+<linearGradient id="paint0_linear_230_20206_chat" x1="4.77488" y1="8.40883" x2="14.6965" y2="25.5916" gradientUnits="userSpaceOnUse">
+<stop stop-color="#18884F"/>
+<stop offset="0.5" stop-color="#117E43"/>
+<stop offset="1" stop-color="#0B6631"/>
+</linearGradient>
+</defs>
+</svg>
                     <div class="user-message-file-title">Product TG 21 sales data</div>
                   </div>
                 </div>
