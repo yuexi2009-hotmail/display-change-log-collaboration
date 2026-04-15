@@ -6427,18 +6427,18 @@ Would you like to add other factors to the analysis?
         jobChatMessages.insertAdjacentHTML('beforeend', messageHTML);
       }
 
-      // Scroll after DOM updates with a small delay
+      // Scroll after DOM updates - use scrollIntoView for smooth scrolling
       setTimeout(() => {
-        if (chatMessages) {
-          chatMessages.scrollTop = chatMessages.scrollHeight;
+        if (chatMessages && chatMessages.lastElementChild) {
+          chatMessages.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'end' });
         }
-        if (spaceChatMessages) {
-          spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
+        if (spaceChatMessages && spaceChatMessages.lastElementChild) {
+          spaceChatMessages.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'end' });
         }
-        if (jobChatMessages) {
-          jobChatMessages.scrollTop = jobChatMessages.scrollHeight;
+        if (jobChatMessages && jobChatMessages.lastElementChild) {
+          jobChatMessages.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'end' });
         }
-      }, 50);
+      }, 100);
     }
 
     function addUserMessage(text) {
@@ -6760,8 +6760,10 @@ Would you like to add other factors to the analysis?
 
           // Scroll to bottom after adding space card
           setTimeout(() => {
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-          }, 50);
+            if (chatMessages.lastElementChild) {
+              chatMessages.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'end' });
+            }
+          }, 100);
 
           // Add Create Space button handler
           const createBtn = chatMessages.querySelector('.create-space-card .space-card-button');
