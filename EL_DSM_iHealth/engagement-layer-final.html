@@ -5754,7 +5754,8 @@
                                           <div style="font-family: '72', sans-serif; font-size: 20px; font-weight: 700; color: #131E29; text-align: center; line-height: normal; width: 100%; margin-top: 8px;">Current bin for TG21: SF01-01-03<br/>Update did not complete</div>
                                           <div style="font-family: '72', sans-serif; font-size: 14px; font-weight: 400; color: #1D2D3E; text-align: center; line-height: normal; margin-top: 8px; width: 100%;">The bin assignment was not updated. Please retry the operation.</div>
                                           <div style="display: flex; gap: 8px; width: 100%; justify-content: center; margin-top: 16px;">
-                                            <button id="retryAfterVerifyBtn" style="background: #0070F2; border: none; border-radius: 8px; padding: 5px 8px; min-height: 26px; color: white; font-size: 14px; font-weight: 700; cursor: pointer; font-family: '72', sans-serif; width: fit-content;">Retry</button>
+                                            <button id="retryAfterVerifyBtn" style="background: white; border: 1px solid #BCC3CA; border-radius: 8px; padding: 5px 12px; min-height: 26px; color: #0064D9; font-size: 14px; font-weight: 700; cursor: pointer; font-family: '72', sans-serif;">Retry</button>
+                                            <button id="viewJobDetailBtn" style="background: #0070F2; border: none; border-radius: 8px; padding: 5px 12px; min-height: 26px; color: white; font-size: 14px; font-weight: 700; cursor: pointer; font-family: '72', sans-serif;">View Job Detail</button>
                                           </div>
                                         </div>
                                       </div>
@@ -5767,6 +5768,8 @@
 
                                   setTimeout(() => {
                                     const retryAfterVerifyBtn = document.getElementById('retryAfterVerifyBtn');
+                                    const viewJobDetailBtn = document.getElementById('viewJobDetailBtn');
+
                                     if (retryAfterVerifyBtn) {
                                       retryAfterVerifyBtn.addEventListener('click', function() {
                                         // Increment click count to trigger success on next attempt
@@ -5776,6 +5779,24 @@
                                         if (verifyResult) verifyResult.remove();
                                         // Trigger confirm button click programmatically
                                         confirmBtn.click();
+                                      });
+                                    }
+
+                                    if (viewJobDetailBtn) {
+                                      viewJobDetailBtn.addEventListener('click', function() {
+                                        // Navigate to Job View
+                                        const spaceView = document.getElementById('spaceView');
+                                        const jobView = document.getElementById('jobView');
+
+                                        if (spaceView) spaceView.style.display = 'none';
+                                        if (jobView) jobView.style.display = 'flex';
+
+                                        // Update navigation active state
+                                        const navItems = document.querySelectorAll('.nav-item');
+                                        navItems.forEach(item => item.classList.remove('active'));
+
+                                        const jobNavItem = document.querySelector('[data-view="job"]');
+                                        if (jobNavItem) jobNavItem.classList.add('active');
                                       });
                                     }
                                   }, 100);
