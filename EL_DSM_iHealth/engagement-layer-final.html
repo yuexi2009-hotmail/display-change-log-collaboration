@@ -5771,16 +5771,6 @@
                                     spaceChatMessages.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'end' });
                                   }
 
-                                  // Also add to main chat for synchronization (with unique IDs)
-                                  const mainChatMessages = document.getElementById('chatMessages');
-                                  if (mainChatMessages) {
-                                    const mainVerificationResult = verificationResult
-                                      .replace('id="verificationResult"', 'id="verificationResultMain"')
-                                      .replace('id="retryAfterVerifyBtn"', 'id="retryAfterVerifyBtnMain"')
-                                      .replace('id="viewJobDetailBtn"', 'id="viewJobDetailBtnMain"');
-                                    mainChatMessages.insertAdjacentHTML('beforeend', mainVerificationResult);
-                                  }
-
                                   setTimeout(() => {
                                     const retryAfterVerifyBtn = document.getElementById('retryAfterVerifyBtn');
                                     const viewJobDetailBtn = document.getElementById('viewJobDetailBtn');
@@ -5839,15 +5829,17 @@
                                       });
                                     }
 
-                                    // Also bind events for main chat buttons
+                                    // Bind events for Main and Job chat buttons (with ID suffixes)
                                     const retryAfterVerifyBtnMain = document.getElementById('retryAfterVerifyBtnMain');
                                     const viewJobDetailBtnMain = document.getElementById('viewJobDetailBtnMain');
+                                    const retryAfterVerifyBtnJob = document.getElementById('retryAfterVerifyBtnJob');
+                                    const viewJobDetailBtnJob = document.getElementById('viewJobDetailBtnJob');
 
+                                    // Main chat buttons
                                     if (retryAfterVerifyBtnMain) {
                                       retryAfterVerifyBtnMain.addEventListener('click', function() {
                                         confirmClickCount++;
-                                        const verifyResultMain = document.getElementById('verificationResultMain');
-                                        if (verifyResultMain) verifyResultMain.remove();
+                                        removeFromAllChats('verificationResult');
                                         confirmBtn.click();
                                       });
                                     }
@@ -5880,13 +5872,46 @@
                                         if (toggleJobChatBtn) {
                                           toggleJobChatBtn.classList.add('active');
                                         }
+                                      });
+                                    }
 
-                                        const mainChatMessages = document.getElementById('chatMessages');
-                                        // NOTE: Disabled - messages synced via addMessageToAllChats()
-                                        // const jobChatMessages = document.getElementById('jobChatMessages');
-                                        // if (mainChatMessages && jobChatMessages) {
-                                        //   jobChatMessages.innerHTML = mainChatMessages.innerHTML;
-                                        // }
+                                    // Job chat buttons
+                                    if (retryAfterVerifyBtnJob) {
+                                      retryAfterVerifyBtnJob.addEventListener('click', function() {
+                                        confirmClickCount++;
+                                        removeFromAllChats('verificationResult');
+                                        confirmBtn.click();
+                                      });
+                                    }
+
+                                    if (viewJobDetailBtnJob) {
+                                      viewJobDetailBtnJob.addEventListener('click', function() {
+                                        const spaceView = document.getElementById('spaceView');
+                                        const jobView = document.getElementById('jobView');
+
+                                        if (spaceView) spaceView.style.display = 'none';
+                                        if (jobView) {
+                                          jobView.style.display = 'flex';
+                                          jobView.classList.add('hide-list');
+                                          jobView.classList.add('show-chat');
+                                        }
+
+                                        const navItems = document.querySelectorAll('.nav-item');
+                                        navItems.forEach(item => item.classList.remove('active'));
+
+                                        const jobNavItem = document.querySelector('[data-view="job"]');
+                                        if (jobNavItem) {
+                                          jobNavItem.classList.add('active');
+                                        }
+
+                                        const toggleJobListBtn = document.getElementById('toggleJobList');
+                                        const toggleJobChatBtn = document.getElementById('toggleJobChat');
+                                        if (toggleJobListBtn) {
+                                          toggleJobListBtn.classList.remove('active');
+                                        }
+                                        if (toggleJobChatBtn) {
+                                          toggleJobChatBtn.classList.add('active');
+                                        }
                                       });
                                     }
                                   }, 100);
@@ -5901,6 +5926,134 @@
                                 // Increment click count to trigger success on next attempt
                                 confirmClickCount++;
                                 // Trigger confirm button click programmatically
+                                confirmBtn.click();
+                              });
+                            }
+
+                            // Bind events for Main and Job chat timeout buttons
+                            const verifyBtnMain = document.getElementById('verifyStateBtnMain');
+                            const retryBtnMain = document.getElementById('retryUpdateBtnMain');
+                            const verifyBtnJob = document.getElementById('verifyStateBtnJob');
+                            const retryBtnJob = document.getElementById('retryUpdateBtnJob');
+
+                            // Main chat buttons
+                            if (verifyBtnMain) {
+                              verifyBtnMain.addEventListener('click', function() {
+                                removeFromAllChats('timeoutError');
+
+                                const verifyLoading = `
+                                  <div class="message-group" id="verifyLoading">
+                                    <div class="loading-indicator">
+                                      <div class="loading-dots">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                      </div>
+                                      <span class="loading-text">Checking current bin assignment...</span>
+                                    </div>
+                                  </div>
+                                `;
+                                addMessageToAllChats(verifyLoading, true);
+                                const spaceChatMessages = document.getElementById('spaceChatMessages');
+                                if (spaceChatMessages && spaceChatMessages.lastElementChild) {
+                                  spaceChatMessages.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'end' });
+                                }
+
+                                setTimeout(() => {
+                                  removeFromAllChats('verifyLoading');
+                                  const verificationResult = `
+                                    <div class="message-group" id="verificationResult">
+                                      <div class="ai-message">
+                                        <div style="padding: 24px; background: white; border-radius: 8px; box-shadow: 0px 2px 8px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; width: 100%;">
+                                          <div style="width: 128px; height: 128px; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="129" height="85" viewBox="0 0 129 85" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                              <g clip-path="url(#clip0_241_75701_v)">
+                                              <path d="M64.7275 84.7238L68.521 84.9906L119.351 63.2021L70.6369 42.3477L2.01164 54.2522C0.324597 54.5858 -1.32432 55.1768 1.60179 56.5588L61.9539 84.0089C63.0691 84.5141 63.517 84.6284 64.7275 84.7238Z" fill="#1B90FF"/>
+                                              </g>
+                                              <defs><clipPath id="clip0_241_75701_v"><rect width="128.015" height="85" fill="white"/></clipPath></defs>
+                                            </svg>
+                                          </div>
+                                          <div style="font-family: '72', sans-serif; font-size: 20px; font-weight: 700; color: #131E29; text-align: center; line-height: normal; width: 100%; margin-top: 8px;">Current bin for TG21: SF01-01-03<br/>Update did not complete</div>
+                                          <div style="font-family: '72', sans-serif; font-size: 14px; font-weight: 400; color: #1D2D3E; text-align: center; line-height: normal; margin-top: 8px; width: 100%;">The bin assignment was not updated. Please retry the operation.</div>
+                                          <div style="display: flex; gap: 8px; width: 100%; justify-content: center; margin-top: 16px;">
+                                            <button id="retryAfterVerifyBtn" style="background: white; border: 1px solid #BCC3CA; border-radius: 8px; padding: 5px 12px; min-height: 26px; color: #0064D9; font-size: 14px; font-weight: 700; cursor: pointer; font-family: '72', sans-serif;">Retry</button>
+                                            <button id="viewJobDetailBtn" style="background: #0070F2; border: none; border-radius: 8px; padding: 5px 12px; min-height: 26px; color: white; font-size: 14px; font-weight: 700; cursor: pointer; font-family: '72', sans-serif;">View Job Detail</button>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  `;
+                                  addMessageToAllChats(verificationResult, true);
+                                  // (verification result button bindings handled below)
+                                }, 1000);
+                              });
+                            }
+
+                            if (retryBtnMain) {
+                              retryBtnMain.addEventListener('click', function() {
+                                removeFromAllChats('timeoutError');
+                                confirmClickCount++;
+                                confirmBtn.click();
+                              });
+                            }
+
+                            // Job chat buttons
+                            if (verifyBtnJob) {
+                              verifyBtnJob.addEventListener('click', function() {
+                                removeFromAllChats('timeoutError');
+
+                                const verifyLoading = `
+                                  <div class="message-group" id="verifyLoading">
+                                    <div class="loading-indicator">
+                                      <div class="loading-dots">
+                                        <span></span>
+                                        <span></span>
+                                        <span></span>
+                                      </div>
+                                      <span class="loading-text">Checking current bin assignment...</span>
+                                    </div>
+                                  </div>
+                                `;
+                                addMessageToAllChats(verifyLoading, true);
+                                const spaceChatMessages = document.getElementById('spaceChatMessages');
+                                if (spaceChatMessages && spaceChatMessages.lastElementChild) {
+                                  spaceChatMessages.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'end' });
+                                }
+
+                                setTimeout(() => {
+                                  removeFromAllChats('verifyLoading');
+                                  const verificationResult = `
+                                    <div class="message-group" id="verificationResult">
+                                      <div class="ai-message">
+                                        <div style="padding: 24px; background: white; border-radius: 8px; box-shadow: 0px 2px 8px rgba(0,0,0,0.1); display: flex; flex-direction: column; align-items: center; width: 100%;">
+                                          <div style="width: 128px; height: 128px; display: flex; align-items: center; justify-content: center;">
+                                            <svg width="129" height="85" viewBox="0 0 129 85" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                              <g clip-path="url(#clip0_241_75701_v)">
+                                              <path d="M64.7275 84.7238L68.521 84.9906L119.351 63.2021L70.6369 42.3477L2.01164 54.2522C0.324597 54.5858 -1.32432 55.1768 1.60179 56.5588L61.9539 84.0089C63.0691 84.5141 63.517 84.6284 64.7275 84.7238Z" fill="#1B90FF"/>
+                                              </g>
+                                              <defs><clipPath id="clip0_241_75701_v"><rect width="128.015" height="85" fill="white"/></clipPath></defs>
+                                            </svg>
+                                          </div>
+                                          <div style="font-family: '72', sans-serif; font-size: 20px; font-weight: 700; color: #131E29; text-align: center; line-height: normal; width: 100%; margin-top: 8px;">Current bin for TG21: SF01-01-03<br/>Update did not complete</div>
+                                          <div style="font-family: '72', sans-serif; font-size: 14px; font-weight: 400; color: #1D2D3E; text-align: center; line-height: normal; margin-top: 8px; width: 100%;">The bin assignment was not updated. Please retry the operation.</div>
+                                          <div style="display: flex; gap: 8px; width: 100%; justify-content: center; margin-top: 16px;">
+                                            <button id="retryAfterVerifyBtn" style="background: white; border: 1px solid #BCC3CA; border-radius: 8px; padding: 5px 12px; min-height: 26px; color: #0064D9; font-size: 14px; font-weight: 700; cursor: pointer; font-family: '72', sans-serif;">Retry</button>
+                                            <button id="viewJobDetailBtn" style="background: #0070F2; border: none; border-radius: 8px; padding: 5px 12px; min-height: 26px; color: white; font-size: 14px; font-weight: 700; cursor: pointer; font-family: '72', sans-serif;">View Job Detail</button>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  `;
+                                  addMessageToAllChats(verificationResult, true);
+                                  // (verification result button bindings handled below)
+                                }, 1000);
+                              });
+                            }
+
+                            if (retryBtnJob) {
+                              retryBtnJob.addEventListener('click', function() {
+                                removeFromAllChats('timeoutError');
+                                confirmClickCount++;
                                 confirmBtn.click();
                               });
                             }
