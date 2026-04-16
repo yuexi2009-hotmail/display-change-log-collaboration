@@ -3416,7 +3416,7 @@
           </svg>
         </button>
 
-        <button class="nav-item" title="Jobs">
+        <button class="nav-item" data-view="job" title="Jobs">
           <svg class="nav-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path fill-rule="evenodd" clip-rule="evenodd" d="M6.77487 6.94482C6.28776 6.27458 6 5.44695 6 4.55134C6 2.31708 7.79086 0.505859 10 0.505859C12.2091 0.505859 14 2.31709 14 4.55135C14 5.5438 13.6466 6.45278 13.0602 7.15662L15.5926 11.6517C15.7265 11.638 15.8625 11.6309 16 11.6309C18.2091 11.6309 20 13.4422 20 15.6764C20 17.9107 18.2091 19.7219 16 19.7219C14.1362 19.7219 12.5701 18.4326 12.126 16.6878H7.87398C7.42994 18.4326 5.86384 19.7219 4 19.7219C1.79086 19.7219 0 17.9107 0 15.6764C0 13.4628 1.75795 11.6644 3.93893 11.6314L6.77487 6.94482ZM5.96837 12.1538L8.34069 8.23342C8.84616 8.46679 9.40806 8.59683 10 8.59683C10.5007 8.59683 10.9798 8.5038 11.4216 8.3339L13.6951 12.3697C12.9318 12.9149 12.3656 13.7237 12.126 14.6651L7.87398 14.6651C7.60042 13.5901 6.90096 12.688 5.96837 12.1538ZM10 6.57409C8.89543 6.57409 8 5.66847 8 4.55134C8 3.43421 8.89543 2.5286 10 2.5286C11.1046 2.5286 12 3.43422 12 4.55134C12 5.66847 11.1046 6.57409 10 6.57409ZM4 17.6992C2.89543 17.6992 2 16.7936 2 15.6764C2 14.5593 2.89543 13.6537 4 13.6537C5.10457 13.6537 6 14.5593 6 15.6764C6 16.7936 5.10457 17.6992 4 17.6992ZM14 15.6764C14 14.5593 14.8954 13.6537 16 13.6537C17.1046 13.6537 18 14.5593 18 15.6764C18 16.7936 17.1046 17.6992 16 17.6992C14.8954 17.6992 14 16.7936 14 15.6764Z" fill="currentColor"/>
           </svg>
@@ -5725,6 +5725,16 @@
                                     spaceChatMessages.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'end' });
                                   }
 
+                                  // Also add to main chat for synchronization (with unique IDs)
+                                  const mainChatMessages = document.getElementById('chatMessages');
+                                  if (mainChatMessages) {
+                                    const mainVerificationResult = verificationResult
+                                      .replace('id="verificationResult"', 'id="verificationResultMain"')
+                                      .replace('id="retryAfterVerifyBtn"', 'id="retryAfterVerifyBtnMain"')
+                                      .replace('id="viewJobDetailBtn"', 'id="viewJobDetailBtnMain"');
+                                    mainChatMessages.insertAdjacentHTML('beforeend', mainVerificationResult);
+                                  }
+
                                   setTimeout(() => {
                                     const retryAfterVerifyBtn = document.getElementById('retryAfterVerifyBtn');
                                     const viewJobDetailBtn = document.getElementById('viewJobDetailBtn');
@@ -5748,14 +5758,88 @@
                                         const jobView = document.getElementById('jobView');
 
                                         if (spaceView) spaceView.style.display = 'none';
-                                        if (jobView) jobView.style.display = 'flex';
+                                        if (jobView) {
+                                          jobView.style.display = 'flex';
+                                          // Hide job list and show chat panel
+                                          jobView.classList.add('hide-list');
+                                          jobView.classList.add('show-chat');
+                                        }
 
                                         // Update navigation active state
                                         const navItems = document.querySelectorAll('.nav-item');
                                         navItems.forEach(item => item.classList.remove('active'));
 
                                         const jobNavItem = document.querySelector('[data-view="job"]');
-                                        if (jobNavItem) jobNavItem.classList.add('active');
+                                        if (jobNavItem) {
+                                          jobNavItem.classList.add('active');
+                                        }
+
+                                        // Update toggle button states
+                                        const toggleJobListBtn = document.getElementById('toggleJobList');
+                                        const toggleJobChatBtn = document.getElementById('toggleJobChat');
+                                        if (toggleJobListBtn) {
+                                          toggleJobListBtn.classList.remove('active');
+                                        }
+                                        if (toggleJobChatBtn) {
+                                          toggleJobChatBtn.classList.add('active');
+                                        }
+
+                                        // Copy chat messages from main chat to job chat
+                                        const mainChatMessages = document.getElementById('chatMessages');
+                                        const jobChatMessages = document.getElementById('jobChatMessages');
+                                        if (mainChatMessages && jobChatMessages) {
+                                          jobChatMessages.innerHTML = mainChatMessages.innerHTML;
+                                        }
+                                      });
+                                    }
+
+                                    // Also bind events for main chat buttons
+                                    const retryAfterVerifyBtnMain = document.getElementById('retryAfterVerifyBtnMain');
+                                    const viewJobDetailBtnMain = document.getElementById('viewJobDetailBtnMain');
+
+                                    if (retryAfterVerifyBtnMain) {
+                                      retryAfterVerifyBtnMain.addEventListener('click', function() {
+                                        confirmClickCount++;
+                                        const verifyResultMain = document.getElementById('verificationResultMain');
+                                        if (verifyResultMain) verifyResultMain.remove();
+                                        confirmBtn.click();
+                                      });
+                                    }
+
+                                    if (viewJobDetailBtnMain) {
+                                      viewJobDetailBtnMain.addEventListener('click', function() {
+                                        const spaceView = document.getElementById('spaceView');
+                                        const jobView = document.getElementById('jobView');
+
+                                        if (spaceView) spaceView.style.display = 'none';
+                                        if (jobView) {
+                                          jobView.style.display = 'flex';
+                                          jobView.classList.add('hide-list');
+                                          jobView.classList.add('show-chat');
+                                        }
+
+                                        const navItems = document.querySelectorAll('.nav-item');
+                                        navItems.forEach(item => item.classList.remove('active'));
+
+                                        const jobNavItem = document.querySelector('[data-view="job"]');
+                                        if (jobNavItem) {
+                                          jobNavItem.classList.add('active');
+                                        }
+
+                                        const toggleJobListBtn = document.getElementById('toggleJobList');
+                                        const toggleJobChatBtn = document.getElementById('toggleJobChat');
+                                        if (toggleJobListBtn) {
+                                          toggleJobListBtn.classList.remove('active');
+                                        }
+                                        if (toggleJobChatBtn) {
+                                          toggleJobChatBtn.classList.add('active');
+                                        }
+
+                                        const mainChatMessages = document.getElementById('chatMessages');
+                                        const jobChatMessages = document.getElementById('jobChatMessages');
+                                        if (mainChatMessages && jobChatMessages) {
+                                          jobChatMessages.innerHTML = mainChatMessages.innerHTML;
+                                        }
                                       });
                                     }
                                   }, 100);
