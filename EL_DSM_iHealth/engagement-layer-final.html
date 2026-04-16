@@ -4591,6 +4591,59 @@
 
   <script>
     // Version: 2026-04-07-00:10 - Added Job View
+
+    // GLOBAL HELPER: Sync messages across all chat views
+    function addMessageToAllChats(messageHTML, shouldReplaceIDs = false) {
+      const spaceChatMessages = document.getElementById('spaceChatMessages');
+      const mainChatMessages = document.getElementById('chatMessages');
+      const jobChatMessages = document.getElementById('jobChatMessages');
+
+      // Add to space chat
+      if (spaceChatMessages) {
+        spaceChatMessages.insertAdjacentHTML('beforeend', messageHTML);
+        if (spaceChatMessages.lastElementChild) {
+          spaceChatMessages.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'end' });
+        }
+      }
+
+      // Add to main chat (with unique IDs if needed to avoid conflicts)
+      if (mainChatMessages) {
+        let mainMessageHTML = messageHTML;
+        if (shouldReplaceIDs) {
+          // Replace IDs to avoid conflicts
+          mainMessageHTML = messageHTML
+            .replace(/id="([^"]+)"/g, 'id="$1Main"');
+        }
+        mainChatMessages.insertAdjacentHTML('beforeend', mainMessageHTML);
+      }
+
+      // Add to job chat (with unique IDs if needed to avoid conflicts)
+      if (jobChatMessages) {
+        let jobMessageHTML = messageHTML;
+        if (shouldReplaceIDs) {
+          // Replace IDs to avoid conflicts
+          jobMessageHTML = messageHTML
+            .replace(/id="([^"]+)"/g, 'id="$1Job"');
+        }
+        jobChatMessages.insertAdjacentHTML('beforeend', jobMessageHTML);
+      }
+    }
+
+    // GLOBAL HELPER: Remove element from all chat views by ID
+    function removeFromAllChats(elementId) {
+      // Remove from space chat
+      const spaceElement = document.getElementById(elementId);
+      if (spaceElement) spaceElement.remove();
+
+      // Remove from main chat (with Main suffix)
+      const mainElement = document.getElementById(elementId + 'Main');
+      if (mainElement) mainElement.remove();
+
+      // Remove from job chat (with Job suffix)
+      const jobElement = document.getElementById(elementId + 'Job');
+      if (jobElement) jobElement.remove();
+    }
+
     // Activate Job button handler
     function activateJobHandler() {
       console.log('activateJobHandler called');
@@ -4723,14 +4776,14 @@
               if (isFirstLoad) {
                 const spaceChatMessages = document.getElementById('spaceChatMessages');
                 if (spaceChatMessages) {
-                  spaceChatMessages.insertAdjacentHTML('beforeend', `
+                  addMessageToAllChats(`
                     <div class="message-group" id="spaceInitialLoading">
                       <div class="loading-indicator">
                         <div class="loading-dots"><span></span><span></span><span></span></div>
                         <span class="loading-text">Gathering data & information</span>
                       </div>
                     </div>
-                  `);
+                  `, true);
                 }
 
                 setTimeout(() => {
@@ -4741,10 +4794,9 @@
                   }
 
                   if (spaceChatMessages) {
-                    const loading = document.getElementById('spaceInitialLoading');
-                    if (loading) loading.remove();
+                    removeFromAllChats('spaceInitialLoading');
 
-                    spaceChatMessages.insertAdjacentHTML('beforeend', `
+                    addMessageToAllChats(`
                       <div class="message-group">
                         <div class="ai-message">
                           <div class="ai-message-content">Hello! I'm here to help you with your Space tasks.</div>
@@ -4755,7 +4807,7 @@
                           </div>
                         </div>
                       </div>
-                    `);
+                    `, false);
                   }
                 }, 2500);
               }
@@ -4877,11 +4929,12 @@
         if (toggleSpaceChatBtn) toggleSpaceChatBtn.classList.add('active');
 
         // Copy chat messages to space chat panel
-        const mainChatMessages = document.getElementById('chatMessages');
-        const spaceChatMessages = document.getElementById('spaceChatMessages');
-        if (mainChatMessages && spaceChatMessages) {
-          spaceChatMessages.innerHTML = mainChatMessages.innerHTML;
-        }
+        // NOTE: Disabled - using addMessageToAllChats() for sync instead
+        // const mainChatMessages = document.getElementById('chatMessages');
+        // const spaceChatMessages = document.getElementById('spaceChatMessages');
+        // if (mainChatMessages && spaceChatMessages) {
+        //   spaceChatMessages.innerHTML = mainChatMessages.innerHTML;
+        // }
       }
 
       // Disable "View Space" button since we're already in Space View
@@ -4919,15 +4972,16 @@
             </div>
           </div>
         `;
-        spaceChatMessages.insertAdjacentHTML('beforeend', loadingMessage);
+        addMessageToAllChats(loadingMessage, true);
         spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
       }
 
       // Copy chat messages to space chat panel
-      const chatMessages = document.getElementById('chatMessages');
-      if (chatMessages && spaceChatMessages) {
-        spaceChatMessages.innerHTML = chatMessages.innerHTML;
-      }
+      // NOTE: Disabled because we now use addMessageToAllChats() for synchronization
+      // const chatMessages = document.getElementById('chatMessages');
+      // if (chatMessages && spaceChatMessages) {
+      //   spaceChatMessages.innerHTML = chatMessages.innerHTML;
+      // }
 
       // Hide bottom input area
       const bottomInputArea = document.querySelector('.input-area-bottom');
@@ -4969,11 +5023,8 @@
 
         const spaceChatMessages = document.getElementById('spaceChatMessages');
         if (spaceChatMessages) {
-          // Remove loading indicator
-          const loading = document.getElementById('spaceInitialLoading');
-          if (loading) {
-            loading.remove();
-          }
+          // Remove loading indicator from all chats
+          removeFromAllChats('spaceInitialLoading');
 
           // Show AI message with 32px top margin
           const aiMessage = `
@@ -4992,7 +5043,7 @@
               </div>
             </div>
           `;
-          spaceChatMessages.insertAdjacentHTML('beforeend', aiMessage);
+          addMessageToAllChats(aiMessage, false);
 
           // Scroll to bottom
           spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
@@ -5133,7 +5184,7 @@
               </div>
             `;
             if (spaceChatMessages) {
-              spaceChatMessages.insertAdjacentHTML('beforeend', fileMessage);
+              addMessageToAllChats(fileMessage, false);
               spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
             }
 
@@ -5156,7 +5207,7 @@
                 </div>
               `;
               if (spaceChatMessages) {
-                spaceChatMessages.insertAdjacentHTML('beforeend', aiResponse);
+                addMessageToAllChats(aiResponse, false);
                 spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
               }
 
@@ -5212,7 +5263,7 @@
                     </div>
                   </div>
                 `;
-                spaceChatMessages.insertAdjacentHTML('beforeend', loadingMsg);
+                addMessageToAllChats(loadingMsg, true);
                 spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
               }, 300);
 
@@ -5333,9 +5384,8 @@
                   }, 100);
                 }
 
-                // Remove loading
-                const loading = document.getElementById('analysisLoading');
-                if (loading) loading.remove();
+                // Remove loading from all chats
+                removeFromAllChats('analysisLoading');
 
                 // Show AI message in chat
                 const aiMessage = `
@@ -5354,7 +5404,7 @@
                     </div>
                   </div>
                 `;
-                spaceChatMessages.insertAdjacentHTML('beforeend', aiMessage);
+                addMessageToAllChats(aiMessage, false);
                 spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
 
                 // Update state for next Yes
@@ -5382,7 +5432,7 @@
                     </div>
                   </div>
                 `;
-                spaceChatMessages.insertAdjacentHTML('beforeend', loadingMsg);
+                addMessageToAllChats(loadingMsg, true);
                 spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
               }, 300);
 
@@ -5537,9 +5587,8 @@
                   }, 100);
                 }
 
-                // Remove loading
-                const loading = document.getElementById('recommendationLoading');
-                if (loading) loading.remove();
+                // Remove loading from all chats
+                removeFromAllChats('recommendationLoading');
 
                 // Show AI message
                 const aiMessage = `
@@ -5558,7 +5607,7 @@
                     </div>
                   </div>
                 `;
-                spaceChatMessages.insertAdjacentHTML('beforeend', aiMessage);
+                addMessageToAllChats(aiMessage, false);
                 spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
 
                 // Update state
@@ -5602,14 +5651,13 @@
                           </div>
                         </div>
                       `;
-                      spaceChatMessages.insertAdjacentHTML('beforeend', loadingMsg);
+                      addMessageToAllChats(loadingMsg, true);
                       spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
 
                       // Decide which path based on click count
                       setTimeout(() => {
-                        // Remove loading
-                        const loading = document.getElementById('addingBinsLoading');
-                        if (loading) loading.remove();
+                        // Remove loading from all chats
+                        removeFromAllChats('addingBinsLoading');
 
                         if (confirmClickCount === 1) {
                           // FIRST CLICK: Show timeout error
@@ -5648,7 +5696,7 @@
                               </div>
                             </div>
                           `;
-                          spaceChatMessages.insertAdjacentHTML('beforeend', timeoutError);
+                          addMessageToAllChats(timeoutError, true);
                           if (spaceChatMessages.lastElementChild) {
                             spaceChatMessages.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'end' });
                           }
@@ -5661,8 +5709,7 @@
                             // Verify Current State button
                             if (verifyBtn) {
                               verifyBtn.addEventListener('click', function() {
-                                const errorMsg = document.getElementById('timeoutError');
-                                if (errorMsg) errorMsg.remove();
+                                removeFromAllChats('timeoutError');
 
                                 const verifyLoading = `
                                   <div class="message-group" id="verifyLoading">
@@ -5676,14 +5723,13 @@
                                     </div>
                                   </div>
                                 `;
-                                spaceChatMessages.insertAdjacentHTML('beforeend', verifyLoading);
+                                addMessageToAllChats(verifyLoading, true);
                                 if (spaceChatMessages.lastElementChild) {
                                   spaceChatMessages.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'end' });
                                 }
 
                                 setTimeout(() => {
-                                  const loadingElem = document.getElementById('verifyLoading');
-                                  if (loadingElem) loadingElem.remove();
+                                  removeFromAllChats('verifyLoading');
 
                                   const verificationResult = `
                                     <div class="message-group" id="verificationResult">
@@ -5720,7 +5766,7 @@
                                       </div>
                                     </div>
                                   `;
-                                  spaceChatMessages.insertAdjacentHTML('beforeend', verificationResult);
+                                  addMessageToAllChats(verificationResult, true);
                                   if (spaceChatMessages.lastElementChild) {
                                     spaceChatMessages.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'end' });
                                   }
@@ -5743,9 +5789,8 @@
                                       retryAfterVerifyBtn.addEventListener('click', function() {
                                         // Increment click count to trigger success on next attempt
                                         confirmClickCount++;
-                                        // Remove verification result
-                                        const verifyResult = document.getElementById('verificationResult');
-                                        if (verifyResult) verifyResult.remove();
+                                        // Remove verification result from all chats
+                                        removeFromAllChats('verificationResult');
                                         // Trigger confirm button click programmatically
                                         confirmBtn.click();
                                       });
@@ -5786,10 +5831,11 @@
 
                                         // Copy chat messages from main chat to job chat
                                         const mainChatMessages = document.getElementById('chatMessages');
-                                        const jobChatMessages = document.getElementById('jobChatMessages');
-                                        if (mainChatMessages && jobChatMessages) {
-                                          jobChatMessages.innerHTML = mainChatMessages.innerHTML;
-                                        }
+                                        // NOTE: Disabled - messages synced via addMessageToAllChats()
+                                        // const jobChatMessages = document.getElementById('jobChatMessages');
+                                        // if (mainChatMessages && jobChatMessages) {
+                                        //   jobChatMessages.innerHTML = mainChatMessages.innerHTML;
+                                        // }
                                       });
                                     }
 
@@ -5836,10 +5882,11 @@
                                         }
 
                                         const mainChatMessages = document.getElementById('chatMessages');
-                                        const jobChatMessages = document.getElementById('jobChatMessages');
-                                        if (mainChatMessages && jobChatMessages) {
-                                          jobChatMessages.innerHTML = mainChatMessages.innerHTML;
-                                        }
+                                        // NOTE: Disabled - messages synced via addMessageToAllChats()
+                                        // const jobChatMessages = document.getElementById('jobChatMessages');
+                                        // if (mainChatMessages && jobChatMessages) {
+                                        //   jobChatMessages.innerHTML = mainChatMessages.innerHTML;
+                                        // }
                                       });
                                     }
                                   }, 100);
@@ -5850,8 +5897,7 @@
                             // Retry Update button
                             if (retryBtn) {
                               retryBtn.addEventListener('click', function() {
-                                const errorMsg = document.getElementById('timeoutError');
-                                if (errorMsg) errorMsg.remove();
+                                removeFromAllChats('timeoutError');
                                 // Increment click count to trigger success on next attempt
                                 confirmClickCount++;
                                 // Trigger confirm button click programmatically
@@ -5949,7 +5995,7 @@
                               </div>
                             </div>
                           `;
-                          spaceChatMessages.insertAdjacentHTML('beforeend', completionCard);
+                          addMessageToAllChats(completionCard, false);
                           if (spaceChatMessages.lastElementChild) {
                             spaceChatMessages.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'end' });
                           }
@@ -5979,7 +6025,7 @@
                     </div>
                   </div>
                 `;
-                spaceChatMessages.insertAdjacentHTML('beforeend', loadingMsg);
+                addMessageToAllChats(loadingMsg, false);
                 spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
               }, 300);
 
@@ -6012,11 +6058,8 @@
 
                 // Step 3: After 2.5 seconds, remove loading and skeleton, show AI message and real chart simultaneously
                 setTimeout(() => {
-                  // Remove AI loading
-                  const loading = document.getElementById('salesDataLoading');
-                  if (loading) {
-                    loading.remove();
-                  }
+                  // Remove AI loading from all chats
+                  removeFromAllChats('salesDataLoading');
 
                   // Show AI response message
                   const aiConfirmMessage = `
@@ -6035,7 +6078,7 @@
                       </div>
                     </div>
                   `;
-                  spaceChatMessages.insertAdjacentHTML('beforeend', aiConfirmMessage);
+                  addMessageToAllChats(aiConfirmMessage, false);
                   spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
 
                   // Replace skeleton card with real chart
@@ -6192,15 +6235,12 @@
                     </div>
                   </div>
                 `;
-                spaceChatMessages.insertAdjacentHTML('beforeend', loadingJobCreation);
+                addMessageToAllChats(loadingJobCreation, true);
                 spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
 
                 // After 2.5 seconds, remove loading and show confirmation + job card
                 setTimeout(() => {
-                  const loading = document.getElementById('jobCreationLoading');
-                  if (loading) {
-                    loading.remove();
-                  }
+                  removeFromAllChats('jobCreationLoading');
 
                   // Show complete confirmation message with all three parts in ONE message-group
                   const jobConfirmation = `
@@ -6259,7 +6299,7 @@
                       </div>
                     </div>
                   `;
-                  spaceChatMessages.insertAdjacentHTML('beforeend', jobConfirmation);
+                  addMessageToAllChats(jobConfirmation, false);
                   spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
 
                   // Add click handler for new Activate Job button
@@ -6281,7 +6321,7 @@
                           <div class="user-message">Activate Job</div>
                         </div>
                       `;
-                      spaceChatMessages.insertAdjacentHTML('beforeend', userActivateMsg);
+                      addMessageToAllChats(userActivateMsg, false);
                       spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
 
                       // Loading indicator
@@ -6296,16 +6336,13 @@
                           </div>
                         </div>
                       `;
-                      spaceChatMessages.insertAdjacentHTML('beforeend', loadingMsg);
+                      addMessageToAllChats(loadingMsg, true);
                       spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
 
                       // AI confirmation
                       setTimeout(() => {
-                        // Remove loading indicator
-                        const loading = document.getElementById('activateLoadingIndicator');
-                        if (loading) {
-                          loading.remove();
-                        }
+                        // Remove loading indicator from all chats
+                        removeFromAllChats('activateLoadingIndicator');
 
                         const activationConfirm = `
                           <div class="message-group">
@@ -6323,7 +6360,7 @@
                             </div>
                           </div>
                         `;
-                        spaceChatMessages.insertAdjacentHTML('beforeend', activationConfirm);
+                        addMessageToAllChats(activationConfirm, false);
                         spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
 
                         // Schedule job push notification after 10 seconds
@@ -6361,7 +6398,7 @@
                     </div>
                   </div>
                 `;
-                spaceChatMessages.insertAdjacentHTML('beforeend', messageWithLoading);
+                addMessageToAllChats(messageWithLoading, true);
                 spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
 
                 // After 2 seconds, remove loading and show final message with recommendation
@@ -6420,7 +6457,7 @@
                             </div>
                           </div>
                         `;
-                        spaceChatMessages.insertAdjacentHTML('beforeend', finalGuidanceMessage);
+                        addMessageToAllChats(finalGuidanceMessage, false);
                         spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
                       }, 2000);
                     }, 2000);
@@ -6470,7 +6507,7 @@
                   <div class="user-message">Option ${optionNum}</div>
                 </div>
               `;
-              spaceChatMessages.insertAdjacentHTML('beforeend', userSelectionMessage);
+              addMessageToAllChats(userSelectionMessage, false);
               spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
 
               // Display loading message
@@ -6487,16 +6524,13 @@
                     </div>
                   </div>
                 `;
-                spaceChatMessages.insertAdjacentHTML('beforeend', loadingMessage);
+                addMessageToAllChats(loadingMessage, true);
                 spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
 
                 // Display task completion card after 3 seconds
                 setTimeout(() => {
                   // Remove loading message
-                  const loadingMsg = document.getElementById('loadingMessage');
-                  if (loadingMsg) {
-                    loadingMsg.remove();
-                  }
+                  removeFromAllChats('loadingMessage');
 
                   const completionCard = `
                     <div class="message-group">
@@ -6586,7 +6620,7 @@
                       </div>
                     </div>
                   `;
-                  spaceChatMessages.insertAdjacentHTML('beforeend', completionCard);
+                  addMessageToAllChats(completionCard, false);
                   spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
 
                   // Step 2: AI automatically suggests weekly monitoring after card appears
@@ -6615,7 +6649,7 @@ Would you like to add other factors to the analysis?
                         </div>
                       </div>
                     `;
-                    spaceChatMessages.insertAdjacentHTML('beforeend', suggestionMessage);
+                    addMessageToAllChats(suggestionMessage, false);
                     spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
                   }, 1000);
                 }, 3000);
@@ -6632,28 +6666,8 @@ Would you like to add other factors to the analysis?
       const spaceChatMessages = document.getElementById('spaceChatMessages');
       const jobChatMessages = document.getElementById('jobChatMessages');
 
-      if (chatMessages) {
-        chatMessages.insertAdjacentHTML('beforeend', messageHTML);
-      }
-      if (spaceChatMessages) {
-        spaceChatMessages.insertAdjacentHTML('beforeend', messageHTML);
-      }
-      if (jobChatMessages) {
-        jobChatMessages.insertAdjacentHTML('beforeend', messageHTML);
-      }
-
-      // Scroll after DOM updates - use scrollIntoView for smooth scrolling
-      setTimeout(() => {
-        if (chatMessages && chatMessages.lastElementChild) {
-          chatMessages.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'end' });
-        }
-        if (spaceChatMessages && spaceChatMessages.lastElementChild) {
-          spaceChatMessages.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'end' });
-        }
-        if (jobChatMessages && jobChatMessages.lastElementChild) {
-          jobChatMessages.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'end' });
-        }
-      }, 100);
+      // Use helper function instead of direct insertion
+      addMessageToAllChats(messageHTML, false);
     }
 
     function addUserMessage(text) {
@@ -7123,8 +7137,8 @@ Would you like to add other factors to the analysis?
           const spaceChatMessages = document.getElementById('spaceChatMessages');
 
           if (mainChatMessages && spaceChatMessages) {
-            // Clone all messages from main chat
-            spaceChatMessages.innerHTML = mainChatMessages.innerHTML;
+            // NOTE: Disabled - messages are already synced via addMessageToAllChats()
+            // spaceChatMessages.innerHTML = mainChatMessages.innerHTML;
           }
 
           // Setup Space chat input handlers (bind once when opening for the first time)
@@ -7155,7 +7169,7 @@ Would you like to add other factors to the analysis?
                       <div class="user-message">${text}</div>
                     </div>
                   `;
-                  spaceChatMessages.insertAdjacentHTML('beforeend', userMessage);
+                  addMessageToAllChats(userMessage, false);
                   spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
                 }
 
@@ -7173,15 +7187,12 @@ Would you like to add other factors to the analysis?
                       </div>
                     </div>
                   `;
-                  spaceChatMessages.insertAdjacentHTML('beforeend', loadingMsg);
+                  addMessageToAllChats(loadingMsg, true);
                   spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
 
                   // After 1.5 seconds, remove loading and show AI response
                   setTimeout(() => {
-                    const loading = document.getElementById('defaultLoading');
-                    if (loading) {
-                      loading.remove();
-                    }
+                    removeFromAllChats('defaultLoading');
 
                     // Show AI response
                     const aiResponse = `
@@ -7200,7 +7211,7 @@ Would you like to add other factors to the analysis?
                         </div>
                       </div>
                     `;
-                    spaceChatMessages.insertAdjacentHTML('beforeend', aiResponse);
+                    addMessageToAllChats(aiResponse, false);
                     spaceChatMessages.scrollTop = spaceChatMessages.scrollHeight;
                   }, 1500);
                 }, 300);
