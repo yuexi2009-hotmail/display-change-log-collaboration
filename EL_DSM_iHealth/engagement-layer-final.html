@@ -5819,13 +5819,15 @@
                                           toggleJobChatBtn.classList.add('active');
                                         }
 
-                                        // Copy chat messages from main chat to job chat
-                                        const mainChatMessages = document.getElementById('chatMessages');
-                                        // NOTE: Disabled - messages synced via addMessageToAllChats()
-                                        // const jobChatMessages = document.getElementById('jobChatMessages');
-                                        // if (mainChatMessages && jobChatMessages) {
-                                        //   jobChatMessages.innerHTML = mainChatMessages.innerHTML;
-                                        // }
+                                        // Scroll Job Chat to the last message (instant, no animation)
+                                        const jobChatMessages = document.getElementById('jobChatMessages');
+
+                                        if (jobChatMessages && jobChatMessages.lastElementChild) {
+                                          setTimeout(() => {
+                                            // Scroll to bottom instantly without smooth animation
+                                            jobChatMessages.scrollTop = jobChatMessages.scrollHeight;
+                                          }, 0);
+                                        }
                                       });
                                     }
 
