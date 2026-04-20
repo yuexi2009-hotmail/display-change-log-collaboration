@@ -8359,7 +8359,15 @@ Please review the details below.</div>
           if (mainContent) mainContent.style.display = 'flex';
           if (chatView) chatView.style.display = 'flex';
           if (welcomeView) welcomeView.style.display = 'none';
-          if (topBar) topBar.style.display = 'flex';
+          if (topBar) {
+            topBar.style.display = 'flex';
+            // Update top bar title
+            const topBarTitle = topBar.querySelector('.top-bar-title');
+            if (topBarTitle) {
+              topBarTitle.textContent = inputValue;
+            }
+            topBar.classList.add('chat-mode');
+          }
           if (bottomInputArea) bottomInputArea.style.display = 'flex';
 
           // Update navigation active state to Conversations (index 0)
@@ -8387,6 +8395,14 @@ Please review the details below.</div>
 
           // Clear input
           this.value = '';
+
+          // Show loading and trigger AI response (same as Chat View workflow)
+          showLoading();
+
+          setTimeout(() => {
+            const response = getAIResponse(inputValue);
+            addAIMessage(response.text, { showCreateSpace: response.showCreateSpace });
+          }, 2000);
         }
       });
     }
