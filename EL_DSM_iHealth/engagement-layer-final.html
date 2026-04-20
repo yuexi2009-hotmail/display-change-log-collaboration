@@ -4608,7 +4608,7 @@
                     <!-- Hidden file input -->
                     <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" style="display: none;">
                     <!-- Select file button - Updated height and border color -->
-                    <button id="selectFileBtn" style="display: flex; height: 36px; padding: 10px; justify-content: center; align-items: center; gap: 6px; border-radius: 8px; border: 1px solid #BCC3CA; background: transparent; color: #0070F2; font-size: 14px; font-weight: 600; font-family: '72', sans-serif; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='rgba(0,112,242,0.05)'" onmouseout="this.style.background='transparent'">
+                    <button id="selectFileBtn" onclick="document.getElementById('fileInput').click()" style="display: flex; height: 36px; padding: 10px; justify-content: center; align-items: center; gap: 6px; border-radius: 8px; border: 1px solid #BCC3CA; background: transparent; color: #0070F2; font-size: 14px; font-weight: 600; font-family: '72', sans-serif; cursor: pointer; transition: all 0.2s;" onmouseover="this.style.background='rgba(0,112,242,0.05)'" onmouseout="this.style.background='transparent'">
                       Select file
                     </button>
                   </div>
@@ -5526,6 +5526,13 @@
               if (spaceContent) spaceContent.classList.add('loaded');
               if (spaceDataCards) spaceDataCards.classList.add('loaded');
 
+              // Ensure file upload is initialized when entering Space View directly
+              setTimeout(() => {
+                if (typeof window.setupFileUpload === 'function') {
+                  window.setupFileUpload();
+                }
+              }, 100);
+
               // Only show loading animation on first load
               if (isFirstLoad) {
                 const spaceChatMessages = document.getElementById('spaceChatMessages');
@@ -5805,7 +5812,7 @@
       }, 2500);
 
       // Setup File Upload for Customize Data Card
-      const setupFileUpload = () => {
+      window.setupFileUpload = () => {
         const uploadArea = document.getElementById('uploadArea');
         const fileInput = document.getElementById('fileInput');
         const selectFileBtn = document.getElementById('selectFileBtn');
@@ -5975,7 +5982,7 @@
       };
 
       // Initialize file upload after a short delay to ensure DOM is ready
-      setTimeout(setupFileUpload, 100);
+      setTimeout(window.setupFileUpload, 100);
 
       // Setup Space View input handler
       const spaceInput = document.querySelector('.space-chat-input-wrapper textarea');
