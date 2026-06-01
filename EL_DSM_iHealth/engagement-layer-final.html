@@ -637,20 +637,57 @@
     }
 
     /* Doc search card wrapper — bleed past chat padding for horizontal scroll */
+    /* Doc search carousel container */
+    .doc-search-carousel {
+      position: relative;
+      width: 100%;
+    }
+
     .doc-search-cards-wrapper {
       display: flex;
       flex-direction: row;
       gap: 12px;
-      overflow-x: auto;
-      overflow-y: visible;
-      padding-bottom: 12px;
+      overflow: hidden;
       width: 100%;
       box-sizing: border-box;
+      padding: 2px 0 4px 0;
     }
+
+    /* Nav arrow buttons */
+    .doc-search-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: box-shadow 0.15s, opacity 0.15s;
+    }
+    .doc-search-nav:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.18); }
+    .doc-search-nav.hidden { opacity: 0; pointer-events: none; }
+    .doc-search-nav-prev { left: -18px; }
+    .doc-search-nav-next { right: -18px; }
+    .doc-search-nav svg { color: #0070f2; }
 
     .doc-search-slot {
       width: 100%;
-      margin: 8px 0;
+      margin: 0;
+      padding: 0;
+      line-height: 0;
+      font-size: 0;
+    }
+
+    .doc-search-slot > * {
+      line-height: normal;
+      font-size: 14px;
     }
     .doc-search-cards-wrapper .sapFCard {
       overflow: hidden !important;
@@ -900,12 +937,13 @@
       padding: 0;
       flex-direction: column;
       align-items: flex-start;
-      gap: 8px;
+      gap: 4px;
       align-self: flex-start;
       color: #131E29;
       font-size: 14px;
       line-height: 1.6;
-      max-width: 80%;
+      max-width: 100%;
+      width: 100%;
       background: transparent;
       white-space: pre-line;
     }
@@ -7782,7 +7820,8 @@ Would you like to add other factors to the analysis?
         let keywords = lowerMsg;
         stopWords.forEach(w => { keywords = keywords.replace(new RegExp('\\b' + w + '\\b', 'g'), ' '); });
         keywords = keywords.replace(/\s+/g, ' ').trim() || 'brake control';
-        return { text: 'I found <strong>5 documents</strong> matching your search. Here are the results:', showDocSearch: true, docQuery: keywords };
+        const docSearchUrl = `http://localhost:8080/document-search-app/index.html?q=${encodeURIComponent(keywords)}`;
+        return { text: `Found <strong>300 results</strong> across your document library. Showing the <strong>Top 5</strong> matched results — <a href="${docSearchUrl}" target="_blank" style="color:#0070f2;text-decoration:none;font-weight:500;">view all results in Document Search ↗</a>`, showDocSearch: true, docQuery: keywords };
       }
 
       // Step 1: Check for "change fix bin assignment for product TGXX" intent
@@ -8600,108 +8639,124 @@ Please review the details below.</div>
       const chatMessages = document.getElementById('chatMessages');
       if (!chatMessages) return;
 
-      // Use the slot inside the message if provided, otherwise append to chat
-      const containerId = 'docSearchCards_' + Date.now();
-      if (slotId) {
-        // Wait for slot to be in DOM (syncMessageToAllChats just ran)
-        setTimeout(function() {
-          const slot = document.getElementById(slotId);
-          if (slot) {
-            slot.innerHTML = `<div id="${containerId}" class="doc-search-cards-wrapper"></div>`;
-          }
-        }, 50);
-      } else {
-        chatMessages.insertAdjacentHTML('beforeend', `<div id="${containerId}" class="doc-search-cards-wrapper"></div>`);
-      }
-      chatMessages.scrollTop = chatMessages.scrollHeight;
+      const ts = Date.now();
+      const carouselId = 'docCarousel_' + ts;
+      const wrapperId  = 'docWrapper_' + ts;
+      const prevBtnId  = 'docPrev_' + ts;
+      const nextBtnId  = 'docNext_' + ts;
+
+      const carouselHTML = `
+        <div id="${carouselId}" class="doc-search-carousel">
+          <button id="${prevBtnId}" class="doc-search-nav doc-search-nav-prev hidden" onclick="docNavClick('${wrapperId}','${prevBtnId}','${nextBtnId}',-1)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0070f2" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div id="${wrapperId}" class="doc-search-cards-wrapper"></div>
+          <button id="${nextBtnId}" class="doc-search-nav doc-search-nav-next" onclick="docNavClick('${wrapperId}','${prevBtnId}','${nextBtnId}',1)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0070f2" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>`;
+
+      const injectCarousel = function() {
+        const slot = slotId ? document.getElementById(slotId) : null;
+        if (slot) { slot.innerHTML = carouselHTML; }
+        else { chatMessages.insertAdjacentHTML('beforeend', carouselHTML); }
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      };
+
+      if (slotId) { setTimeout(injectCarousel, 50); }
+      else { injectCarousel(); }
 
       whenUI5Ready(function() {
-        // Small delay to ensure slot innerHTML has been set
         setTimeout(function() {
-        var oContainer = document.getElementById(containerId);
-        if (!oContainer) return;
+          var oContainer = document.getElementById(wrapperId);
+          if (!oContainer) return;
 
-        oContainer.style.cssText = 'display:flex;flex-direction:row;gap:12px;overflow-x:auto;overflow-y:hidden;padding:4px 0 12px 0;width:100%;';
+          // No scrollbar — overflow hidden, we control position via transform
+          var currentIndex = 0;
+          var cardWidth = 392; // 380px card + 12px gap
+          var maxIndex = 2;    // 5 cards, show 3 at a time → max 2 clicks
 
-        DOC_SEARCH_DATA.forEach(function(doc, idx) {
-          var cardDiv = document.createElement('div');
-          var isFirst = idx === 0;
-          var isLast = idx === DOC_SEARCH_DATA.length - 1;
-          cardDiv.style.cssText = 'min-width:380px;max-width:380px;flex-shrink:0;'
-            + (isFirst ? 'padding-left:2px;' : '')
-            + (isLast ? 'padding-right:2px;' : '');
-          oContainer.appendChild(cardDiv);
+          DOC_SEARCH_DATA.forEach(function(doc, idx) {
+            var cardDiv = document.createElement('div');
+            cardDiv.style.cssText = 'min-width:380px;max-width:380px;flex-shrink:0;'
+              + (idx === 0 ? 'padding-left:2px;' : '')
+              + (idx === DOC_SEARCH_DATA.length - 1 ? 'padding-right:2px;' : '');
+            oContainer.appendChild(cardDiv);
 
-          var att = doc.attachments[0];
-          var passages = att.passages || [];
-          var meta = doc.metadata;
+            var att = doc.attachments[0];
+            var passages = att.passages || [];
+            var meta = doc.metadata;
 
-          var oCard = new sap.f.Card({ width: '380px', height: '480px' });
+            var oCard = new sap.f.Card({ width: '380px', height: '480px' });
+            oCard.setHeader(new sap.f.cards.Header({ title: doc.documentName, subtitle: doc.description, statusText: doc.status }));
 
-          oCard.setHeader(new sap.f.cards.Header({
-            title: doc.documentName,
-            subtitle: doc.description,
-            statusText: doc.status
-          }));
+            var oMetaRow = new sap.m.HBox({
+              wrap: sap.m.FlexWrap.Wrap,
+              items: [
+                new sap.m.HBox({ items: [new sap.m.Label({text:'Type:'}), new sap.m.Text({text:' '+meta.type})] }).addStyleClass('sapUiSmallMarginEnd'),
+                new sap.m.HBox({ items: [new sap.m.Label({text:'Version:'}), new sap.m.Text({text:' '+meta.version})] }).addStyleClass('sapUiSmallMarginEnd'),
+                new sap.m.HBox({ items: [new sap.m.Label({text:'Part:'}), new sap.m.Text({text:' '+meta.part})] })
+              ]
+            }).addStyleClass('card-top-section sapUiTinyMarginBottom');
 
-          // Metadata row
-          var oMetaRow = new sap.m.HBox({
-            wrap: sap.m.FlexWrap.Wrap,
-            items: [
-              new sap.m.HBox({ items: [new sap.m.Label({text:'Type:'}), new sap.m.Text({text:' '+meta.type})] }).addStyleClass('sapUiSmallMarginEnd'),
-              new sap.m.HBox({ items: [new sap.m.Label({text:'Version:'}), new sap.m.Text({text:' '+meta.version})] }).addStyleClass('sapUiSmallMarginEnd'),
-              new sap.m.HBox({ items: [new sap.m.Label({text:'Part:'}), new sap.m.Text({text:' '+meta.part})] })
-            ]
-          }).addStyleClass('card-top-section sapUiTinyMarginBottom');
-
-          // Attachment content tab body
-          var oAttVBox = new sap.m.VBox();
-          oAttVBox.addItem(new sap.m.HBox({
-            justifyContent: sap.m.FlexJustifyContent.SpaceBetween,
-            items: [
-              new sap.m.Link({text: att.name}),
-              new sap.m.Text({text: passages.length + ' match' + (passages.length !== 1 ? 'es' : '')})
-            ]
-          }).addStyleClass('sapUiTinyMarginBottom'));
-          passages.forEach(function(p) {
-            oAttVBox.addItem(new sap.m.Text({text: p.text, wrapping: true}).addStyleClass('sapUiTinyMarginBottom'));
-          });
-          if (att.matchedImages && att.matchedImages.length) {
+            var oAttVBox = new sap.m.VBox();
             oAttVBox.addItem(new sap.m.HBox({
               justifyContent: sap.m.FlexJustifyContent.SpaceBetween,
+              items: [new sap.m.Link({text: att.name}), new sap.m.Text({text: passages.length + ' match' + (passages.length !== 1 ? 'es' : '')})]
+            }).addStyleClass('sapUiTinyMarginBottom'));
+            passages.forEach(function(p) { oAttVBox.addItem(new sap.m.Text({text: p.text, wrapping: true}).addStyleClass('sapUiTinyMarginBottom')); });
+            if (att.matchedImages && att.matchedImages.length) {
+              oAttVBox.addItem(new sap.m.HBox({
+                justifyContent: sap.m.FlexJustifyContent.SpaceBetween,
+                items: [new sap.m.Label({text:'Matched Images'}), new sap.m.Text({text: att.matchedImages.length + ' image' + (att.matchedImages.length > 1 ? 's' : '')})]
+              }).addStyleClass('sapUiSmallMarginTop sapUiTinyMarginBottom'));
+              oAttVBox.addItem(new sap.m.Image({src: att.matchedImages[0], width:'100%', densityAware:false}));
+            }
+            oAttVBox.addStyleClass('tab-scroll-content');
+
+            var oMetaVBox = new sap.m.VBox({
               items: [
-                new sap.m.Label({text:'Matched Images'}),
-                new sap.m.Text({text: att.matchedImages.length + ' image' + (att.matchedImages.length > 1 ? 's' : '')})
+                new sap.m.Label({text:'Type'}), new sap.m.Text({text: meta.type}).addStyleClass('sapUiTinyMarginBottom'),
+                new sap.m.Label({text:'Version'}), new sap.m.Text({text: meta.version}).addStyleClass('sapUiTinyMarginBottom'),
+                new sap.m.Label({text:'Part'}), new sap.m.Text({text: meta.part}).addStyleClass('sapUiTinyMarginBottom')
               ]
-            }).addStyleClass('sapUiSmallMarginTop sapUiTinyMarginBottom'));
-            oAttVBox.addItem(new sap.m.Image({src: att.matchedImages[0], width:'100%', densityAware:false}));
-          }
-          oAttVBox.addStyleClass('tab-scroll-content');
+            }).addStyleClass('tab-scroll-content');
 
-          // Meta data tab body
-          var oMetaVBox = new sap.m.VBox({
-            items: [
-              new sap.m.Label({text:'Type'}), new sap.m.Text({text: meta.type}).addStyleClass('sapUiTinyMarginBottom'),
-              new sap.m.Label({text:'Version'}), new sap.m.Text({text: meta.version}).addStyleClass('sapUiTinyMarginBottom'),
-              new sap.m.Label({text:'Part'}), new sap.m.Text({text: meta.part}).addStyleClass('sapUiTinyMarginBottom')
-            ]
-          }).addStyleClass('tab-scroll-content');
-
-          var oTabBar = new sap.m.IconTabBar({
-            expandable: false,
-            items: [
+            oCard.setContent(new sap.m.VBox({ items: [oMetaRow, new sap.m.IconTabBar({ expandable: false, items: [
               new sap.m.IconTabFilter({ text: 'Attachment content match', content: oAttVBox }),
               new sap.m.IconTabFilter({ text: 'Meta data', content: oMetaVBox })
-            ]
+            ]})] }));
+            oCard.placeAt(cardDiv);
           });
 
-          oCard.setContent(new sap.m.VBox({ items: [oMetaRow, oTabBar] }));
-          oCard.placeAt(cardDiv);
-        });
-
-        setTimeout(function() { chatMessages.scrollTop = chatMessages.scrollHeight; }, 300);
-        }, 100); // wait for slot to be in DOM
+          setTimeout(function() { chatMessages.scrollTop = chatMessages.scrollHeight; }, 300);
+        }, 100);
       });
+    }
+
+    // Global nav click handler for doc search carousel
+    function docNavClick(wrapperId, prevBtnId, nextBtnId, dir) {
+      var oContainer = document.getElementById(wrapperId);
+      var prevBtn = document.getElementById(prevBtnId);
+      var nextBtn = document.getElementById(nextBtnId);
+      if (!oContainer) return;
+
+      var cardWidth = 392; // 380 + 12 gap
+      var maxIndex = 2;
+      var current = parseInt(oContainer.dataset.index || '0');
+      current = Math.max(0, Math.min(maxIndex, current + dir));
+      oContainer.dataset.index = current;
+
+      // Slide all card children
+      var offset = current * cardWidth;
+      Array.from(oContainer.children).forEach(function(child) {
+        child.style.transform = 'translateX(-' + offset + 'px)';
+        child.style.transition = 'transform 0.3s ease';
+      });
+
+      // Update button visibility
+      if (prevBtn) { prevBtn.classList.toggle('hidden', current === 0); }
+      if (nextBtn) { nextBtn.classList.toggle('hidden', current >= maxIndex); }
     }
 
   </script>
