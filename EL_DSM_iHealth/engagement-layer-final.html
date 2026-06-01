@@ -689,6 +689,22 @@
       line-height: normal;
       font-size: 14px;
     }
+    /* Keyword highlight in doc search cards */
+    mark.doc-search-highlight {
+      font-weight: 700;
+      color: #1d2433;
+      background-color: #DAFDF5;
+      border-radius: 2px;
+      padding: 0;
+    }
+
+    /* Passage text — same gray as card subtitle/description */
+    .doc-search-cards-wrapper .passage-text {
+      font-size: 0.875rem;
+      color: #556b82;
+      line-height: 1.5;
+    }
+
     .doc-search-cards-wrapper .sapFCard {
       overflow: hidden !important;
       background: #FFFFFF !important;
@@ -8635,6 +8651,13 @@ Please review the details below.</div>
       }
     ];
 
+    function highlightDocText(text, query) {
+      if (!query || !text) return text;
+      var escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      var regex = new RegExp('(' + escaped + ')', 'gi');
+      return text.replace(regex, '<mark class="doc-search-highlight">$1</mark>');
+    }
+
     function renderDocSearchCards(query, slotId) {
       const chatMessages = document.getElementById('chatMessages');
       if (!chatMessages) return;
@@ -8674,7 +8697,7 @@ Please review the details below.</div>
           // No scrollbar — overflow hidden, we control position via transform
           var currentIndex = 0;
           var cardWidth = 392; // 380px card + 12px gap
-          var maxIndex = 2;    // 5 cards, show 3 at a time → max 2 clicks
+          var maxIndex = DOC_SEARCH_DATA.length - 1;
 
           DOC_SEARCH_DATA.forEach(function(doc, idx) {
             var cardDiv = document.createElement('div');
@@ -8704,7 +8727,12 @@ Please review the details below.</div>
               justifyContent: sap.m.FlexJustifyContent.SpaceBetween,
               items: [new sap.m.Link({text: att.name}), new sap.m.Text({text: passages.length + ' match' + (passages.length !== 1 ? 'es' : '')})]
             }).addStyleClass('sapUiTinyMarginBottom'));
-            passages.forEach(function(p) { oAttVBox.addItem(new sap.m.Text({text: p.text, wrapping: true}).addStyleClass('sapUiTinyMarginBottom')); });
+            passages.forEach(function(p) {
+              oAttVBox.addItem(new sap.ui.core.HTML({
+                content: '<div class="passage-text sapUiTinyMarginBottom">' + highlightDocText(p.text, query) + '</div>',
+                sanitizeContent: false
+              }));
+            });
             if (att.matchedImages && att.matchedImages.length) {
               oAttVBox.addItem(new sap.m.HBox({
                 justifyContent: sap.m.FlexJustifyContent.SpaceBetween,
@@ -8741,8 +8769,8 @@ Please review the details below.</div>
       var nextBtn = document.getElementById(nextBtnId);
       if (!oContainer) return;
 
-      var cardWidth = 392; // 380 + 12 gap
-      var maxIndex = 2;
+      var cardWidth = 392;
+      var maxIndex = oContainer.children.length - 1;
       var current = parseInt(oContainer.dataset.index || '0');
       current = Math.max(0, Math.min(maxIndex, current + dir));
       oContainer.dataset.index = current;
