@@ -5315,63 +5315,49 @@ sap.ui.require(["sap/ui/core/Fragment"], function(Fragment) {
 // Define a minimal fake UIComponent so controller's getOwnerComponent().getModel() works
 sap.ui.predefine("com/sap/requirements/management/Component", [
   "sap/ui/core/UIComponent",
-  "sap/ui/model/json/JSONModel"
-], function(UIComponent, JSONModel) {
+  "sap/ui/model/json/JSONModel",
+  "sap/ui/core/mvc/XMLView"
+], function(UIComponent, JSONModel, XMLView) {
   "use strict";
   return UIComponent.extend("com.sap.requirements.management.Component", {
     metadata: {},
     init: function() {
       UIComponent.prototype.init.apply(this, arguments);
       this.setModel(new JSONModel(JSON.parse(JSON.stringify(MOCK_DATA))));
+    },
+    createContent: function() {
+      return XMLView.create({
+        id: "app",
+        definition: APP_VIEW_XML
+      });
     }
   });
 });
 
 sap.ui.getCore().attachInit(function() {
   sap.ui.require([
-    "sap/ui/core/UIComponent",
-    "sap/ui/model/json/JSONModel",
-    "sap/ui/core/mvc/XMLView",
+    "sap/ui/core/Component",
+    "sap/ui/core/ComponentContainer",
     "com/sap/requirements/management/Component",
     "com/sap/requirements/management/controller/App",
     "com/sap/requirements/management/model/formatter"
-  ], function(UIComponent, JSONModel, XMLView, AppComponent) {
+  ], function(Component, ComponentContainer) {
 
-    // Create component first so it owns the model
-    // Use the synchronous constructor (no IAsyncContentCreation) —
-    // we will create the view ourselves
-    var oComp = new AppComponent("reqmgmt");
-
-    XMLView.create({
-      id: "app",
-      definition: APP_VIEW_XML
-    }).then(function(oView) {
-
-      // Manually wire: set view's owner component so getOwnerComponent() works
-      // XMLView doesn't have setOwnerComponent, but we can set the model directly
-      // AND patch getOwnerComponent on the controller after it's wired
-      oView.setModel(oComp.getModel());
-
-      // Also expose oComp via the view so controller.getOwnerComponent() finds it
-      // The standard way: oView._oContainerStrongRef = oComp doesn't work directly
-      // Instead patch the controller instance after view init
-      var oController = oView.getController();
-      if (oController) {
-        oController.getOwnerComponent = function() { return oComp; };
-      }
+    Component.create({
+      name: "com.sap.requirements.management",
+      manifest: false
+    }).then(function(oComp) {
 
       if (LOGO_SRC) {
-        oView.attachAfterRendering(function pL() {
-          ["shellBar","compareShellBar","unifiedDiffShellBar"].forEach(function(id) {
-            var sb = oView.byId(id);
-            if (sb && sb.setHomeIcon) sb.setHomeIcon(LOGO_SRC);
-          });
-          oView.detachAfterRendering(pL);
-        });
+        oComp._logoSrc = LOGO_SRC;
       }
 
-      // Place view directly into body — no ComponentContainer wrapper
-      oView.placeAt("content");
+      var oContainer = new ComponentContainer({
+        component: oComp,
+        height: "100%",
+        width: "100%"
+      });
+      oContainer.placeAt("content");
 
     }).catch(function(e) {
       document.body.innerHTML =
