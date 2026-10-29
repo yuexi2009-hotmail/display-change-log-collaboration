@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Monitoring for Handovers</title>
+    <script id="sap-ui-bootstrap"
+        src="https://ui5.sap.com/1.120.17/resources/sap-ui-core.js"
+        data-sap-ui-theme="sap_horizon"
+        data-sap-ui-compatVersion="edge"
+        data-sap-ui-async="true"
+        data-sap-ui-libs="sap.m,sap.f,sap.uxap,sap.ui.layout,sap.ui.comp"
+        data-sap-ui-frameOptions="trusted"
+        data-sap-ui-flexibility-services='[{"connector":"LocalStorageConnector"}]'>
+    </script>
+    <style>
+        html, body { height: 100%; margin: 0; padding: 0; }
+        .tmApp { height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+        .tmFCL { flex: 1; min-height: 0; }
+        .sapUxAPObjectPageSubSection .sapUiRespGrid { padding-left: 0 !important; padding-right: 0 !important; }
+        .sapUxAPObjectPageSubSection .sapUiRespGridSpanXL12,
+        .sapUxAPObjectPageSubSection .sapUiRespGridSpanL12,
+        .sapUxAPObjectPageSubSection .sapUiRespGridSpanM12,
+        .sapUxAPObjectPageSubSection .sapUiRespGridSpanS12 { margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+    </style>
+</head>
+<body class="sapUiBody sapUiSizeCompact">
+<script>
+sap.ui.getCore().attachInit(function () {
+
+    var TASKS_DATA = {"tasks":[{"id":"T001","description":"Handover BOM Transfer to Plant 1000","taskAction":"Transfer BOM","status":"Completed","statusDescription":"All steps completed successfully.","correlationId":"CORR-2024-00101","createdBy":"Maria Schmidt","createdOn":"2024-10-15","subtasks":[{"id":"S001-1","name":"Validate BOM Header","status":"Completed","timestamp":"2024-10-15 08:12","generalItems":[{"message":"BOM header validation passed for material 100-110","status":"Completed"},{"message":"All required fields present and valid","status":"Completed"}]},{"id":"S001-2","name":"Transfer BOM Components","status":"Completed","timestamp":"2024-10-15 09:45","generalItems":[{"message":"12 components transferred successfully","status":"Completed"},{"message":"Batch classification data copied","status":"Completed"}]}]},{"id":"T002","description":"Handover Routing Data for Assembly Line A","taskAction":"Transfer Routing","status":"In Progress","statusDescription":"Task is currently being processed.","correlationId":"CORR-2024-00102","createdBy":"James Chen","createdOn":"2024-10-16","subtasks":[{"id":"S002-1","name":"Validate Routing Operations","status":"Completed","timestamp":"2024-10-16 10:00","generalItems":[{"message":"Routing 10000001 validation started","status":"In Progress"},{"message":"Work center assignment check passed","status":"Completed"}]},{"id":"S002-2","name":"Transfer PRT Assignments","status":"In Progress","timestamp":"2024-10-16 11:30","generalItems":[{"message":"PRT assignment transfer in progress","status":"In Progress"},{"message":"Waiting for capacity confirmation","status":"In Progress"}]}]},{"id":"T003","description":"Handover Material Master Records – Plant 2000","taskAction":"Transfer Material","status":"Failed","statusDescription":"One or more steps encountered an error.","correlationId":"CORR-2024-00103","createdBy":"Anna Müller","createdOn":"2024-10-17","subtasks":[{"id":"S003-1","name":"Validate Material Views","status":"Failed","timestamp":"2024-10-17 14:05","generalItems":[{"message":"MRP view missing for plant 2000","status":"Failed"},{"message":"Storage location data incomplete","status":"Failed"},{"message":"Classification view validation failed","status":"Failed"}]}]},{"id":"T004","description":"Handover Work Center Capacities Q4","taskAction":"Transfer Work Center","status":"Partial Success","statusDescription":"Some steps completed; others failed.","correlationId":"CORR-2024-00104","createdBy":"Lars Hansen","createdOn":"2024-10-18","subtasks":[{"id":"S004-1","name":"Transfer Standard Capacities","status":"Completed","timestamp":"2024-10-18 09:00","generalItems":[{"message":"Standard capacity WC-WELD-01 transferred","status":"Completed"},{"message":"Standard capacity WC-ASSM-02 transferred","status":"Completed"}]},{"id":"S004-2","name":"Transfer Available Capacity","status":"Failed","timestamp":"2024-10-18 10:15","generalItems":[{"message":"Available capacity update failed for WC-PAINT-03","status":"Failed"},{"message":"Shift model mismatch detected","status":"Failed"}]}]},{"id":"T005","description":"Handover Equipment Master – Asset 10004567","taskAction":"Transfer Equipment","status":"Completed","statusDescription":"All steps completed successfully.","correlationId":"CORR-2024-00105","createdBy":"Sophie Dupont","createdOn":"2024-10-19","subtasks":[{"id":"S005-1","name":"Validate Equipment Data","status":"Completed","timestamp":"2024-10-19 07:30","generalItems":[{"message":"Equipment master data validated successfully","status":"Completed"},{"message":"Measurement points transferred","status":"Completed"}]}]},{"id":"T006","description":"Handover Product Costing Variants","taskAction":"Transfer Costing","status":"In Progress","statusDescription":"Task is currently being processed.","correlationId":"CORR-2024-00106","createdBy":"Maria Schmidt","createdOn":"2024-10-20","subtasks":[{"id":"S006-1","name":"Transfer Costing Variants","status":"In Progress","timestamp":"2024-10-20 13:00","generalItems":[{"message":"Costing variant VC01 transfer in progress","status":"In Progress"},{"message":"Overhead rates being calculated","status":"In Progress"}]}]},{"id":"T007","description":"Handover Sales Order Templates","taskAction":"Transfer Sales Order","status":"Completed","statusDescription":"All steps completed successfully.","correlationId":"CORR-2024-00107","createdBy":"James Chen","createdOn":"2024-10-21","subtasks":[{"id":"S007-1","name":"Validate Sales Order Header","status":"Completed","timestamp":"2024-10-21 09:00","generalItems":[{"message":"5 order templates validated and transferred","status":"Completed"}]}]},{"id":"T008","description":"Handover Quality Inspection Plans","taskAction":"Transfer Inspection Plan","status":"Failed","statusDescription":"One or more steps encountered an error.","correlationId":"CORR-2024-00108","createdBy":"Anna Müller","createdOn":"2024-10-22","subtasks":[{"id":"S008-1","name":"Validate Inspection Characteristics","status":"Failed","timestamp":"2024-10-22 15:20","generalItems":[{"message":"Characteristic value catalog missing","status":"Failed"},{"message":"Sampling procedure not found in target system","status":"Failed"}]}]},{"id":"T009","description":"Handover Purchasing Info Records","taskAction":"Transfer Purchase Info","status":"Partial Success","statusDescription":"Some steps completed; others failed.","correlationId":"CORR-2024-00109","createdBy":"Lars Hansen","createdOn":"2024-10-23","subtasks":[{"id":"S009-1","name":"Transfer Standard Price Records","status":"Completed","timestamp":"2024-10-23 11:00","generalItems":[{"message":"48 info records transferred successfully","status":"Completed"}]},{"id":"S009-2","name":"Transfer Condition Records","status":"Failed","timestamp":"2024-10-23 12:30","generalItems":[{"message":"Condition type PBXX not found in target","status":"Failed"}]}]},{"id":"T010","description":"Handover Functional Location Hierarchy","taskAction":"Transfer Func Location","status":"In Progress","statusDescription":"Task is currently being processed.","correlationId":"CORR-2024-00110","createdBy":"Sophie Dupont","createdOn":"2024-10-24","subtasks":[{"id":"S010-1","name":"Transfer Location Structure","status":"In Progress","timestamp":"2024-10-24 08:45","generalItems":[{"message":"Location hierarchy transfer in progress (level 3 of 5)","status":"In Progress"}]}]},{"id":"T011","description":"Handover Production Version Data","taskAction":"Transfer Production Version","status":"Completed","statusDescription":"All steps completed successfully.","correlationId":"CORR-2024-00111","createdBy":"Maria Schmidt","createdOn":"2024-10-25","subtasks":[{"id":"S011-1","name":"Transfer Production Versions","status":"Completed","timestamp":"2024-10-25 10:00","generalItems":[{"message":"Production version 0001 transferred","status":"Completed"},{"message":"Production version 0002 transferred","status":"Completed"}]}]},{"id":"T012","description":"Handover Batch Classification Records","taskAction":"Transfer Batch","status":"Completed","statusDescription":"All steps completed successfully.","correlationId":"CORR-2024-00112","createdBy":"James Chen","createdOn":"2024-10-26","subtasks":[{"id":"S012-1","name":"Transfer Batch Master","status":"Completed","timestamp":"2024-10-26 14:00","generalItems":[{"message":"120 batch records transferred successfully","status":"Completed"}]}]},{"id":"T013","description":"Handover Plant Maintenance Task Lists","taskAction":"Transfer Task List","status":"Failed","statusDescription":"One or more steps encountered an error.","correlationId":"CORR-2024-00113","createdBy":"Anna Müller","createdOn":"2024-10-27","subtasks":[{"id":"S013-1","name":"Transfer Maintenance Operations","status":"Failed","timestamp":"2024-10-27 16:00","generalItems":[{"message":"Activity type not assigned to cost center","status":"Failed"},{"message":"Material component HR-SEAL-44 not found","status":"Failed"}]}]},{"id":"T014","description":"Handover Controlling Cost Centers","taskAction":"Transfer Cost Center","status":"In Progress","statusDescription":"Task is currently being processed.","correlationId":"CORR-2024-00114","createdBy":"Lars Hansen","createdOn":"2024-10-28","subtasks":[{"id":"S014-1","name":"Transfer Cost Center Master","status":"In Progress","timestamp":"2024-10-28 09:30","generalItems":[{"message":"Cost center hierarchy node 10001 transferring","status":"In Progress"}]}]},{"id":"T015","description":"Handover Customer Account Groups","taskAction":"Transfer Account Group","status":"Partial Success","statusDescription":"Some steps completed; others failed.","correlationId":"CORR-2024-00115","createdBy":"Sophie Dupont","createdOn":"2024-10-29","subtasks":[{"id":"S015-1","name":"Transfer Standard Account Groups","status":"Completed","timestamp":"2024-10-29 08:00","generalItems":[{"message":"Account groups KUNA, KUNB transferred","status":"Completed"}]},{"id":"S015-2","name":"Transfer Partner Functions","status":"Failed","timestamp":"2024-10-29 08:45","generalItems":[{"message":"Partner function VE not found in customizing","status":"Failed"}]}]}]};
+
+    function formatStatusState(sStatus) {
+        switch (sStatus) {
+            case "Completed": return "Success";
+            case "Failed": return "Error";
+            case "In Progress": return "Warning";
+            case "Partial Success": return "Warning";
+            default: return "None";
+        }
+    }
+
+    var oTasksModel = new sap.ui.model.json.JSONModel(TASKS_DATA);
+    var oViewModel = new sap.ui.model.json.JSONModel({
+        layout: "OneColumn",
+        actionButtonsInfo: { midColumn: { fullScreen: null, exitFullScreen: null, closeColumn: null }, endColumn: { fullScreen: null, exitFullScreen: null, closeColumn: null } },
+        taskCount: TASKS_DATA.tasks.length,
+        currentTask: null,
+        currentSubtask: null,
+        pageTitle: "",
+        subtaskPageTitle: "",
+        subtaskCount: 0,
+        generalCount: 0
+    });
+
+    // ── VIEWS ──────────────────────────────────────────────────────────────────
+
+    // App View
+    var oAppView = sap.ui.xmlview({ viewContent:
+        '<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.f" xmlns:m="sap.m" displayBlock="true" class="tmApp">' +
+        '<ShellBar id="shellBar" title="Task Monitoring for Handovers" homeIcon="https://ui5.sap.com/1.120.17/resources/sap/ushell/themes/base/img/SAPLogo.svg" showNavButton="{vm>/showNavButton}" navButtonPressed=".onNavBack">' +
+        '<menu><m:Menu><m:MenuItem text="Tasks" icon="sap-icon://document"/></m:Menu></menu>' +
+        '<profile><m:Avatar initials="yx" displaySize="XS" press=".onAvatarPress"/></profile>' +
+        '<searchManager><SearchManager placeholder="Search..."/></searchManager>' +
+        '<additionalContent>' +
+        '<m:Button icon="sap-icon://headset" type="Transparent" tooltip="Support"/>' +
+        '<m:Button icon="sap-icon://sys-help" type="Transparent" tooltip="Help"/>' +
+        '<m:Button icon="sap-icon://bell" type="Transparent" tooltip="Notifications"/>' +
+        '</additionalContent>' +
+        '</ShellBar>' +
+        '<FlexibleColumnLayout id="fcl" layout="{vm>/layout}" backgroundDesign="Solid" class="tmFCL"/>' +
+        '</mvc:View>'
+    });
+
+    // ListReport View
+    var oListView = sap.ui.xmlview({ viewContent:
+        '<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.f" xmlns:fb="sap.ui.comp.filterbar" xmlns:core="sap.ui.core" displayBlock="true">' +
+        '<f:DynamicPage id="dynamicPage" headerExpanded="true" toggleHeaderOnTitleClick="true">' +
+        '<f:title><f:DynamicPageTitle>' +
+        '<f:heading><Title text="Tasks" level="H2"/></f:heading>' +
+        '</f:DynamicPageTitle></f:title>' +
+        '<f:header><f:DynamicPageHeader pinnable="true">' +
+        '<fb:FilterBar id="filterBar" search=".onSearch" showGoOnFB="true" showRestoreButton="false" filterBarExpanded="true" useToolbar="false">' +
+        '<fb:filterGroupItems>' +
+        '<fb:FilterGroupItem groupName="basic" name="filterSearch" label="Search" visibleInFilterBar="true"><fb:control><SearchField id="filterSearch" search=".onSearch" liveChange=".onFilterLiveChange"/></fb:control></fb:FilterGroupItem>' +
+        '<fb:FilterGroupItem groupName="basic" name="filterType" label="Task Action" visibleInFilterBar="true"><fb:control>' +
+        '<Select id="filterType" forceSelection="false" change=".onFilterLiveChange">' +
+        '<core:Item text="" key=""/><core:Item text="Transfer BOM" key="Transfer BOM"/><core:Item text="Transfer Routing" key="Transfer Routing"/><core:Item text="Transfer Material" key="Transfer Material"/><core:Item text="Transfer Work Center" key="Transfer Work Center"/>' +
+        '</Select></fb:control></fb:FilterGroupItem>' +
+        '<fb:FilterGroupItem groupName="basic" name="filterStatus" label="Task Status" visibleInFilterBar="true"><fb:control>' +
+        '<Select id="filterStatus" forceSelection="false" change=".onFilterLiveChange">' +
+        '<core:Item text="" key=""/><core:Item text="Completed" key="Completed"/><core:Item text="Failed" key="Failed"/><core:Item text="In Progress" key="In Progress"/><core:Item text="Partial Success" key="Partial Success"/>' +
+        '</Select></fb:control></fb:FilterGroupItem>' +
+        '</fb:filterGroupItems></fb:FilterBar>' +
+        '</f:DynamicPageHeader></f:header>' +
+        '<f:content>' +
+        '<Table id="tasksTable" items="{tasks>/tasks}" mode="None" noDataText="No tasks found" growing="true" growingThreshold="15" sticky="ColumnHeaders,HeaderToolbar">' +
+        '<headerToolbar><OverflowToolbar>' +
+        '<Title text="Tasks" level="H3"/><Text text="({vm>/taskCount})"/><ToolbarSpacer/>' +
+        '<Button type="Transparent" icon="sap-icon://excel-attachment" tooltip="Export"/>' +
+        '</OverflowToolbar></headerToolbar>' +
+        '<columns>' +
+        '<Column width="8rem"><Text text="ID"/></Column>' +
+        '<Column><Text text="Description"/></Column>' +
+        '<Column width="14rem" minScreenWidth="Tablet" demandPopin="true"><Text text="Type"/></Column>' +
+        '<Column width="10rem" minScreenWidth="Tablet" demandPopin="true"><Text text="Status"/></Column>' +
+        '<Column width="10rem" hAlign="End" minScreenWidth="Desktop" demandPopin="true"><Text text="Created On"/></Column>' +
+        '<Column width="12rem" minScreenWidth="Desktop" demandPopin="true"><Text text="Created By"/></Column>' +
+        '</columns>' +
+        '<items><ColumnListItem type="Navigation" press=".onItemPress">' +
+        '<cells>' +
+        '<Text text="{tasks>id}" wrapping="false"/>' +
+        '<Text text="{tasks>description}"/>' +
+        '<Text text="{tasks>taskAction}"/>' +
+        '<ObjectStatus text="{tasks>status}" state="{path: \'tasks>status\', formatter: \'.formatStatusState\'}"/>' +
+        '<Text text="{tasks>createdOn}"/>' +
+        '<Text text="{tasks>createdBy}"/>' +
+        '</cells></ColumnListItem></items>' +
+        '</Table></f:content></f:DynamicPage></mvc:View>'
+    });
+
+    // Detail View
+    var oDetailView = sap.ui.xmlview({ viewContent:
+        '<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:uxap="sap.uxap" displayBlock="true">' +
+        '<uxap:ObjectPageLayout id="objectPageLayout" useIconTabBar="true" upperCaseAnchorBar="false" showTitleInHeaderContent="false" isChildPage="true">' +
+        '<uxap:headerTitle><uxap:ObjectPageDynamicHeaderTitle>' +
+        '<uxap:heading><Title text="{vm>/pageTitle}" level="H2" wrapping="true"/></uxap:heading>' +
+        '<uxap:navigationActions>' +
+        '<OverflowToolbarButton type="Transparent" icon="sap-icon://decline" press=".handleClose" tooltip="Close"/>' +
+        '</uxap:navigationActions>' +
+        '</uxap:ObjectPageDynamicHeaderTitle></uxap:headerTitle>' +
+        '<uxap:headerContent>' +
+        '<HBox>' +
+        '<VBox class="sapUiLargeMarginEnd">' +
+        '<ObjectStatus title="Type" text="{vm>/currentTask/taskAction}" class="sapUiTinyMarginBottom"/>' +
+        '<ObjectStatus title="Task Status" text="{vm>/currentTask/status}" state="{path: \'vm>/currentTask/status\', formatter: \'.formatStatusState\'}"/>' +
+        '</VBox>' +
+        '<VBox>' +
+        '<ObjectStatus title="Created On" text="{vm>/currentTask/createdOn}" class="sapUiTinyMarginBottom"/>' +
+        '<ObjectStatus title="Created By" text="{vm>/currentTask/createdBy}"/>' +
+        '</VBox>' +
+        '</HBox>' +
+        '</uxap:headerContent>' +
+        '<uxap:sections>' +
+        '<uxap:ObjectPageSection title="Tab 1" titleUppercase="false">' +
+        '<uxap:subSections><uxap:ObjectPageSubSection title=" " fitContainer="true"><uxap:blocks>' +
+        '<Table id="subtaskList" items="{vm>/currentTask/subtasks}" mode="None" showSeparators="Inner" noDataText="No tasks found" width="100%">' +
+        '<headerToolbar><OverflowToolbar>' +
+        '<Title text="Items ({vm>/subtaskCount})" level="H4"/><ToolbarSpacer/>' +
+        '<Button type="Transparent" icon="sap-icon://copy" tooltip="Copy"/>' +
+        '<Button type="Transparent" icon="sap-icon://action-settings" tooltip="Settings"/>' +
+        '<Button type="Transparent" icon="sap-icon://excel-attachment" tooltip="Export"/>' +
+        '<ToolbarSeparator/><Button type="Transparent" icon="sap-icon://navigation-down-arrow" tooltip="More"/>' +
+        '</OverflowToolbar></headerToolbar>' +
+        '<columns>' +
+        '<Column><Text text="Name"/></Column>' +
+        '<Column width="12rem"><Text text="Timestamp"/></Column>' +
+        '<Column width="10rem"><Text text="Status"/></Column>' +
+        '</columns>' +
+        '<items><ColumnListItem type="Navigation" press=".onSubtaskPress">' +
+        '<cells>' +
+        '<Text text="{vm>name}" wrapping="false"/>' +
+        '<Text text="{vm>timestamp}"/>' +
+        '<ObjectStatus text="{vm>status}" state="{path: \'vm>status\', formatter: \'.formatStatusState\'}"/>' +
+        '</cells></ColumnListItem></items>' +
+        '</Table>' +
+        '</uxap:blocks></uxap:ObjectPageSubSection></uxap:subSections>' +
+        '</uxap:ObjectPageSection>' +
+        '<uxap:ObjectPageSection title="Tab 2" titleUppercase="false">' +
+        '<uxap:subSections><uxap:ObjectPageSubSection title=" "><uxap:blocks>' +
+        '<IllustratedMessage illustrationType="sapIllus-NoData" title="No Messages" description="There are no messages for this task."/>' +
+        '</uxap:blocks></uxap:ObjectPageSubSection></uxap:subSections>' +
+        '</uxap:ObjectPageSection>' +
+        '<uxap:ObjectPageSection title="Tab 3" titleUppercase="false">' +
+        '<uxap:subSections><uxap:ObjectPageSubSection title=" "><uxap:blocks>' +
+        '<FlexBox wrap="Wrap">' +
+        '<VBox class="sapUiLargeMarginEnd sapUiSmallMarginBottom">' +
+        '<ObjectStatus title="ID" text="{vm>/currentTask/id}" class="sapUiTinyMarginBottom"/>' +
+        '<ObjectStatus title="Description" text="{vm>/currentTask/description}"/>' +
+        '</VBox>' +
+        '<VBox class="sapUiSmallMarginBottom">' +
+        '<ObjectStatus title="Correlation ID" text="{vm>/currentTask/correlationId}" class="sapUiTinyMarginBottom"/>' +
+        '<ObjectStatus title="Status Description" text="{vm>/currentTask/statusDescription}"/>' +
+        '</VBox>' +
+        '</FlexBox>' +
+        '</uxap:blocks></uxap:ObjectPageSubSection></uxap:subSections>' +
+        '</uxap:ObjectPageSection>' +
+        '</uxap:sections>' +
+        '</uxap:ObjectPageLayout></mvc:View>'
+    });
+
+    // SubtaskDetail View
+    var oSubtaskView = sap.ui.xmlview({ viewContent:
+        '<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:uxap="sap.uxap" displayBlock="true">' +
+        '<uxap:ObjectPageLayout id="subtaskDetailPage" useIconTabBar="true" upperCaseAnchorBar="false" showTitleInHeaderContent="false" isChildPage="true">' +
+        '<uxap:headerTitle><uxap:ObjectPageDynamicHeaderTitle>' +
+        '<uxap:heading><Title text="{vm>/subtaskPageTitle}" level="H2" wrapping="true"/></uxap:heading>' +
+        '<uxap:navigationActions>' +
+        '<OverflowToolbarButton type="Transparent" icon="sap-icon://decline" press=".handleSubtaskClose" tooltip="Close"/>' +
+        '</uxap:navigationActions>' +
+        '</uxap:ObjectPageDynamicHeaderTitle></uxap:headerTitle>' +
+        '<uxap:headerContent>' +
+        '<VBox>' +
+        '<ObjectStatus title="Created By" text="{vm>/currentSubtask/createdBy}" class="sapUiTinyMarginBottom"/>' +
+        '<ObjectStatus title="Created On" text="{vm>/currentSubtask/timestamp}" class="sapUiTinyMarginBottom"/>' +
+        '<ObjectStatus title="Task Status" text="{vm>/currentSubtask/status}" state="{path: \'vm>/currentSubtask/status\', formatter: \'.formatStatusState\'}"/>' +
+        '</VBox>' +
+        '</uxap:headerContent>' +
+        '<uxap:sections>' +
+        '<uxap:ObjectPageSection title="Tab 1" titleUppercase="false">' +
+        '<uxap:subSections><uxap:ObjectPageSubSection title=" " fitContainer="true"><uxap:blocks>' +
+        '<Table id="generalTable" items="{vm>/currentSubtask/generalItems}" noDataText="No data" growing="true" growingThreshold="10" width="100%" sticky="ColumnHeaders,HeaderToolbar">' +
+        '<headerToolbar><OverflowToolbar>' +
+        '<Title text="Items ({vm>/generalCount})" level="H4"/><ToolbarSpacer/>' +
+        '<Button type="Transparent" icon="sap-icon://copy" tooltip="Copy"/>' +
+        '<Button type="Transparent" icon="sap-icon://action-settings" tooltip="Settings"/>' +
+        '<Button type="Transparent" icon="sap-icon://excel-attachment" tooltip="Export"/>' +
+        '<ToolbarSeparator/><Button type="Transparent" icon="sap-icon://navigation-down-arrow" tooltip="More"/>' +
+        '</OverflowToolbar></headerToolbar>' +
+        '<columns>' +
+        '<Column><Text text="Message"/></Column>' +
+        '<Column width="10rem" minScreenWidth="Tablet" demandPopin="true"><Text text="Status"/></Column>' +
+        '</columns>' +
+        '<items><ColumnListItem>' +
+        '<cells>' +
+        '<Text text="{vm>message}" wrapping="true"/>' +
+        '<ObjectStatus text="{vm>status}" state="{path: \'vm>status\', formatter: \'.formatStatusState\'}"/>' +
+        '</cells></ColumnListItem></items>' +
+        '</Table>' +
+        '</uxap:blocks></uxap:ObjectPageSubSection></uxap:subSections>' +
+        '</uxap:ObjectPageSection>' +
+        '<uxap:ObjectPageSection title="Tab 2" titleUppercase="false">' +
+        '<uxap:subSections><uxap:ObjectPageSubSection title=" "><uxap:blocks>' +
+        '<IllustratedMessage illustrationType="sapIllus-NoData" title="No Data" description="There is no data for this tab."/>' +
+        '</uxap:blocks></uxap:ObjectPageSubSection></uxap:subSections>' +
+        '</uxap:ObjectPageSection>' +
+        '<uxap:ObjectPageSection title="Tab 3" titleUppercase="false">' +
+        '<uxap:subSections><uxap:ObjectPageSubSection title=" "><uxap:blocks>' +
+        '<IllustratedMessage illustrationType="sapIllus-NoData" title="No Data" description="There is no data for this tab."/>' +
+        '</uxap:blocks></uxap:ObjectPageSubSection></uxap:subSections>' +
+        '</uxap:ObjectPageSection>' +
+        '</uxap:sections>' +
+        '</uxap:ObjectPageLayout></mvc:View>'
+    });
+
+    // ── MODELS ─────────────────────────────────────────────────────────────────
+    oViewModel.setProperty("/showNavButton", false);
+    oAppView.setModel(oTasksModel, "tasks");
+    oAppView.setModel(oViewModel, "vm");
+    oListView.setModel(oTasksModel, "tasks");
+    oListView.setModel(oViewModel, "vm");
+    oDetailView.setModel(oTasksModel, "tasks");
+    oDetailView.setModel(oViewModel, "vm");
+    oSubtaskView.setModel(oTasksModel, "tasks");
+    oSubtaskView.setModel(oViewModel, "vm");
+
+    // ── CONTROLLERS ────────────────────────────────────────────────────────────
+
+    oListView.getController().formatStatusState = formatStatusState;
+    oListView.getController().onItemPress = function(oEvent) {
+        var oCtx = oEvent.getSource().getBindingContext("tasks");
+        var oTask = oCtx.getObject();
+        oViewModel.setProperty("/currentTask", oTask);
+        oViewModel.setProperty("/pageTitle", oTask.taskAction);
+        oViewModel.setProperty("/subtaskCount", oTask.subtasks ? oTask.subtasks.length : 0);
+        oViewModel.setProperty("/layout", "TwoColumnsMidExpanded");
+        oViewModel.setProperty("/showNavButton", true);
+        oViewModel.setProperty("/actionButtonsInfo/midColumn/closeColumn", true);
+    };
+    oListView.getController().onSearch = function() {};
+    oListView.getController().onFilterLiveChange = function() {};
+
+    oDetailView.getController().formatStatusState = formatStatusState;
+    oDetailView.getController().handleClose = function() {
+        oViewModel.setProperty("/layout", "OneColumn");
+        oViewModel.setProperty("/showNavButton", false);
+        oViewModel.setProperty("/actionButtonsInfo/midColumn/closeColumn", null);
+        oViewModel.setProperty("/actionButtonsInfo/endColumn/closeColumn", null);
+    };
+    oDetailView.getController().onSubtaskPress = function(oEvent) {
+        var oCtx = oEvent.getSource().getBindingContext("vm");
+        var oSubtask = oCtx ? oCtx.getObject() : null;
+        if (!oSubtask) {
+            var oItem = oEvent.getSource().getParent ? oEvent.getSource().getParent() : null;
+            if (oItem) oSubtask = oItem.getBindingContext("vm") ? oItem.getBindingContext("vm").getObject() : null;
+        }
+        if (oSubtask) {
+            oViewModel.setProperty("/currentSubtask", jQuery.extend({}, oSubtask, { createdBy: oViewModel.getProperty("/currentTask/createdBy") }));
+            oViewModel.setProperty("/subtaskPageTitle", oSubtask.name);
+            oViewModel.setProperty("/generalCount", oSubtask.generalItems ? oSubtask.generalItems.length : 0);
+            oViewModel.setProperty("/layout", "ThreeColumnsEndExpanded");
+            oViewModel.setProperty("/actionButtonsInfo/endColumn/closeColumn", true);
+        }
+    };
+
+    oSubtaskView.getController().formatStatusState = formatStatusState;
+    oSubtaskView.getController().handleSubtaskClose = function() {
+        oViewModel.setProperty("/layout", "TwoColumnsMidExpanded");
+        oViewModel.setProperty("/actionButtonsInfo/endColumn/closeColumn", null);
+    };
+
+    oAppView.getController().onNavBack = function() {
+        oViewModel.setProperty("/layout", "OneColumn");
+        oViewModel.setProperty("/showNavButton", false);
+    };
+    oAppView.getController().onAvatarPress = function() {
+        sap.m.MessageToast.show("User profile");
+    };
+    oAppView.getController().onHomePressed = function() {
+        oViewModel.setProperty("/layout", "OneColumn");
+        oViewModel.setProperty("/showNavButton", false);
+    };
+
+    // ── FCL PAGES ──────────────────────────────────────────────────────────────
+    var oFCL = oAppView.byId("fcl");
+    oFCL.addBeginColumnPage(oListView);
+    oFCL.addMidColumnPage(oDetailView);
+    oFCL.addEndColumnPage(oSubtaskView);
+
+    // ── PLACE APP ──────────────────────────────────────────────────────────────
+    oAppView.placeAt(document.body);
+});
+</script>
+</body>
+</html>
