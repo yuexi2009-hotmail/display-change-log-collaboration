@@ -1,0 +1,26 @@
+html, body { height: 100%; margin: 0; padding: 0; }
+.sapUiComponentContainer,
+.sapUiComponentContainer > div { height: 100%; }
+.tmApp { height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+.tmFCL { flex: 1; min-height: 0; }
+
+.tmStatusError .sapMObjectAttributeText { color: var(--sapNegativeColor) !important; }
+.tmStatusSuccess .sapMObjectAttributeText { color: var(--sapPositiveColor) !important; }
+.tmStatusWarning .sapMObjectAttributeText { color: var(--sapCriticalColor) !important; }
+
+.sapMObjectAttribute { margin-bottom: 4px; }
+
+.sapUxAPObjectPageSubSection .sapUiRespGrid {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.sapUxAPObjectPageSubSection .sapUiRespGridSpanXL12,
+.sapUxAPObjectPageSubSection .sapUiRespGridSpanL12,
+.sapUxAPObjectPageSubSection .sapUiRespGridSpanM12,
+.sapUxAPObjectPageSubSection .sapUiRespGridSpanS12 {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}

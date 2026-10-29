@@ -1,0 +1,99 @@
+{
+  "_version": "2.0.0",
+  "sap.app": {
+    "id": "com.sap.demo.taskmon",
+    "type": "application",
+    "i18n": {
+      "bundleUrl": "i18n/i18n.properties",
+      "supportedLocales": [""],
+      "fallbackLocale": ""
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "applicationVersion": { "version": "1.0.0" }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": true }
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "com.sap.demo.taskmon.view.App",
+      "type": "XML",
+      "id": "app"
+    },
+    "dependencies": {
+      "minUI5Version": "1.147.2",
+      "libs": {
+        "sap.ui.core": {},
+        "sap.m": {},
+        "sap.f": {},
+        "sap.uxap": {},
+        "sap.ui.layout": {},
+        "sap.ui.comp": {}
+      }
+    },
+    "handleValidation": true,
+    "contentDensities": { "compact": true, "cozy": true },
+    "resources": {
+      "css": [{ "uri": "css/style.css" }]
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.sap.demo.taskmon.i18n.i18n",
+          "supportedLocales": [""],
+          "fallbackLocale": "",
+          "async": true
+        }
+      },
+      "tasks": {
+        "type": "sap.ui.model.json.JSONModel",
+        "uri": "model/tasks.json"
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.f.routing.Router",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.sap.demo.taskmon.view",
+        "controlId": "fcl",
+        "transition": "slide",
+        "async": true
+      },
+      "routes": [
+        {
+          "pattern": ":layout:",
+          "name": "list",
+          "target": ["list"]
+        },
+        {
+          "pattern": "task/{taskId}/{layout}",
+          "name": "detail",
+          "target": ["list", "detail"]
+        },
+        {
+          "pattern": "task/{taskId}/subtask/{subtaskId}/{layout}",
+          "name": "subtaskDetail",
+          "target": ["list", "detail", "subtaskDetail"]
+        }
+      ],
+      "targets": {
+        "list": {
+          "name": "ListReport",
+          "controlAggregation": "beginColumnPages"
+        },
+        "detail": {
+          "name": "Detail",
+          "controlAggregation": "midColumnPages"
+        },
+        "subtaskDetail": {
+          "name": "SubtaskDetail",
+          "controlAggregation": "endColumnPages"
+        }
+      }
+    }
+  }
+}
