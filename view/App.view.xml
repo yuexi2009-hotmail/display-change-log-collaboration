@@ -1,0 +1,46 @@
+<mvc:View
+    controllerName="com.sap.demo.taskmon.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.f"
+    xmlns:m="sap.m"
+    displayBlock="true"
+    class="tmApp">
+
+    <ShellBar
+        id="shellBar"
+        title="{i18n>shellBarTitle}"
+        showNavButton="{appView>/showNavButton}"
+        navButtonPressed=".onNavBack"
+        homeIcon="./SAP.svg"
+        homeIconPressed=".onHomePressed"
+        notificationsNumber="3">
+        <menu>
+            <m:Menu>
+                <m:MenuItem text="{i18n>listReportTitle}" icon="sap-icon://document"/>
+            </m:Menu>
+        </menu>
+        <profile>
+            <m:Avatar
+                id="userAvatar"
+                initials="yx"
+                displaySize="XS"
+                press=".onAvatarPress"/>
+        </profile>
+        <searchManager>
+            <SearchManager id="searchManager" placeholder="Search..."/>
+        </searchManager>
+        <additionalContent>
+            <m:Button icon="sap-icon://headset" type="Transparent" tooltip="Support"/>
+            <m:Button icon="sap-icon://sys-help" type="Transparent" tooltip="Help"/>
+            <m:Button icon="sap-icon://bell" type="Transparent" tooltip="Notifications"/>
+        </additionalContent>
+    </ShellBar>
+
+    <FlexibleColumnLayout
+        id="fcl"
+        stateChange=".onStateChanged"
+        layout="{/layout}"
+        backgroundDesign="Solid"
+        class="tmFCL"/>
+
+</mvc:View>
