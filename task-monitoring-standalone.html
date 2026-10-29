@@ -25,6 +25,7 @@
 </head>
 <body class="sapUiBody sapUiSizeCompact">
 <script>
+window.addEventListener("load", function() {
 sap.ui.require(["sap/ui/core/Core"], function(Core) {
     Core.ready().then(function () {
 
@@ -320,6 +321,7 @@ sap.ui.require(["sap/ui/core/Core"], function(Core) {
     // ── PLACE APP ──────────────────────────────────────────────────────────────
     oAppView.placeAt(document.body);
     });
+});
 });
 </script>
 </body>
