@@ -155,7 +155,8 @@ sap.ui.define([
         },
 
         onSmartTableInitialise: function (oEvent) {
-            var oTable = oEvent.getSource().getTable();
+            var oSmartTable = oEvent.getSource();
+            var oTable = oSmartTable.getTable();
             var mWidths = {
                 objectName: "14rem", collaborationId: "12rem", action: "6rem",
                 field: "10rem", oldValue: "9rem", newValue: "9rem", changedBy: "10rem",
@@ -176,6 +177,7 @@ sap.ui.define([
                 var oHeader = oColumn.getHeader();
                 if (oHeader && oHeader.setWrapping) { oHeader.setWrapping(false); }
             });
+            // Hide the Copy button is handled by CSS
             this._bSmartTableReady = true;
             this._bindWhenReady();
         },
