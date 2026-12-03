@@ -2,9 +2,11 @@ sap.ui.define([
     "sap/ui/core/UIComponent",
     "sap/ui/Device",
     "sap/ui/model/json/JSONModel",
+    "sap/ui/model/odata/v2/ODataModel",
+    "./model/mockServer",
     "sap/f/library",
     "sap/f/FlexibleColumnLayoutSemanticHelper"
-], function (UIComponent, Device, JSONModel, fLibrary, FlexibleColumnLayoutSemanticHelper) {
+], function (UIComponent, Device, JSONModel, ODataModel, mockServer, fLibrary, FlexibleColumnLayoutSemanticHelper) {
     "use strict";
 
     var LayoutType = fLibrary.LayoutType;
@@ -16,7 +18,15 @@ sap.ui.define([
         },
 
         init: function () {
+            this._oChangeLogMockServer = mockServer.start();
             UIComponent.prototype.init.apply(this, arguments);
+
+            this._oChangeLogService = new ODataModel({
+                serviceUrl: this._oChangeLogMockServer.getRootUri(),
+                useBatch: false,
+                defaultBindingMode: "OneWay"
+            });
+            this.setModel(this._oChangeLogService, "changeLogService");
 
             var oModel = new JSONModel();
             this.setModel(oModel);
@@ -40,6 +50,17 @@ sap.ui.define([
                 defaultThreeColumnLayoutType: LayoutType.ThreeColumnsMidExpanded
             };
             return FlexibleColumnLayoutSemanticHelper.getInstanceFor(oFCL, oSettings);
+        },
+
+        destroy: function () {
+            if (this._oChangeLogMockServer) {
+                this._oChangeLogMockServer.stop();
+                this._oChangeLogMockServer.destroy();
+            }
+            if (this._oChangeLogService) {
+                this._oChangeLogService.destroy();
+            }
+            UIComponent.prototype.destroy.apply(this, arguments);
         },
 
         getContentDensityClass: function () {

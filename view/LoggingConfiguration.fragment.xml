@@ -1,0 +1,20 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog id="loggingConfigurationDialog" title="{i18n>loggingConfigurationTitle}" contentWidth="28rem">
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <HBox alignItems="Center" class="sapUiSmallMarginBottom">
+                    <Label text="{i18n>loggingActive}" labelFor="loggingActiveSwitch" width="8rem"/>
+                    <Switch id="loggingActiveSwitch" state="{loggingDraft>/enabled}" customTextOn="On" customTextOff="Off"/>
+                </HBox>
+                <HBox alignItems="Center">
+                    <Label text="{i18n>loggingRetentionDays}" labelFor="loggingRetentionDays" width="8rem"/>
+                    <StepInput id="loggingRetentionDays" value="{loggingDraft>/retentionDays}"
+                        min="1" max="9999" step="1" displayValuePrecision="0"
+                        enabled="{loggingDraft>/enabled}" width="7rem" textAlign="Center"/>
+                </HBox>
+            </VBox>
+        </content>
+        <beginButton><Button text="{i18n>loggingSave}" type="Emphasized" press=".onSaveLoggingConfiguration"/></beginButton>
+        <endButton><Button text="{i18n>loggingCancel}" press=".onCancelLoggingConfiguration"/></endButton>
+    </Dialog>
+</core:FragmentDefinition>

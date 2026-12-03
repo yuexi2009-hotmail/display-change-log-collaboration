@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx">
+    <edmx:DataServices m:DataServiceVersion="2.0" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata">
+        <Schema Namespace="CollaborationChangeLogs" xmlns="http://schemas.microsoft.com/ado/2008/09/edm" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+            <EntityType Name="ChangeLog">
+                <Key><PropertyRef Name="id"/></Key>
+                <Property Name="id" Type="Edm.String" Nullable="false" MaxLength="20" sap:label="ID" sap:visible="false" sap:filterable="false" sap:sortable="false"/>
+                <Property Name="objectName" Type="Edm.String" MaxLength="120" sap:label="Object Name" sap:value-list="standard" sap:filter-restriction="multi-value"/>
+                <Property Name="collaborationId" Type="Edm.String" MaxLength="40" sap:label="Collaboration ID" sap:value-list="standard" sap:filter-restriction="multi-value"/>
+                <Property Name="action" Type="Edm.String" MaxLength="20" sap:label="Action" sap:value-list="fixed-values" sap:filter-restriction="multi-value"/>
+                <Property Name="field" Type="Edm.String" MaxLength="60" sap:label="Field" sap:value-list="standard" sap:filter-restriction="multi-value"/>
+                <Property Name="oldValue" Type="Edm.String" MaxLength="250" sap:label="Old value" sap:filter-restriction="single-value"/>
+                <Property Name="newValue" Type="Edm.String" MaxLength="250" sap:label="New value" sap:filter-restriction="single-value"/>
+                <Property Name="changedBy" Type="Edm.String" MaxLength="100" sap:label="Changed By" sap:value-list="standard" sap:filter-restriction="multi-value"/>
+                <Property Name="changedOn" Type="Edm.String" MaxLength="19" sap:label="Changed On"/>
+                <Property Name="changeReasonCode" Type="Edm.String" MaxLength="40" sap:label="Change reason code" sap:value-list="standard" sap:filter-restriction="multi-value"/>
+                <Property Name="changeReasonComment" Type="Edm.String" MaxLength="500" sap:label="Change reason (comment)" sap:filter-restriction="single-value"/>
+            </EntityType>
+            <EntityType Name="ObjectNameValue">
+                <Key><PropertyRef Name="value"/></Key>
+                <Property Name="value" Type="Edm.String" Nullable="false" MaxLength="120" sap:label="Object Name"/>
+                <Property Name="description" Type="Edm.String" MaxLength="250" sap:label="Description"/>
+            </EntityType>
+            <EntityType Name="CollaborationIdValue">
+                <Key><PropertyRef Name="value"/></Key>
+                <Property Name="value" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Collaboration ID"/>
+                <Property Name="description" Type="Edm.String" MaxLength="120" sap:label="Collaboration Description"/>
+            </EntityType>
+            <EntityType Name="ActionValue">
+                <Key><PropertyRef Name="value"/></Key>
+                <Property Name="value" Type="Edm.String" Nullable="false" MaxLength="20" sap:label="Action"/>
+            </EntityType>
+            <EntityType Name="FieldValue">
+                <Key><PropertyRef Name="value"/></Key>
+                <Property Name="value" Type="Edm.String" Nullable="false" MaxLength="60" sap:label="Field"/>
+                <Property Name="description" Type="Edm.String" MaxLength="250" sap:label="Description"/>
+            </EntityType>
+            <EntityType Name="UserValue">
+                <Key><PropertyRef Name="value"/></Key>
+                <Property Name="value" Type="Edm.String" Nullable="false" MaxLength="100" sap:label="Changed By"/>
+                <Property Name="description" Type="Edm.String" MaxLength="250" sap:label="Description"/>
+            </EntityType>
+            <EntityType Name="OldValueEntry">
+                <Key><PropertyRef Name="value"/></Key>
+                <Property Name="value" Type="Edm.String" Nullable="false" MaxLength="250" sap:label="Old value"/>
+                <Property Name="description" Type="Edm.String" MaxLength="250" sap:label="Description"/>
+            </EntityType>
+            <EntityType Name="NewValueEntry">
+                <Key><PropertyRef Name="value"/></Key>
+                <Property Name="value" Type="Edm.String" Nullable="false" MaxLength="250" sap:label="New value"/>
+                <Property Name="description" Type="Edm.String" MaxLength="250" sap:label="Description"/>
+            </EntityType>
+            <EntityType Name="ReasonCodeValue">
+                <Key><PropertyRef Name="value"/></Key>
+                <Property Name="value" Type="Edm.String" Nullable="false" MaxLength="40" sap:label="Change reason code"/>
+                <Property Name="description" Type="Edm.String" MaxLength="100" sap:label="Description"/>
+            </EntityType>
+            <EntityContainer Name="ChangeLogService" m:IsDefaultEntityContainer="true">
+                <EntitySet Name="ChangeLogs" EntityType="CollaborationChangeLogs.ChangeLog" sap:creatable="false" sap:updatable="false" sap:deletable="false"/>
+                <EntitySet Name="ObjectNames" EntityType="CollaborationChangeLogs.ObjectNameValue" sap:creatable="false" sap:updatable="false" sap:deletable="false"/>
+                <EntitySet Name="CollaborationIDs" EntityType="CollaborationChangeLogs.CollaborationIdValue" sap:creatable="false" sap:updatable="false" sap:deletable="false"/>
+                <EntitySet Name="Actions" EntityType="CollaborationChangeLogs.ActionValue" sap:creatable="false" sap:updatable="false" sap:deletable="false"/>
+                <EntitySet Name="Fields" EntityType="CollaborationChangeLogs.FieldValue" sap:creatable="false" sap:updatable="false" sap:deletable="false"/>
+                <EntitySet Name="Users" EntityType="CollaborationChangeLogs.UserValue" sap:creatable="false" sap:updatable="false" sap:deletable="false"/>
+                <EntitySet Name="OldValues" EntityType="CollaborationChangeLogs.OldValueEntry" sap:creatable="false" sap:updatable="false" sap:deletable="false"/>
+                <EntitySet Name="NewValues" EntityType="CollaborationChangeLogs.NewValueEntry" sap:creatable="false" sap:updatable="false" sap:deletable="false"/>
+                <EntitySet Name="ReasonCodes" EntityType="CollaborationChangeLogs.ReasonCodeValue" sap:creatable="false" sap:updatable="false" sap:deletable="false"/>
+            </EntityContainer>
+            <Annotations Target="CollaborationChangeLogs.ChangeLog/objectName" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.Common.v1.ValueList">
+                    <Record Type="com.sap.vocabularies.Common.v1.ValueListType">
+                        <PropertyValue Property="Label" String="Object Name"/>
+                        <PropertyValue Property="CollectionPath" String="ObjectNames"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters"><Collection>
+                            <Record Type="com.sap.vocabularies.Common.v1.ValueListParameterInOut">
+                                <PropertyValue Property="LocalDataProperty" PropertyPath="objectName"/>
+                                <PropertyValue Property="ValueListProperty" String="value"/>
+                            </Record>
+                        </Collection></PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CollaborationChangeLogs.ChangeLog/collaborationId" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.Common.v1.ValueList">
+                    <Record Type="com.sap.vocabularies.Common.v1.ValueListType">
+                        <PropertyValue Property="Label" String="Collaboration ID"/>
+                        <PropertyValue Property="CollectionPath" String="CollaborationIDs"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters"><Collection>
+                            <Record Type="com.sap.vocabularies.Common.v1.ValueListParameterInOut">
+                                <PropertyValue Property="LocalDataProperty" PropertyPath="collaborationId"/>
+                                <PropertyValue Property="ValueListProperty" String="value"/>
+                            </Record>
+                        </Collection></PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CollaborationChangeLogs.ChangeLog/action" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.Common.v1.ValueListWithFixedValues" Bool="true"/>
+                <Annotation Term="com.sap.vocabularies.Common.v1.ValueList">
+                    <Record Type="com.sap.vocabularies.Common.v1.ValueListType">
+                        <PropertyValue Property="Label" String="Action"/>
+                        <PropertyValue Property="CollectionPath" String="Actions"/>
+                        <PropertyValue Property="Parameters"><Collection>
+                            <Record Type="com.sap.vocabularies.Common.v1.ValueListParameterInOut">
+                                <PropertyValue Property="LocalDataProperty" PropertyPath="action"/>
+                                <PropertyValue Property="ValueListProperty" String="value"/>
+                            </Record>
+                        </Collection></PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CollaborationChangeLogs.ChangeLog/field" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.Common.v1.ValueList">
+                    <Record Type="com.sap.vocabularies.Common.v1.ValueListType">
+                        <PropertyValue Property="Label" String="Field"/>
+                        <PropertyValue Property="CollectionPath" String="Fields"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters"><Collection>
+                            <Record Type="com.sap.vocabularies.Common.v1.ValueListParameterInOut">
+                                <PropertyValue Property="LocalDataProperty" PropertyPath="field"/>
+                                <PropertyValue Property="ValueListProperty" String="value"/>
+                            </Record>
+                        </Collection></PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CollaborationChangeLogs.ChangeLog/changedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.Common.v1.ValueList">
+                    <Record Type="com.sap.vocabularies.Common.v1.ValueListType">
+                        <PropertyValue Property="Label" String="Changed By"/>
+                        <PropertyValue Property="CollectionPath" String="Users"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters"><Collection>
+                            <Record Type="com.sap.vocabularies.Common.v1.ValueListParameterInOut">
+                                <PropertyValue Property="LocalDataProperty" PropertyPath="changedBy"/>
+                                <PropertyValue Property="ValueListProperty" String="value"/>
+                            </Record>
+                        </Collection></PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="CollaborationChangeLogs.ChangeLog/changeReasonCode" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.Common.v1.ValueList">
+                    <Record Type="com.sap.vocabularies.Common.v1.ValueListType">
+                        <PropertyValue Property="Label" String="Change reason code"/>
+                        <PropertyValue Property="CollectionPath" String="ReasonCodes"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters"><Collection>
+                            <Record Type="com.sap.vocabularies.Common.v1.ValueListParameterInOut">
+                                <PropertyValue Property="LocalDataProperty" PropertyPath="changeReasonCode"/>
+                                <PropertyValue Property="ValueListProperty" String="value"/>
+                            </Record>
+                            <Record Type="com.sap.vocabularies.Common.v1.ValueListParameterDisplayOnly">
+                                <PropertyValue Property="ValueListProperty" String="description"/>
+                            </Record>
+                        </Collection></PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

@@ -4,7 +4,8 @@
     xmlns="sap.m"
     xmlns:mvc="sap.ui.core.mvc"
     xmlns:f="sap.f"
-    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:sfb="sap.ui.comp.smartfilterbar"
+    xmlns:smartTable="sap.ui.comp.smarttable"
     xmlns:core="sap.ui.core"
     core:require="{
         Decimal: 'sap/ui/model/odata/type/Decimal'
@@ -22,173 +23,181 @@
                 <f:snappedHeading>
                     <Title text="{i18n>listReportTitle}" level="H2"/>
                 </f:snappedHeading>
+                <f:actions>
+                    <ObjectStatus
+                        id="loggingStatus"
+                        text="{= ${logging>/enabled} ? ${i18n>loggingOn} : ${i18n>loggingOff} }"
+                        state="{= ${logging>/enabled} ? 'Success' : 'None' }"
+                        inverted="true"
+                        tooltip="{i18n>loggingStatusTooltip}"/>
+                    <Button
+                        id="configureLoggingButton"
+                        text="{i18n>configureLogging}"
+                        press=".onConfigureLogging"/>
+                </f:actions>
             </f:DynamicPageTitle>
         </f:title>
 
         <f:header>
             <f:DynamicPageHeader pinnable="true">
-                <fb:FilterBar
+                <sfb:SmartFilterBar
                     id="filterBar"
-                    search=".onSearch"
+                    class="changeLogFilterBar"
+                    entitySet="ChangeLogs"
+                    enableBasicSearch="true"
+                    initialized=".onFilterBarInitialized"
                     showGoOnFB="true"
                     showRestoreButton="false"
                     filterBarExpanded="true"
-                    showClearButton="false"
+                    showClearButton="true"
+                    showClearOnFB="true"
+                    clear=".onClearFilters"
+                    beforeVariantFetch=".onBeforeVariantFetch"
+                    afterVariantLoad=".onAfterVariantLoad"
                     useToolbar="false">
-                    <fb:filterGroupItems>
-                        <fb:FilterGroupItem
-                            groupName="basic"
-                            name="filterSearch"
-                            label="{i18n>filterSearch}"
-                            visibleInFilterBar="true">
-                            <fb:control>
-                                <SearchField id="filterSearch" search=".onSearch" liveChange=".onFilterLiveChange"/>
-                            </fb:control>
-                        </fb:FilterGroupItem>
-                        <fb:FilterGroupItem
-                            groupName="basic"
-                            name="filterType"
-                            label="{i18n>filterType}"
-                            visibleInFilterBar="true">
-                            <fb:control>
-                                <Select id="filterType" forceSelection="false" change=".onFilterLiveChange">
-                                    <items>
-                                        <core:Item text="" key=""/>
-                                        <core:Item text="Publish" key="Publish"/>
-                                        <core:Item text="Initiate Handover" key="Initiate Handover"/>
-                                        <core:Item text="Background BOM sync" key="Background BOM sync"/>
-                                    </items>
-                                </Select>
-                            </fb:control>
-                        </fb:FilterGroupItem>
-                        <fb:FilterGroupItem
-                            groupName="basic"
-                            name="filterStatus"
-                            label="{i18n>filterStatus}"
-                            visibleInFilterBar="true">
-                            <fb:control>
-                                <Select id="filterStatus" forceSelection="false" change=".onFilterLiveChange">
-                                    <items>
-                                        <core:Item text="" key=""/>
-                                        <core:Item text="Completed" key="Completed"/>
-                                        <core:Item text="Failed" key="Failed"/>
-                                        <core:Item text="In Progress" key="In Progress"/>
-                                        <core:Item text="Partial Success" key="Partial Success"/>
-                                        <core:Item text="Cancelled" key="Cancelled"/>
-                                    </items>
-                                </Select>
-                            </fb:control>
-                        </fb:FilterGroupItem>
-                        <fb:FilterGroupItem
-                            groupName="basic"
-                            name="filterCreatedBy"
-                            label="{i18n>filterCreatedBy}"
-                            visibleInFilterBar="true">
-                            <fb:control>
-                                <Input id="filterCreatedBy" change=".onFilterLiveChange"/>
-                            </fb:control>
-                        </fb:FilterGroupItem>
-                        <fb:FilterGroupItem
-                            groupName="basic"
-                            name="filterCreatedOn"
-                            label="{i18n>filterCreatedOn}"
-                            visibleInFilterBar="true">
-                            <fb:control>
-                                <DatePicker id="filterCreatedOn" valueFormat="yyyy-MM-dd" displayFormat="MMM d, yyyy" placeholder=" " change=".onFilterLiveChange"/>
-                            </fb:control>
-                        </fb:FilterGroupItem>
-                    </fb:filterGroupItems>
-                </fb:FilterBar>
+                    <sfb:controlConfiguration>
+                        <sfb:ControlConfiguration key="objectName" index="0" groupId="_BASIC" visibleInAdvancedArea="true">
+                            <sfb:customControl>
+                                <MultiInput id="objectNameFilter" showValueHelp="true" valueHelpRequest=".onValueHelpRequest" tokenUpdate=".onCustomFilterChanged">
+                                    <customData><core:CustomData key="filterKey" value="objectName"/></customData>
+                                </MultiInput>
+                            </sfb:customControl>
+                        </sfb:ControlConfiguration>
+                        <sfb:ControlConfiguration key="collaborationId" index="1" groupId="_BASIC" visibleInAdvancedArea="true">
+                            <sfb:customControl>
+                                <MultiInput id="collaborationIdFilter" showValueHelp="true" valueHelpRequest=".onValueHelpRequest" tokenUpdate=".onCustomFilterChanged">
+                                    <customData><core:CustomData key="filterKey" value="collaborationId"/></customData>
+                                </MultiInput>
+                            </sfb:customControl>
+                        </sfb:ControlConfiguration>
+                        <sfb:ControlConfiguration key="action" index="2" groupId="_BASIC" visibleInAdvancedArea="true" controlType="dropDownList" filterType="multiple"/>
+                        <sfb:ControlConfiguration key="field" index="3" groupId="_BASIC" visibleInAdvancedArea="true">
+                            <sfb:customControl>
+                                <MultiInput id="fieldFilter" showValueHelp="true" valueHelpRequest=".onValueHelpRequest" tokenUpdate=".onCustomFilterChanged">
+                                    <customData><core:CustomData key="filterKey" value="field"/></customData>
+                                </MultiInput>
+                            </sfb:customControl>
+                        </sfb:ControlConfiguration>
+                        <sfb:ControlConfiguration key="oldValue" index="4" groupId="_BASIC" visibleInAdvancedArea="true">
+                            <sfb:customControl>
+                                <MultiInput id="oldValueFilter" showValueHelp="true" valueHelpRequest=".onValueHelpRequest" tokenUpdate=".onCustomFilterChanged">
+                                    <customData><core:CustomData key="filterKey" value="oldValue"/></customData>
+                                </MultiInput>
+                            </sfb:customControl>
+                        </sfb:ControlConfiguration>
+                        <sfb:ControlConfiguration key="newValue" index="5" groupId="_BASIC" visibleInAdvancedArea="true">
+                            <sfb:customControl>
+                                <MultiInput id="newValueFilter" showValueHelp="true" valueHelpRequest=".onValueHelpRequest" tokenUpdate=".onCustomFilterChanged">
+                                    <customData><core:CustomData key="filterKey" value="newValue"/></customData>
+                                </MultiInput>
+                            </sfb:customControl>
+                        </sfb:ControlConfiguration>
+                        <sfb:ControlConfiguration key="changedBy" index="6" groupId="_BASIC" visibleInAdvancedArea="true">
+                            <sfb:customControl>
+                                <MultiInput id="changedByFilter" showValueHelp="true" valueHelpRequest=".onValueHelpRequest" tokenUpdate=".onCustomFilterChanged">
+                                    <customData><core:CustomData key="filterKey" value="changedBy"/></customData>
+                                </MultiInput>
+                            </sfb:customControl>
+                        </sfb:ControlConfiguration>
+                        <sfb:ControlConfiguration key="changedOn" index="7" groupId="_BASIC" visibleInAdvancedArea="true">
+                            <sfb:customControl>
+                                <DateRangeSelection id="changedOnFilter" displayFormat="MMM d, yyyy" placeholder="Select date range" change=".onDateRangeChange"/>
+                            </sfb:customControl>
+                        </sfb:ControlConfiguration>
+                        <sfb:ControlConfiguration key="changeReasonCode" index="8" groupId="_BASIC" visibleInAdvancedArea="true">
+                            <sfb:customControl>
+                                <MultiInput id="changeReasonCodeFilter" showValueHelp="true" valueHelpRequest=".onValueHelpRequest" tokenUpdate=".onCustomFilterChanged">
+                                    <customData><core:CustomData key="filterKey" value="changeReasonCode"/></customData>
+                                </MultiInput>
+                            </sfb:customControl>
+                        </sfb:ControlConfiguration>
+                        <sfb:ControlConfiguration key="changeReasonComment" index="9" groupId="_BASIC" visibleInAdvancedArea="true" controlType="input" filterType="single" hasValueHelpDialog="false" hasTypeAhead="false"/>
+                    </sfb:controlConfiguration>
+                </sfb:SmartFilterBar>
             </f:DynamicPageHeader>
         </f:header>
 
         <f:content>
-            <Table
+            <smartTable:SmartTable
                 id="tasksTable"
-                items="{
-                    path: 'tasks>/tasks',
-                    sorter: { path: 'createdOn', descending: true }
-                }"
-                mode="None"
-                noDataText="{i18n>noDataText}"
-                growing="true"
-                growingThreshold="15"
-                growingScrollToLoad="false"
-                sticky="ColumnHeaders,HeaderToolbar">
-
-                <headerToolbar>
-                    <OverflowToolbar>
-                        <Title text="{i18n>tableTitle}" level="H3"/>
-                        <Text text="({view>/taskCount})"/>
-                        <ToolbarSpacer/>
-                        <Button
-                            type="Transparent"
-                            icon="sap-icon://copy"
-                            tooltip="Copy"
-                            press=".onCopy"/>
-                        <Button
-                            type="Transparent"
-                            icon="sap-icon://action-settings"
-                            tooltip="{i18n>btnTableSettings}"
-                            press=".onTableSettings"/>
-                        <Button
-                            type="Transparent"
-                            icon="sap-icon://excel-attachment"
-                            tooltip="Export"
-                            press=".onExport"/>
-                        <ToolbarSeparator/>
-                        <Button
-                            type="Transparent"
-                            icon="sap-icon://navigation-down-arrow"
-                            tooltip="More"
-                            press=".onMoreActions"/>
-                    </OverflowToolbar>
-                </headerToolbar>
-
-                <columns>
-                    <Column width="12rem">
-                        <Text text="{i18n>colId}" wrapping="false"/>
-                    </Column>
-                    <Column>
-                        <Text text="{i18n>colDescription}"/>
-                    </Column>
-                    <Column width="14rem" minScreenWidth="Tablet" demandPopin="true">
-                        <Text text="{i18n>colTaskAction}"/>
-                    </Column>
-                    <Column width="10rem" minScreenWidth="Tablet" demandPopin="true">
-                        <Text text="{i18n>colStatus}"/>
-                    </Column>
-                    <Column minScreenWidth="Tablet" demandPopin="true">
-                        <Text text="{i18n>colStatusDescription}"/>
-                    </Column>
-                    <Column width="10rem" hAlign="End" minScreenWidth="Desktop" demandPopin="true">
-                        <Text text="{i18n>colCreatedOn}"/>
-                    </Column>
-                    <Column width="14rem" minScreenWidth="Desktop" demandPopin="true">
-                        <Text text="{i18n>colCreatedBy}"/>
-                    </Column>
-                </columns>
-
-                <items>
-                    <ColumnListItem type="Navigation" press=".onItemPress">
-                        <cells>
-                            <Text text="{tasks>id}" wrapping="false"/>
-                            <Text text="{tasks>description}"/>
-                            <Text text="{tasks>taskAction}"/>
-                            <ObjectStatus
-                                text="{tasks>status}"
-                                state="{
-                                    path: 'tasks>status',
-                                    formatter: '.formatStatusState'
-                                }"/>
-                            <Text text="{tasks>statusDescription}"/>
-                            <Text text="{tasks>createdOn}"/>
-                            <Text text="{tasks>createdBy}"/>
-                        </cells>
-                    </ColumnListItem>
-                </items>
-
-            </Table>
+                width="100%"
+                header="{i18n>tableTitle}"
+                entitySet="ChangeLogs"
+                smartFilterId="filterBar"
+                tableType="ResponsiveTable"
+                enableAutoBinding="false"
+                useVariantManagement="false"
+                useTablePersonalisation="true"
+                enableAutoColumnWidth="true"
+                demandPopin="true"
+                useExportToExcel="true"
+                showRowCount="true"
+                ignoreFromPersonalisation="id"
+                requestAtLeastFields="id"
+                initiallyVisibleFields="objectName,collaborationId,action,field,oldValue,newValue,changedBy,changedOn,changeReasonCode,changeReasonComment"
+                initialise=".onSmartTableInitialise"
+                beforeRebindTable=".onBeforeRebindTable">
+                <Table id="changeLogResponsiveTable" mode="None" width="100%">
+                    <columns>
+                        <Column>
+                            <customData><core:CustomData key="p13nData" value='\{"columnKey":"objectName","leadingProperty":"objectName","sortProperty":"objectName","filterProperty":"objectName","columnIndex":0}'/></customData>
+                            <Text text="{i18n>colObjectName}" wrapping="false"/>
+                        </Column>
+                        <Column>
+                            <customData><core:CustomData key="p13nData" value='\{"columnKey":"collaborationId","leadingProperty":"collaborationId","sortProperty":"collaborationId","filterProperty":"collaborationId","columnIndex":1}'/></customData>
+                            <Text text="{i18n>colCollaborationId}" wrapping="false"/>
+                        </Column>
+                        <Column>
+                            <customData><core:CustomData key="p13nData" value='\{"columnKey":"action","leadingProperty":"action","sortProperty":"action","filterProperty":"action","columnIndex":2}'/></customData>
+                            <Text text="{i18n>colAction}" wrapping="false"/>
+                        </Column>
+                        <Column>
+                            <customData><core:CustomData key="p13nData" value='\{"columnKey":"field","leadingProperty":"field","sortProperty":"field","filterProperty":"field","columnIndex":3}'/></customData>
+                            <Text text="{i18n>colField}" wrapping="false"/>
+                        </Column>
+                        <Column>
+                            <customData><core:CustomData key="p13nData" value='\{"columnKey":"oldValue","leadingProperty":"oldValue","sortProperty":"oldValue","filterProperty":"oldValue","columnIndex":4}'/></customData>
+                            <Text text="{i18n>colOldValue}" wrapping="false"/>
+                        </Column>
+                        <Column>
+                            <customData><core:CustomData key="p13nData" value='\{"columnKey":"newValue","leadingProperty":"newValue","sortProperty":"newValue","filterProperty":"newValue","columnIndex":5}'/></customData>
+                            <Text text="{i18n>colNewValue}" wrapping="false"/>
+                        </Column>
+                        <Column>
+                            <customData><core:CustomData key="p13nData" value='\{"columnKey":"changedBy","leadingProperty":"changedBy","sortProperty":"changedBy","filterProperty":"changedBy","columnIndex":6}'/></customData>
+                            <Text text="{i18n>colChangedBy}" wrapping="false"/>
+                        </Column>
+                        <Column>
+                            <customData><core:CustomData key="p13nData" value='\{"columnKey":"changedOn","leadingProperty":"changedOn","sortProperty":"changedOn","filterProperty":"changedOn","columnIndex":7}'/></customData>
+                            <Text text="{i18n>colChangedOn}" wrapping="false"/>
+                        </Column>
+                        <Column>
+                            <customData><core:CustomData key="p13nData" value='\{"columnKey":"changeReasonCode","leadingProperty":"changeReasonCode","sortProperty":"changeReasonCode","filterProperty":"changeReasonCode","columnIndex":8}'/></customData>
+                            <Text text="{i18n>colChangeReasonCode}" wrapping="false"/>
+                        </Column>
+                        <Column>
+                            <customData><core:CustomData key="p13nData" value='\{"columnKey":"changeReasonComment","leadingProperty":"changeReasonComment","sortProperty":"changeReasonComment","filterProperty":"changeReasonComment","columnIndex":9}'/></customData>
+                            <Text text="{i18n>colChangeReasonComment}" wrapping="false"/>
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem type="Inactive">
+                            <cells>
+                                <Text text="{objectName}"/>
+                                <Text text="{collaborationId}"/>
+                                <ObjectStatus text="{action}" state="{path: 'action', formatter: '.formatActionState'}"/>
+                                <Text text="{field}"/>
+                                <Text text="{oldValue}"/>
+                                <Text text="{newValue}"/>
+                                <Text text="{changedBy}"/>
+                                <Text text="{path: 'changedOn', formatter: '.formatTimestamp'}" wrapping="false"/>
+                                <Text text="{changeReasonCode}"/>
+                                <Text text="{changeReasonComment}"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </smartTable:SmartTable>
         </f:content>
 
     </f:DynamicPage>

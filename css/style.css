@@ -4,6 +4,33 @@ html, body { height: 100%; margin: 0; padding: 0; }
 .tmApp { height: 100%; display: flex; flex-direction: column; overflow: hidden; }
 .tmFCL { flex: 1; min-height: 0; }
 
+/* Share a responsive grid so filter actions use the last row's free space. */
+.changeLogFilterBar .sapUiMdcFilterBarLayoutItems {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+    gap: 0 1rem;
+    align-items: end;
+}
+.changeLogFilterBar .sapUiMdcFilterBarLayoutItem,
+.changeLogFilterBar .sapUiMdcFilterBarLayoutBasicSearch {
+    min-width: 0;
+}
+.changeLogFilterBar .sapUiMdcFilterBarLayoutItemSpacer {
+    display: none;
+}
+.changeLogFilterBar .sapUiMdcFilterBarLayoutButtons {
+    margin: 0 !important;
+    justify-self: end;
+    align-self: end;
+}
+
+/* Value help uses its global search, not an additional field-filter panel. */
+.changeLogValueHelpSearch .sapUiCompFilterBarHint,
+.changeLogValueHelpSearch .sapUiMdcFilterBarLayoutItems,
+.changeLogValueHelpSearch button[id$="-btnShowHide"] {
+    display: none;
+}
+
 .tmStatusError .sapMObjectAttributeText { color: var(--sapNegativeColor) !important; }
 .tmStatusSuccess .sapMObjectAttributeText { color: var(--sapPositiveColor) !important; }
 .tmStatusWarning .sapMObjectAttributeText { color: var(--sapCriticalColor) !important; }
