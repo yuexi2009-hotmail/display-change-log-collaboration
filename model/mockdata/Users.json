@@ -1,1 +1,7 @@
-[]
+[
+    {"value":"anna.mueller@example.com"},
+    {"value":"james.chen@example.com"},
+    {"value":"lars.hansen@example.com"},
+    {"value":"maria.schmidt@example.com"},
+    {"value":"sophie.dupont@example.com"}
+]

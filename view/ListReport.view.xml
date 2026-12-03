@@ -132,6 +132,7 @@
                 demandPopin="true"
                 useExportToExcel="true"
                 showRowCount="true"
+                placeToolbarInTable="true"
                 ignoreFromPersonalisation="id"
                 requestAtLeastFields="id"
                 initiallyVisibleFields="objectName,collaborationId,action,field,oldValue,newValue,changedBy,changedOn,changeReasonCode,changeReasonComment"
